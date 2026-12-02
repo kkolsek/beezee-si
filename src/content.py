@@ -168,11 +168,11 @@ T = {
 
 # Projekti v portfoliu (vrstni red = vrstni red na strani)
 PROJECTS = [
-    {"id": "lonc", "name": "Lonc", "url": "lonc.app", "href": "https://lonc.app/", "img": "lonc", "cat": "app", "catKey": "catApp", "type": "app",
+    {"id": "lonc", "name": "Lonc", "url": "lonc.app", "href": "https://lonc.app/", "play": "https://play.google.com/store/apps/details?id=app.lonc", "img": "lonc", "cat": "app", "catKey": "catApp", "type": "app",
      "d": {"sl": "Aplikacija z recepti. »Vrzi v lonc.« Za iOS in Android.",
            "en": "Recipe app. »Vrzi v lonc.« For iOS and Android.",
            "hr": "Aplikacija s receptima. »Vrzi v lonc.« Za iOS i Android."}},
-    {"id": "pausie", "name": "Pausie", "url": "pausie.app", "href": "https://pausie.app/", "img": "pausie", "cat": "app", "catKey": "catApp", "type": "app",
+    {"id": "pausie", "name": "Pausie", "url": "pausie.app", "href": "https://pausie.app/", "play": "https://play.google.com/store/apps/details?id=app.pausie", "img": "pausie", "cat": "app", "catKey": "catApp", "type": "app",
      "d": {"sl": "Dnevnik za perimenopavzo in menopavzo. Za iOS in Android.",
            "en": "A journal for perimenopause and menopause. For iOS and Android.",
            "hr": "Dnevnik za perimenopauzu i menopauzu. Za iOS i Android."}},

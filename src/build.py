@@ -132,10 +132,20 @@ def card(p, lang, t):
         visual = """<div class="stage">
   <div class="browser"><div class="bar"><i></i><i></i><i></i><b>%(u)s</b></div><img src="/assets/img/%(i)s-s.webp" alt="" width="440" height="204" loading="lazy"></div>
   <div class="phone"><img src="/assets/img/%(i)s-phone.webp" alt="" width="240" height="480" loading="lazy"></div>
-  <div class="badges"><span>App Store</span><span>Google Play</span></div>
-</div>""" % {"u": esc(url), "i": p["img"]}
+  <div class="badges">%(b)s</div>
+</div>""" % {"u": esc(url), "i": p["img"], "b": "".join(
+            ('<a href="%s" target="_blank" rel="noopener">%s</a>' % (p[k], lbl)) if p.get(k) else "<span>%s</span>" % lbl
+            for k, lbl in (("ios", "App Store"), ("play", "Google Play")))}
     else:
         visual = """<div class="dash"><div class="bar"><i></i><b>%s</b></div><div class="lines"><span style="width:70%%"></span><span style="width:85%%"></span><span style="width:55%%"></span><div class="act"><span>%s</span><span>%s</span></div></div></div>""" % (esc(url), esc(t["printLabel"]), esc(p.get("ph", "")))
+    if p.get("play") or p.get("ios"):
+        # trgovinski gumbi so povezave, zato kartica ne sme biti <a> (gnezdenje <a> ni dovoljeno)
+        link = '<a class="hex-link"%s aria-label="%s – %s"></a>' % (href, esc(name), esc(cat))
+        return """<div class="hex hex-%(type)s" data-cat="%(cat)s">%(link)s
+  <div class="hex-in">%(visual)s
+    <div class="band"><div class="t"><strong>%(name)s</strong><span class="cat">%(catL)s</span></div><p>%(desc)s</p></div>
+  </div>
+</div>""" % {"type": p["type"], "cat": p["cat"], "link": link, "name": esc(name), "catL": esc(cat), "visual": visual, "desc": esc(desc)}
     return """<%(tag)s class="hex hex-%(type)s" data-cat="%(cat)s"%(href)s aria-label="%(name)s – %(catL)s">
   <div class="hex-in">%(visual)s
     <div class="band"><div class="t"><strong>%(name)s</strong><span class="cat">%(catL)s</span></div><p>%(desc)s</p></div>
