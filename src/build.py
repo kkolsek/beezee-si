@@ -134,7 +134,7 @@ def card(p, lang, t):
   <div class="phone"><img src="/assets/img/%(i)s-phone.webp" alt="" width="240" height="480" loading="lazy"></div>
   <div class="badges">%(b)s</div>
 </div>""" % {"u": esc(url), "i": p["img"], "b": "".join(
-            ('<a href="%s" target="_blank" rel="noopener">%s</a>' % (p[k], lbl)) if p.get(k) else "<span>%s</span>" % lbl
+            ('<a href="%s" target="_blank" rel="noopener">%s</a>' % (p[k], lbl)) if p.get(k) else ('<span>%s · %s</span>' % (lbl, {"sl": "kmalu", "en": "coming soon", "hr": "uskoro"}[lang]) if k == "ios" and p.get("play") else "<span>%s</span>" % lbl)
             for k, lbl in (("ios", "App Store"), ("play", "Google Play")))}
     else:
         visual = """<div class="dash"><div class="bar"><i></i><b>%s</b></div><div class="lines"><span style="width:70%%"></span><span style="width:85%%"></span><span style="width:55%%"></span><div class="act"><span>%s</span><span>%s</span></div></div></div>""" % (esc(url), esc(t["printLabel"]), esc(p.get("ph", "")))
