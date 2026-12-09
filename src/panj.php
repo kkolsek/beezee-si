@@ -13,7 +13,7 @@ header('X-Content-Type-Options: nosniff');
 
 $config = file_exists(__DIR__ . '/config.php') ? require __DIR__ . '/config.php' : [];
 $owner  = $config['contact_to']   ?? 'katja@beezee.si';
-$from   = $config['contact_from'] ?? 'noreply@beezee.si';
+$from   = $config['contact_from'] ?? 'info@beezee.si';
 $mlKey  = $config['mailerlite_key']   ?? '';
 $mlGrp  = $config['mailerlite_group'] ?? '';
 $dataDir = $config['panj_dir'] ?? dirname(__DIR__) . '/beezee-panj';   // izven spletne mape

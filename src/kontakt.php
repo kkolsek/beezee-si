@@ -8,7 +8,7 @@ header('X-Content-Type-Options: nosniff');
 
 $config = file_exists(__DIR__ . '/config.php') ? require __DIR__ . '/config.php' : [];
 $to     = $config['contact_to']   ?? 'katja@beezee.si';
-$from   = $config['contact_from'] ?? 'noreply@beezee.si';
+$from   = $config['contact_from'] ?? 'info@beezee.si';
 
 $wantsJson = isset($_SERVER['HTTP_ACCEPT']) && str_contains($_SERVER['HTTP_ACCEPT'], 'application/json');
 $langs  = ['sl' => '/hvala/', 'en' => '/en/thanks/', 'hr' => '/hr/hvala/'];

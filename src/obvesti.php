@@ -10,7 +10,7 @@ header('X-Content-Type-Options: nosniff');
 
 $config  = file_exists(__DIR__ . '/config.php') ? require __DIR__ . '/config.php' : [];
 $owner   = $config['contact_to']   ?? 'katja@beezee.si';
-$from    = $config['contact_from'] ?? 'noreply@beezee.si';
+$from    = $config['contact_from'] ?? 'info@beezee.si';
 $dataDir = $config['panj_dir'] ?? dirname(__DIR__) . '/beezee-panj';
 
 $wantsJson = isset($_SERVER['HTTP_ACCEPT']) && str_contains($_SERVER['HTTP_ACCEPT'], 'application/json');
