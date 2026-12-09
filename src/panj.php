@@ -11,6 +11,7 @@
 declare(strict_types=1);
 header('X-Content-Type-Options: nosniff');
 
+require_once __DIR__ . '/bz-mail.php';
 $config = file_exists(__DIR__ . '/config.php') ? require __DIR__ . '/config.php' : [];
 $owner  = $config['contact_to']   ?? 'katja@beezee.si';
 $from   = $config['contact_from'] ?? 'info@beezee.si';
@@ -159,7 +160,7 @@ function sendMail(string $to, string $subject, string $text, string $from, strin
               . "--$b\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($html))
               . "--$b--\r\n";
     }
-    return @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, implode("\r\n", $h), '-f' . $from);
+    return bz_send_mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, implode("\r\n", $h), $from);
 }
 
 function secret(string $dir, array $config): string {

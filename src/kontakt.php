@@ -6,6 +6,7 @@
 declare(strict_types=1);
 header('X-Content-Type-Options: nosniff');
 
+require_once __DIR__ . '/bz-mail.php';
 $config = file_exists(__DIR__ . '/config.php') ? require __DIR__ . '/config.php' : [];
 $to     = $config['contact_to']   ?? 'katja@beezee.si';
 $from   = $config['contact_from'] ?? 'info@beezee.si';
@@ -61,6 +62,6 @@ $headers = [
     'X-Mailer: beezee.si',
 ];
 $encSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
-$ok = @mail($to, $encSubject, $body, implode("\r\n", $headers), '-f' . $from);
+$ok = bz_send_mail($to, $encSubject, $body, implode("\r\n", $headers), $from);
 
 respond((bool)$ok, $ok ? $langs[$lang] : $homeAnchor, $wantsJson, $ok ? 'sent' : 'mail');

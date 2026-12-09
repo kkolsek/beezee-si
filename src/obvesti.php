@@ -8,6 +8,7 @@
 declare(strict_types=1);
 header('X-Content-Type-Options: nosniff');
 
+require_once __DIR__ . '/bz-mail.php';
 $config  = file_exists(__DIR__ . '/config.php') ? require __DIR__ . '/config.php' : [];
 $owner   = $config['contact_to']   ?? 'katja@beezee.si';
 $from    = $config['contact_from'] ?? 'info@beezee.si';
@@ -56,6 +57,6 @@ fclose($fh);
 
 $subject = '=?UTF-8?B?' . base64_encode('[beezee.si] Obvesti me: ' . $plugins[$plugin] . ' – ' . $email) . '?=';
 $headers = ['From: BEEZEE.SI <' . $from . '>', 'Reply-To: ' . $email, 'Content-Type: text/plain; charset=UTF-8', 'X-Mailer: beezee.si'];
-@mail($owner, $subject, "Nova prijava na obvestilo ob izidu vtičnika {$plugins[$plugin]}.\n\nE-pošta: $email\nJezik: $lang\nČas: " . date('Y-m-d H:i:s') . "\nSeznam: $file\n", implode("\r\n", $headers), '-f' . $from);
+bz_send_mail($owner, $subject, "Nova prijava na obvestilo ob izidu vtičnika {$plugins[$plugin]}.\n\nE-pošta: $email\nJezik: $lang\nČas: " . date('Y-m-d H:i:s') . "\nSeznam: $file\n", implode("\r\n", $headers), $from);
 
 done(true, $back, $wantsJson, 'ok');
