@@ -61,6 +61,6 @@ $headers = [
     'X-Mailer: beezee.si',
 ];
 $encSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
-$ok = @mail($to, $encSubject, $body, implode("\r\n", $headers));
+$ok = @mail($to, $encSubject, $body, implode("\r\n", $headers), '-f' . $from);
 
 respond((bool)$ok, $ok ? $langs[$lang] : $homeAnchor, $wantsJson, $ok ? 'sent' : 'mail');

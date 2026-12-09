@@ -159,7 +159,7 @@ function sendMail(string $to, string $subject, string $text, string $from, strin
               . "--$b\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($html))
               . "--$b--\r\n";
     }
-    return @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, implode("\r\n", $h));
+    return @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, implode("\r\n", $h), '-f' . $from);
 }
 
 function secret(string $dir, array $config): string {

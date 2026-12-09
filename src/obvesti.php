@@ -56,6 +56,6 @@ fclose($fh);
 
 $subject = '=?UTF-8?B?' . base64_encode('[beezee.si] Obvesti me: ' . $plugins[$plugin] . ' – ' . $email) . '?=';
 $headers = ['From: BEEZEE.SI <' . $from . '>', 'Reply-To: ' . $email, 'Content-Type: text/plain; charset=UTF-8', 'X-Mailer: beezee.si'];
-@mail($owner, $subject, "Nova prijava na obvestilo ob izidu vtičnika {$plugins[$plugin]}.\n\nE-pošta: $email\nJezik: $lang\nČas: " . date('Y-m-d H:i:s') . "\nSeznam: $file\n", implode("\r\n", $headers));
+@mail($owner, $subject, "Nova prijava na obvestilo ob izidu vtičnika {$plugins[$plugin]}.\n\nE-pošta: $email\nJezik: $lang\nČas: " . date('Y-m-d H:i:s') . "\nSeznam: $file\n", implode("\r\n", $headers), '-f' . $from);
 
 done(true, $back, $wantsJson, 'ok');
