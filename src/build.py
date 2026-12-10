@@ -340,7 +340,7 @@ def write(rel, content):
     with open(full, "w", encoding="utf-8") as f: f.write(content)
 
 # Prodajne strani vtičnika (samostojni HTML v src/<pot>/index.html) in njihove jezikovne različice za sitemap
-POSILJKE = ("posiljke", "posiljke/gls", "hr/posiljke", "hr/posiljke/gls")
+POSILJKE = ("posiljke", "posiljke/gls", "hr/posiljke", "hr/posiljke/gls", "posiljke/prenos", "hr/posiljke/preuzimanje")  # prenos/preuzimanje: noindex, ni v sitemapu
 POSILJKE_ALT = [{"sl": "/posiljke/", "hr": "/hr/posiljke/"}, {"sl": "/posiljke/gls/", "hr": "/hr/posiljke/gls/"}]
 
 # ---------------------------------------------------------------- build
@@ -386,7 +386,7 @@ def main():
             sm.append('<url><loc>%s%s</loc><lastmod>%s</lastmod>%s</url>' % (SITE, PATHS[lang][key], TODAY, alts))
     sm.append('</urlset>')
     write("/sitemap.xml", "\n".join(sm) + "\n")
-    write("/robots.txt", "User-agent: *\nAllow: /\nDisallow: /hvala/\nDisallow: /en/thanks/\nDisallow: /hr/hvala/\nDisallow: /panj/\nDisallow: /en/hive/\nDisallow: /hr/kosnica/\nDisallow: /assets/pdf/\nSitemap: %s/sitemap.xml\n" % SITE)
+    write("/robots.txt", "User-agent: *\nAllow: /\nDisallow: /hvala/\nDisallow: /en/thanks/\nDisallow: /hr/hvala/\nDisallow: /posiljke/prenos/\nDisallow: /hr/posiljke/preuzimanje/\nDisallow: /panj/\nDisallow: /en/hive/\nDisallow: /hr/kosnica/\nDisallow: /assets/pdf/\nSitemap: %s/sitemap.xml\n" % SITE)
     print("OK ->", DIST)
 
 if __name__ == "__main__":
