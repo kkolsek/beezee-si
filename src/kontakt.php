@@ -7,6 +7,7 @@ declare(strict_types=1);
 header('X-Content-Type-Options: nosniff');
 
 require_once __DIR__ . '/bz-mail.php';
+require_once __DIR__ . '/bz-guard.php';
 $config = file_exists(__DIR__ . '/config.php') ? require __DIR__ . '/config.php' : [];
 $to     = $config['contact_to']   ?? 'katja@beezee.si';
 $from   = $config['contact_from'] ?? 'info@beezee.si';
@@ -30,8 +31,11 @@ function respond(bool $ok, string $redirect, bool $json, string $msg = ''): neve
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { respond(false, $homeAnchor, $wantsJson, 'method'); }
 
-// honeypot – pravi obiskovalci polja ne vidijo
-if (!empty($_POST['website'])) { respond(true, $langs[$lang], $wantsJson); }
+// zaščita pred roboti (honeypot, JS žeton, čas izpolnjevanja) – robot dobi »uspeh«, pošte ni
+if ($why = bz_bot_reason()) {
+    bz_log_spam('kontakt', $why, ($_POST['email'] ?? '') . ' | ' . ($_POST['sporocilo'] ?? ''));
+    respond(true, $langs[$lang], $wantsJson);
+}
 
 $clean = static fn(string $k, int $max): string => mb_substr(trim(str_replace(["\r", "\n"], ' ', (string)($_POST[$k] ?? ''))), 0, $max);
 $ime   = $clean('ime', 120);
@@ -42,6 +46,21 @@ $consent = !empty($_POST['soglasje']);
 
 if ($ime === '' || $msg === '' || !$consent || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     respond(false, $homeAnchor, $wantsJson, 'validation');
+}
+
+// vsebinska pravila: prekratko sporočilo (npr. »Test«), sporočilo = ime, preveč povezav, povezava v imenu
+$plain = preg_replace('/\s+/u', ' ', $msg);
+$links = preg_match_all('~https?://|www\.~i', $msg);
+$spamWhy = match (true) {
+    mb_strlen($plain) < 15                              => 'short',
+    mb_strtolower($plain) === mb_strtolower($ime)       => 'name=msg',
+    $links > 2                                          => 'links',
+    (bool)preg_match('~https?://|www\.|\.(com|ru|xyz)\b~i', $ime) => 'link-in-name',
+    default                                             => null,
+};
+if ($spamWhy) {
+    bz_log_spam('kontakt', $spamWhy, "$email | $msg");
+    respond(true, $langs[$lang], $wantsJson);
 }
 
 // enostavna zaščita pred poplavo: največ 1 sporočilo na 30 s z istega IP (datoteka v tmp)

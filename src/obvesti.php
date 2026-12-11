@@ -9,6 +9,7 @@ declare(strict_types=1);
 header('X-Content-Type-Options: nosniff');
 
 require_once __DIR__ . '/bz-mail.php';
+require_once __DIR__ . '/bz-guard.php';
 $config  = file_exists(__DIR__ . '/config.php') ? require __DIR__ . '/config.php' : [];
 $owner   = $config['contact_to']   ?? 'katja@beezee.si';
 $from    = $config['contact_from'] ?? 'info@beezee.si';
@@ -34,7 +35,7 @@ function done(bool $ok, string $back, bool $json, string $msg = ''): never {
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { done(false, $back, $wantsJson, 'method'); }
-if (!empty($_POST['website'])) { done(true, $back, $wantsJson); }   // honeypot
+if ($why = bz_bot_reason()) { bz_log_spam('obvesti', $why, (string)($_POST['email'] ?? '')); done(true, $back, $wantsJson); }   // roboti
 
 $email = mb_substr(trim(str_replace(["\r", "\n"], '', (string)($_POST['email'] ?? ''))), 0, 200);
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) { done(false, $back, $wantsJson, 'validation'); }

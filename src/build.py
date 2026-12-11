@@ -349,7 +349,7 @@ def main():
     for sub in ("assets/css", "assets/js"): os.makedirs(os.path.join(DIST, sub), exist_ok=True)
     shutil.copy(os.path.join(HERE, "style.css"), os.path.join(DIST, "assets/css/style.css"))
     shutil.copy(os.path.join(HERE, "main.js"), os.path.join(DIST, "assets/js/main.js"))
-    for php in ("kontakt.php", "panj.php", "obvesti.php", "bz-mail.php", "config.example.php", ".htaccess"):
+    for php in ("kontakt.php", "panj.php", "obvesti.php", "bz-mail.php", "bz-guard.php", "config.example.php", ".htaccess"):
         src = os.path.join(HERE, php)
         if os.path.exists(src): shutil.copy(src, os.path.join(DIST, php))
     # Prodajna stran vtičnika (samostojen HTML, uporablja /assets/css/style.css)

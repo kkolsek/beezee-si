@@ -12,6 +12,7 @@ declare(strict_types=1);
 header('X-Content-Type-Options: nosniff');
 
 require_once __DIR__ . '/bz-mail.php';
+require_once __DIR__ . '/bz-guard.php';
 $config = file_exists(__DIR__ . '/config.php') ? require __DIR__ . '/config.php' : [];
 $owner  = $config['contact_to']   ?? 'katja@beezee.si';
 $from   = $config['contact_from'] ?? 'info@beezee.si';
@@ -218,7 +219,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['potrdi'], $_GET['t'])) 
 
 /* ---------- prijava (POST) ---------- */
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { respond(false, $PATHS[$lang]['home'], $wantsJson, 'method'); }
-if (!empty($_POST['website'])) { respond(true, $PATHS[$lang]['thanks'], $wantsJson); } // honeypot
+if ($why = bz_bot_reason()) { bz_log_spam('panj', $why, (string)($_POST['email'] ?? '')); respond(true, $PATHS[$lang]['thanks'], $wantsJson); } // roboti
 
 $email = trim((string)($_POST['email'] ?? ''));
 if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 200) { respond(false, $PATHS[$lang]['home'], $wantsJson, 'validation'); }

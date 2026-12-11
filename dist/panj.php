@@ -11,9 +11,11 @@
 declare(strict_types=1);
 header('X-Content-Type-Options: nosniff');
 
+require_once __DIR__ . '/bz-mail.php';
+require_once __DIR__ . '/bz-guard.php';
 $config = file_exists(__DIR__ . '/config.php') ? require __DIR__ . '/config.php' : [];
 $owner  = $config['contact_to']   ?? 'katja@beezee.si';
-$from   = $config['contact_from'] ?? 'noreply@beezee.si';
+$from   = $config['contact_from'] ?? 'info@beezee.si';
 $mlKey  = $config['mailerlite_key']   ?? '';
 $mlGrp  = $config['mailerlite_group'] ?? '';
 $dataDir = $config['panj_dir'] ?? dirname(__DIR__) . '/beezee-panj';   // izven spletne mape
@@ -159,7 +161,7 @@ function sendMail(string $to, string $subject, string $text, string $from, strin
               . "--$b\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($html))
               . "--$b--\r\n";
     }
-    return @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, implode("\r\n", $h));
+    return bz_send_mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, implode("\r\n", $h), $from);
 }
 
 function secret(string $dir, array $config): string {
@@ -217,7 +219,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['potrdi'], $_GET['t'])) 
 
 /* ---------- prijava (POST) ---------- */
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { respond(false, $PATHS[$lang]['home'], $wantsJson, 'method'); }
-if (!empty($_POST['website'])) { respond(true, $PATHS[$lang]['thanks'], $wantsJson); } // honeypot
+if ($why = bz_bot_reason()) { bz_log_spam('panj', $why, (string)($_POST['email'] ?? '')); respond(true, $PATHS[$lang]['thanks'], $wantsJson); } // roboti
 
 $email = trim((string)($_POST['email'] ?? ''));
 if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 200) { respond(false, $PATHS[$lang]['home'], $wantsJson, 'validation'); }

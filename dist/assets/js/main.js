@@ -90,6 +90,20 @@
     }
   }
 
+  /* ---------- zaščita obrazcev pred roboti (bz-guard.php) ----------
+     Pred vsako oddajo doda bz_js=1 in bz_el = sekunde od odprtja strani.
+     Capture faza: teče pred handlerji posameznih obrazcev, ki berejo FormData. */
+  var bzStart = Date.now();
+  d.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (!f || f.tagName !== 'FORM' || !/\.php(\?|$)/.test(f.getAttribute('action') || '')) return;
+    [['bz_js', '1'], ['bz_el', String(Math.round((Date.now() - bzStart) / 1000))]].forEach(function (kv) {
+      var i = f.querySelector('input[name="' + kv[0] + '"]');
+      if (!i) { i = d.createElement('input'); i.type = 'hidden'; i.name = kv[0]; f.appendChild(i); }
+      i.value = kv[1];
+    });
+  }, true);
+
   /* ---------- obrazci (fetch, brez osvežitve) ---------- */
   function ajaxForm(form, onOk, onErr) {
     if (!form || !window.fetch || !window.FormData) return;
