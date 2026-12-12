@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zgradi zahvalno stran po prenosu vtičnika (SL /posiljke/prenos/, HR /hr/posiljke/preuzimanje/).
+"""Zgradi zahvalno stran po prenosu vtičnika (DPD: /posiljke/prenos/, /hr/posiljke/preuzimanje/; GLS: /posiljke/gls/prenos/, /hr/posiljke/gls/preuzimanje/).
 Zaženi: python3 src/posiljke/prenos_gen.py  (zapiše src/posiljke/prenos/index.html in src/hr/posiljke/preuzimanje/index.html)."""
 import os, html
 
@@ -107,6 +107,68 @@ T = {
  ),
 }
 
+# ---- GLS (od 12. 12. 2026): iste strani, drugačna povezava (MyGLS), zip in poti ----
+def _gls(base, lang):
+    t = dict(base); u = dict(base["ui"]); hr = lang == "hr"
+    u.update(file="beezee-posiljke-gls.zip", menu="BeeZee Pošiljke",
+             user="E-pošta (uporabniško ime)", pw="Geslo", client="Številka stranke GLS",
+             user_v="trgovina@primer.si", client_v="123456789")
+    t.update(ui=u, plugin="gls", zip=SERVER + "/wp-json/bzl/v1/latest?plugin=gls",
+             prices="Več o GLS" if not hr else "Više o GLS-u", prices_href=("/hr/posiljke/gls/" if hr else "/posiljke/gls/") + "#funkcije")
+    sl_p, hr_p = "/posiljke/gls/prenos/", "/hr/posiljke/gls/preuzimanje/"
+    t["alt_sl"], t["alt_hr"] = sl_p, hr_p
+    if not hr:
+        t.update(path=sl_p, out="posiljke/gls/prenos/index.html", sales="/posiljke/gls/",
+          title="Prenos in namestitev | BeeZee Pošiljke – GLS",
+          desc="Kako namestiš BeeZee Pošiljke – GLS v WordPress: naloži zip, poveži MyGLS in začni brezplačni preizkus.",
+          lead="Datoteka <b>beezee-posiljke-gls.zip</b> se prenaša v mapo Prenosi. Namestitev vzame približno 5 minut.",
+          steps=[
+           base["steps"][0], base["steps"][1],
+           ("Poveži MyGLS", "Odpri <b>BeeZee Pošiljke → GLS – nastavitve</b>, na zavihku <b>Povezava</b> vpiši e-pošto in geslo za MyGLS ter <b>številko stranke GLS</b> (MyGLS → Profil) in klikni <b>Preveri povezavo</b>.", "BeeZee Pošiljke › GLS – nastavitve › Povezava", "connect"),
+           ("Začni preizkus", "Na zavihku <b>Licenca</b> vpiši e-naslov in klikni <b>Začni preizkus</b>. Ključ pride po e-pošti. 10 dni začne teči šele ob prvi nalepki.", "BeeZee Pošiljke › GLS – nastavitve › Licenca", "trial"),
+          ],
+          news="Želim prejemati tudi novice o BeeZee Pošiljke. Odjava kadarkoli.",
+          help_p="Namestitev in povezavo z MyGLS naredimo brezplačno. Gesla nam ne pošiljaš – dostop nam odpreš sam in ga po koncu zapreš.",
+          help_steps=base["help_steps"][:3] + ["Ko je vtičnik nameščen, ti sporočimo – uporabnika takrat izbriši. E-pošto, geslo in številko stranke za MyGLS vpišeš sam (ali nas pokličeš in greva skupaj čez)."],
+          help_body="Pozdravljeni, prosim za brezplačno namestitev vtičnika BeeZee Pošiljke – GLS.\n\nNaslov trgovine: \nUporabnika " + HELP + " (Skrbnik) sem dodal/-a: da / še ne\n\nHvala!",
+          qs=[
+           (base["qs"][0][0], "Zip je bil razpakiran ali pa si izbral/-a napačno datoteko. Prenesi znova in naloži <b>beezee-posiljke-gls-….zip</b>."),
+           base["qs"][1],
+           ("Kje najdem številko stranke GLS?", "V MyGLS pod <b>Profil</b> (ID stranke). Za e-pošto in geslo uporabiš iste podatke kot za prijavo v MyGLS. Če MyGLS še nimaš, ga uredi pri GLS – vtičnik lahko že namestiš, dnevi preizkusa ne tečejo, dokler ne ustvariš prve nalepke."),
+           ("Imam že vtičnik za DPD – ali gre skupaj?", "Da. Oba vtičnika delujeta hkrati v isti trgovini, v skupnem meniju <b>BeeZee Pošiljke</b>. Seznam blokiranih strank pri povzetju je skupen."),
+           base["qs"][3],
+          ],
+          langnav=('<a href="%s" lang="sl" hreflang="sl" aria-current="page">SL</a><a href="/en/" lang="en" hreflang="en">EN</a><a href="%s" lang="hr" hreflang="hr">HR</a>' % (sl_p, hr_p)))
+    else:
+        t.update(path=hr_p, out="hr/posiljke/gls/preuzimanje/index.html", sales="/hr/posiljke/gls/",
+          title="Preuzimanje i instalacija | BeeZee Pošiljke – GLS",
+          desc="Kako instalirati BeeZee Pošiljke – GLS u WordPress: učitaj zip, poveži MyGLS i započni besplatno probno razdoblje.",
+          lead="Datoteka <b>beezee-posiljke-gls.zip</b> preuzima se u mapu Preuzimanja. Instalacija traje oko 5 minuta.",
+          steps=[
+           base["steps"][0], base["steps"][1],
+           ("Poveži MyGLS", "Otvori <b>BeeZee Pošiljke → GLS – nastavitve</b>, na kartici <b>Povezava</b> upiši e-mail i lozinku za MyGLS te <b>broj klijenta GLS</b> (MyGLS → Profil) i klikni <b>Preveri povezavo</b>.", "BeeZee Pošiljke › GLS – nastavitve › Povezava", "connect"),
+           ("Započni probu", "Na kartici <b>Licenca</b> upiši e-mail adresu i klikni <b>Začni preizkus</b>. Ključ stiže e-poštom. 10 dana počinje teći tek od prve naljepnice.", "BeeZee Pošiljke › GLS – nastavitve › Licenca", "trial"),
+          ],
+          news="Želim primati i novosti o BeeZee Pošiljke. Odjava u bilo kojem trenutku.",
+          help_p="Instalaciju i povezivanje s MyGLS-om radimo besplatno. Lozinku nam ne šalješ – pristup nam otvaraš sam i zatvaraš ga na kraju.",
+          help_steps=base["help_steps"][:3] + ["Kad je dodatak instaliran, javimo ti – tada obriši korisnika. E-mail, lozinku i broj klijenta za MyGLS upisuješ sam (ili nas nazoveš pa prođemo zajedno)."],
+          help_body="Pozdrav, molim besplatnu instalaciju dodatka BeeZee Pošiljke – GLS.\n\nAdresa trgovine: \nKorisnika " + HELP + " (Administrator) sam dodao/la: da / još ne\n\nHvala!",
+          qs=[
+           (base["qs"][0][0], "Zip je raspakiran ili si odabrao/la pogrešnu datoteku. Preuzmi ponovno i učitaj <b>beezee-posiljke-gls-….zip</b>."),
+           base["qs"][1],
+           ("Gdje mogu pronaći broj klijenta GLS?", "U MyGLS-u pod <b>Profil</b> (ID klijenta). Za e-mail i lozinku koristiš iste podatke kao za prijavu u MyGLS. Ako još nemaš MyGLS, dogovori ga s GLS-om – dodatak već možeš instalirati, dani probnog razdoblja ne teku dok ne izradiš prvu naljepnicu."),
+           ("Već imam dodatak za DPD – rade li zajedno?", "Da. Oba dodatka rade istodobno u istoj trgovini, u zajedničkom izborniku <b>BeeZee Pošiljke</b>. Popis blokiranih kupaca za pouzeće je zajednički."),
+           base["qs"][3],
+          ],
+          langnav=('<a href="%s" lang="sl" hreflang="sl">SL</a><a href="/en/" lang="en" hreflang="en">EN</a><a href="%s" lang="hr" hreflang="hr" aria-current="page">HR</a>' % (sl_p, hr_p)))
+    return t
+
+for _l in ("sl", "hr"):
+    T[_l].setdefault("plugin", "dpd"); T[_l].setdefault("zip", ZIP)
+    T[_l].setdefault("alt_sl", "/posiljke/prenos/"); T[_l].setdefault("alt_hr", "/hr/posiljke/preuzimanje/")
+T["gls-sl"] = _gls(T["sl"], "sl")
+T["gls-hr"] = _gls(T["hr"], "hr")
+
 CSS = """
 .pr-hero{padding:56px 120px 40px;position:relative;overflow:hidden}
 .pr-hero .wrap{max-width:900px}
@@ -195,16 +257,20 @@ def mock(kind, u, crumb):
         return '<div class="pr-win" aria-hidden="true"><div class="pr-win-top"><i></i><i></i><i></i><span>%s</span></div><div class="pr-side"><ul><li>%s</li><li>WooCommerce</li><li class="on pr-hl">%s</li><li>%s</li></ul><div>%s</div></div></div>' % (html.escape(crumb), u["dash"], u["menu"], html.escape(crumb.split("›")[0].strip()), body)
     elif kind == "connect":
         body = ('<div class="pr-tabs"><span>Pregled</span><span class="on">Povezava</span><span>Licenca</span></div>'
-                '<div class="pr-wp-field"><span>%s</span><span>trgovina_api</span></div><div class="pr-wp-field"><span>%s</span><span>••••••••</span></div>'
-                '<span class="pr-wp-btn pr-hl">%s</span> <span class="pr-badge">✓ %s</span>') % (u["user"], u["pw"], u["check"], u["ok"])
+                '<div class="pr-wp-field"><span>%s</span><span>%s</span></div><div class="pr-wp-field"><span>%s</span><span>••••••••</span></div>%s'
+                '<span class="pr-wp-btn pr-hl">%s</span> <span class="pr-badge">✓ %s</span>') % (
+            u["user"], u.get("user_v", "trgovina_api"), u["pw"],
+            ('<div class="pr-wp-field"><span>%s</span><span>%s</span></div>' % (u["client"], u["client_v"])) if u.get("client") else "",
+            u["check"], u["ok"])
     else:
         body = ('<div class="pr-tabs"><span>Pregled</span><span>Povezava</span><span class="on">Licenca</span></div>'
                 '<div class="pr-wp-field"><span>%s</span><span>ana@trgovina.si</span></div>'
                 '<span class="pr-wp-btn pri pr-hl">%s</span> <span class="pr-badge">%s</span>') % (u["email"], u["start"], u["trial"])
     return '<div class="pr-win" aria-hidden="true"><div class="pr-win-top"><i></i><i></i><i></i><span>%s</span></div><div class="pr-win-body">%s</div></div>' % (html.escape(crumb), body)
 
-def page(lang):
-    t = T[lang]; u = t["ui"]
+def page(key):
+    t = T[key]; u = t["ui"]; lang = "hr" if key.endswith("hr") else "sl"; ZIP = t["zip"]
+    prices_href = t.get("prices_href", t["sales"] + "#cene")
     from urllib.parse import quote
     steps = "".join(
         '<div class="pr-step"><div><h3><span>%d</span>%s</h3><p>%s</p></div>%s</div>' % (i + 1, h, p, mock(k, u, c))
@@ -212,7 +278,6 @@ def page(lang):
     qs = "".join('<details><summary>%s</summary><p>%s</p></details>' % (html.escape(q), a) for q, a in t["qs"])
     helpol = "".join("<li>%s</li>" % s for s in t["help_steps"])
     mailto = "mailto:%s?subject=%s&body=%s" % (HELP, quote(t["help_subj"]), quote(t["help_body"]))
-    other = "/hr/posiljke/preuzimanje/" if lang == "sl" else "/posiljke/prenos/"
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -222,8 +287,8 @@ def page(lang):
 <meta name="description" content="{t['desc']}">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://beezee.si{t['path']}">
-<link rel="alternate" hreflang="sl" href="https://beezee.si/posiljke/prenos/">
-<link rel="alternate" hreflang="hr" href="https://beezee.si/hr/posiljke/preuzimanje/">
+<link rel="alternate" hreflang="sl" href="https://beezee.si{t['alt_sl']}">
+<link rel="alternate" hreflang="hr" href="https://beezee.si{t['alt_hr']}">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <!--BZ-BASE-CSS-->
 <link rel="stylesheet" href="/assets/css/style.css">
@@ -240,7 +305,7 @@ def page(lang):
     <div class="head-right">
       <nav class="lang" aria-label="Jezik">{t['langnav']}</nav>
       <a class="head-acc" href="https://trgovina.beezee.si/moj-racun/">{t['acc']}</a>
-      <a class="btn btn-ink btn-sm head-cta" href="{t['sales']}#cene">{t['prices']}</a>
+      <a class="btn btn-ink btn-sm head-cta" href="{prices_href}">{t['prices']}</a>
       <button class="burger" id="burger" type="button" aria-label="{t['menu_l']}" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -248,7 +313,7 @@ def page(lang):
 <div class="mobile-menu" id="mobile-menu">
   <div class="top"><span>BEEZEE</span><button type="button" class="close">{t['close']}</button></div>
   <nav aria-label="{t['menu_l']}"><a href="{t['sales']}">BeeZee Pošiljke</a><a href="#navodila">{t['mail_cta']}</a><a href="#pomoc">{t['help_h']}</a><a href="https://trgovina.beezee.si/moj-racun/">{t['acc']}</a></nav>
-  <a class="btn btn-ink" href="{t['sales']}#cene">{t['prices']}</a>
+  <a class="btn btn-ink" href="{prices_href}">{t['prices']}</a>
 </div>
 
 <main>
@@ -276,7 +341,7 @@ def page(lang):
       <h2>{t['form_h']}</h2>
       <p>{t['form_p']}</p>
       <form class="pr-form" id="pr-form" action="{GUIDE}" method="post">
-        <input type="hidden" name="plugin" value="dpd"><input type="hidden" name="lang" value="{lang}"><input type="hidden" name="return" value="https://beezee.si{t['path']}">
+        <input type="hidden" name="plugin" value="{t['plugin']}"><input type="hidden" name="lang" value="{lang}"><input type="hidden" name="return" value="https://beezee.si{t['path']}">
         <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
         <input type="email" name="email" required placeholder="{t['ph']}" aria-label="E-mail" autocomplete="email">
         <label class="chk"><input type="checkbox" name="news" value="1">{t['news']}</label>
@@ -345,7 +410,7 @@ def page(lang):
 """
 
 if __name__ == "__main__":
-    for lang in ("sl", "hr"):
+    for lang in ("sl", "hr", "gls-sl", "gls-hr"):
         out = os.path.join(SRC, T[lang]["out"])
         os.makedirs(os.path.dirname(out), exist_ok=True)
         with open(out, "w", encoding="utf-8") as fh:
