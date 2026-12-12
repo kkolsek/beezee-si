@@ -34,6 +34,7 @@ Stran je čist HTML/CSS z malo JavaScripta, zgrajena po vzoru lonc.app. Brez Wor
 
 ## URL-ji
 - `/posiljke/prenos/` in `/hr/posiljke/preuzimanje/` – stran po kliku »Preizkusi brezplačno« (noindex): samodejni prenos zipa, navodilo v 4 korakih, obrazec »pošlji mi navodila« (gre na licenčni strežnik `trgovina.beezee.si/wp-json/bzl/v1/guide`, ne na beezee.si), brezplačna namestitev. HTML ustvari `python3 src/posiljke/prenos_gen.py` – ne urejaj ročno.
+- `/posiljke/navodila/` in `/posiljke/gls/navodila/` – spletna kopija navodil za uporabo vtičnikov (SL, v sitemapu). Ustvari jih `python3 src/posiljke/navodila_gen.py dpd|gls "<mapa navodila iz vtičnika>"` – po vsaki novi verziji vtičnika znova; ne urejaj ročno (besedilo se ureja v vtičniku). `build.py` mapi s slikami prekopira na strežnik.
 - `/` slovensko, `/en/` angleško, `/hr/` hrvaško (hreflang je nastavljen)
 - `/zasebnost/`, `/piskotki/`, `/impresum/` (+ EN in HR različice)
 - `/hvala/` – stran po oddaji obrazca brez JavaScripta (noindex)

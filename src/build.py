@@ -341,6 +341,7 @@ def write(rel, content):
 
 # Prodajne strani vtičnika (samostojni HTML v src/<pot>/index.html) in njihove jezikovne različice za sitemap
 POSILJKE = ("posiljke", "posiljke/gls", "hr/posiljke", "hr/posiljke/gls", "posiljke/prenos", "hr/posiljke/preuzimanje", "posiljke/gls/prenos", "hr/posiljke/gls/preuzimanje")  # prenos/preuzimanje (DPD in GLS): noindex, ni v sitemapu
+NAVODILA = ("posiljke/navodila", "posiljke/gls/navodila")  # spletna kopija navodil (SL), v sitemapu
 POSILJKE_ALT = [{"sl": "/posiljke/", "hr": "/hr/posiljke/"}, {"sl": "/posiljke/gls/", "hr": "/hr/posiljke/gls/"}]
 
 # ---------------------------------------------------------------- build
@@ -358,6 +359,13 @@ def main():
         if os.path.exists(src):
             os.makedirs(os.path.join(DIST, sub), exist_ok=True)
             shutil.copy(src, os.path.join(DIST, sub, "index.html"))
+    # Navodila za uporabo vtičnikov (spletna kopija; ustvari src/posiljke/navodila_gen.py) – cela mapa s slikami
+    for sub in NAVODILA:
+        src = os.path.join(HERE, sub)
+        if os.path.isdir(src):
+            dst = os.path.join(DIST, sub)
+            if os.path.isdir(dst): shutil.rmtree(dst)
+            shutil.copytree(src, dst)
 
     urls = []
     for lang in LANGS:
@@ -380,6 +388,8 @@ def main():
         alts += '<xhtml:link rel="alternate" hreflang="x-default" href="%s%s"/>' % (SITE, grp["sl"])
         for u in grp.values():
             sm.append('<url><loc>%s%s</loc><lastmod>%s</lastmod>%s</url>' % (SITE, u, TODAY, alts))
+    for sub in NAVODILA:
+        sm.append('<url><loc>%s/%s/</loc><lastmod>%s</lastmod></url>' % (SITE, sub, TODAY))
     for lang in LANGS:
         for key in ("home", "privacy", "cookies", "imprint", "terms"):
             alts = "".join('<xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % (l, SITE, PATHS[l][key]) for l in LANGS)

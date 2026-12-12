@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BeeZee Pošiljke – GLS · navodila za uporabo</title>
+<style>
+:root{
+  --ink:#1d2327;--muted:#646970;--line:#dcdcde;--bg:#f6f7f7;--card:#fff;
+  --blue:#2271b1;--blue-d:#135e96;--blue-l:#e8f1fa;
+  --grey:#8c8f94;--grey-l:#f0f0f1;
+  --yel:#c98f00;--yel-l:#fff4cc;
+  --ora:#d4700e;--ora-l:#ffe6cc;
+  --red:#b32d2e;--red-l:#fbe9e9;
+  --grn:#1e8a3c;--grn-l:#e2f3e6;
+  --cod:#fff;--cod-l:#7e22ce;--cod-b:#7e22ce;
+  --pudo:#0b1fa8;--gls:#061AB1;
+  --radius:10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--blue)}
+code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:#eef0f2;border:1px solid #e0e3e6;border-radius:4px;padding:0 5px}
+pre{background:#1d2327;color:#f0f0f1;padding:12px 14px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.5}
+pre code{background:none;border:0;color:inherit;padding:0}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .5em}
+h1{font-size:34px;letter-spacing:-.01em}
+h2{font-size:26px;margin-top:0;padding-top:8px;border-bottom:2px solid var(--line);padding-bottom:8px}
+h3{font-size:19px;margin-top:28px;color:#0b2a44}
+h4{font-size:16px;margin-top:20px}
+p{margin:.4em 0 .9em}
+ul,ol{padding-left:22px}
+li{margin:.25em 0}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:14px;margin:10px 0 18px}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f0f3f6;font-weight:600}
+tr:nth-child(even) td{background:#fafbfc}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:0;min-height:100vh}
+nav.toc{position:sticky;top:0;height:100vh;overflow:auto;background:#1d2327;color:#c3c4c7;padding:22px 18px;font-size:13.5px}
+nav.toc .brand{color:#fff;font-weight:700;font-size:16px;margin-bottom:4px}
+nav.toc .ver{color:#8c8f94;font-size:12px;margin-bottom:18px}
+nav.toc ol{list-style:none;padding:0;margin:0}
+nav.toc li{margin:0}
+nav.toc a{display:block;color:#c3c4c7;text-decoration:none;padding:5px 8px;border-radius:6px;border-left:3px solid transparent}
+nav.toc a:hover{background:#2c3338;color:#fff}
+nav.toc a .n{display:inline-block;width:24px;color:#8c8f94}
+main{padding:36px 48px 80px;max-width:1120px}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 30px;margin:0 0 26px}
+.hero{background:linear-gradient(135deg,#030d5c 0%,#061AB1 60%,#2a46d8 100%);color:#fff;border:0;padding:38px 40px}
+.hero p{font-size:17px;max-width:760px;color:#e4edf5}
+.hero .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.hero .meta span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 12px;font-size:13px}
+.lead{font-size:16.5px;color:#3c434a}
+/* figure */
+figure{margin:14px 0 22px;background:#f8f9fa;border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:inline-block;max-width:100%}
+figure.full{display:block}
+figure img{display:block;max-width:100%;height:auto;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+figure figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.row{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.row>*{flex:1 1 260px}
+.row.cells figure{flex:0 0 auto;width:262px}
+.row.cells figure img{width:232px}
+/* UI imitations */
+.btn{display:inline-flex;align-items:center;gap:6px;border-radius:6px;padding:4px 12px;font-weight:600;font-size:13.5px;border:1px solid var(--blue);color:var(--blue);background:#fff;white-space:nowrap;vertical-align:middle;line-height:1.5}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.danger{border-color:var(--red);color:var(--red)}
+.btn.light{border-color:var(--line);color:var(--ink)}
+.btn .c{background:rgba(0,0,0,.12);border-radius:999px;padding:0 7px;font-size:12px}
+.btn.primary .c{background:rgba(255,255,255,.25)}
+.ib{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid #c3c4c7;border-radius:6px;background:#fff;vertical-align:middle;margin:0 2px;font-size:14px;color:#1d2327}
+.ib.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.ib.danger{color:var(--red)}
+.ib svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 11px;font-weight:600;font-size:13px;background:var(--grey-l);color:#3c434a;vertical-align:middle;white-space:nowrap}
+.pill.grey{background:#eceef0;color:#3c434a}
+.pill.yel{background:var(--yel-l);color:#6b4d00}
+.pill.ora{background:var(--ora-l);color:#7a3e00}
+.pill.red{background:var(--red-l);color:var(--red)}
+.pill.grn{background:var(--grn-l);color:var(--grn)}
+.pill.old{background:#f0f0f1;color:#8c8f94}
+.tag{display:inline-block;border-radius:4px;padding:0 6px;font-size:11px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;vertical-align:middle;line-height:1.7;white-space:nowrap}
+.tag.cod{background:var(--cod-l);color:var(--cod);border:1px solid var(--cod-b)}
+.tag.pudo{background:var(--pudo);color:#fff}
+.tag.mob{background:#dc2626;color:#fff;border:1px solid #dc2626}
+.tag.hr{background:#f0f0f1;color:#50575e;border:1px solid #c3c4c7}
+.tag.test{background:#1d2327;color:#fff}
+.tag.link{background:#e8f1fa;color:#135e96;border:1px solid #9ec2e6}
+.tag.num{background:#f0f0f1;color:#50575e;text-transform:none;font-weight:600}
+.tag.next{background:#e8f1fa;color:#135e96;border:1px solid #9ec2e6}
+.led{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:4px}
+.led.grey{background:#a7aaad}.led.yel{background:#dba400}.led.ora{background:#e8841a}.led.red{background:#d63638}.led.grn{background:#1e8a3c}
+.dots{display:inline-flex;align-items:center;gap:0;vertical-align:middle}
+.dots i{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #c3c4c7;background:#fff}
+.dots b{display:inline-block;width:16px;height:2px;background:#c3c4c7}
+.dots.grey i.on{background:#8c8f94;border-color:#8c8f94}
+.dots.yel i.on{background:#dba400;border-color:#dba400}
+.dots.grn i.on{background:#1e8a3c;border-color:#1e8a3c}
+/* callouts */
+.note{border-left:4px solid var(--blue);background:var(--blue-l);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.note.warn{border-color:var(--ora);background:#fff4e8}
+.note.danger{border-color:var(--red);background:var(--red-l)}
+.note.ok{border-color:var(--grn);background:var(--grn-l)}
+.note.tip{border-color:var(--yel);background:#fffbe6}
+.note strong:first-child{display:inline-block;margin-right:4px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+.steps li{position:relative;padding:8px 0 8px 44px;border-bottom:1px dashed var(--line)}
+.steps li:last-child{border:0}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:#fff}
+.card h4{margin-top:0}
+.kv th{width:230px;background:#f8f9fa}
+.legend td:first-child{width:220px;white-space:nowrap}
+.icons td:first-child{width:60px;text-align:center}
+.icons td:nth-child(2){width:180px;font-weight:600}
+.small{font-size:13px;color:var(--muted)}
+.muted{color:var(--muted)}
+.email{border:1px solid var(--line);border-radius:8px;padding:12px 16px;background:#fff;font-size:14px}
+.email .subj{font-weight:700;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px}
+.kbd{font-weight:600}
+@media (max-width:980px){.layout{grid-template-columns:1fr}nav.toc{position:relative;height:auto}main{padding:20px 16px}section{padding:18px}}
+@media print{nav.toc{display:none}.layout{display:block}section{break-inside:avoid;border:0;padding:0 0 16px}main{max-width:none;padding:0}}
+</style>
+<meta name="description" content="Navodila za uporabo vtičnika BeeZee Pošiljke – GLS za WooCommerce: GLS nalepke prek MyGLS, tisk, stanja paketov, GLS paketomati in ParcelShopi, neprevzeti paketi po povzetju, licenca.">
+<link rel="canonical" href="https://beezee.si/posiljke/gls/navodila/">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+.bz-web{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 20px;background:#fff;border-bottom:3px solid #061AB1;font-size:14px}
+.bz-web a{text-decoration:none;font-weight:600}
+.bz-web .bz-back{color:#1d2327}
+.bz-web .bz-sp{flex:1}
+.bz-web .bz-cta{background:#f5b800;color:#1d2327;border-radius:999px;padding:6px 16px}
+.bz-web+.layout nav.toc{top:50px;height:calc(100vh - 50px)}
+html{scroll-padding-top:66px}
+@media (max-width:980px){.bz-web{position:relative}.bz-web+.layout nav.toc{top:0;height:auto}}
+@media print{.bz-web{display:none}}
+</style>
+</head>
+<body>
+<div class="bz-web"><a class="bz-back" href="/posiljke/gls/">← BeeZee Pošiljke – GLS</a><span class="bz-sp"></span><a href="/#kontakt">Pomoč</a><a class="bz-cta" href="/posiljke/gls/prenos/">Preizkusi brezplačno</a></div>
+
+<div class="layout">
+<nav class="toc">
+  <div class="brand">BeeZee Pošiljke – GLS</div>
+  <div class="ver">Navodila za uporabo · verzija 0.10.0 · december 2026</div>
+  <ol>
+    <li><a href="#uvod"><span class="n">1</span>Kaj vtičnik zna</a></li>
+    <li><a href="#namestitev"><span class="n">2</span>Namestitev in prvi koraki</a></li>
+    <li><a href="#nastavitve"><span class="n">3</span>Nastavitve – zavihek za zavihkom</a></li>
+    <li><a href="#seznam"><span class="n">4</span>Seznam naročil: orodna vrstica</a></li>
+    <li><a href="#stolpec"><span class="n">5</span>Stolpec GLS: semafor, značke, gumbi</a></li>
+    <li><a href="#ustvari"><span class="n">6</span>Ustvarjanje pošiljke</a></li>
+    <li><a href="#tisk"><span class="n">7</span>Tiskanje in brisanje nalepk</a></li>
+    <li><a href="#stanja"><span class="n">8</span>Stanja paketov in zaključevanje</a></li>
+    <li><a href="#pickup"><span class="n">9</span>GLS paketomat / ParcelShop</a></li>
+    <li><a href="#neprevzeti"><span class="n">10</span>Neprevzeti paketi po povzetju</a></li>
+    <li><a href="#blokirane"><span class="n">11</span>Blokirane stranke (povzetje)</a></li>
+    <li><a href="#eposta"><span class="n">12</span>E-pošta stranki in Moj račun</a></li>
+    <li><a href="#test"><span class="n">13</span>Testna kopija trgovine</a></li>
+    <li><a href="#cron"><span class="n">14</span>Osveževanje stanj (cron)</a></li>
+    <li><a href="#dpd"><span class="n">15</span>Skupaj z vtičnikom za DPD</a></li>
+    <li><a href="#drobno"><span class="n">16</span>Drobne, a koristne funkcije</a></li>
+    <li><a href="#tezave"><span class="n">17</span>Težave in rešitve</a></li>
+    <li><a href="#pregled"><span class="n">18</span>Pregled vseh funkcij</a></li>
+    <li><a href="#licenca"><span class="n">19</span>Licenca, preizkus in posodobitve</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<section class="hero">
+  <h1>BeeZee Pošiljke – GLS · navodila za uporabo</h1>
+  <p>Vtičnik za WooCommerce, ki GLS pošiljke ustvari, natisne, spremlja in zaključi kar iz seznama naročil – prek uradnega vmesnika MyGLS. Brez prepisovanja naslovov v MyGLS, brez ročnega preverjanja, kje je paket. Na blagajni ponudi GLS paketomate in ParcelShope z uradnim GLS zemljevidom.</p>
+  <div class="meta"><span>Verzija 0.10.0</span><span>WordPress 6.x–7.x · WooCommerce 8.x–11.x</span><span>HPOS in klasično shranjevanje naročil</span><span>MyGLS Slovenija in Hrvaška</span><span>Avtor: BeeZee.si</span></div>
+</section>
+
+<!-- 1 -->
+<section id="uvod">
+  <h2>1 · Kaj vtičnik zna</h2>
+  <p class="lead">Vse delo z GLS pošiljkami se zgodi v stolpcu <strong>GLS</strong> v seznamu naročil WooCommerce. Vsako naročilo ima svojo celico s stanjem paketa, značkami in gumbi – kar potrebujete, je en klik stran.</p>
+  <div class="grid2">
+    <div class="card"><h4>📦 Pošiljke</h4><ul>
+      <li>Ustvari GLS nalepko iz naročila (naslov, hišna številka, mobilni telefon, povzetje, več paketov, opomba na nalepki).</li>
+      <li>Ustvari nalepke za <em>vsa</em> naročila v obdelavi naenkrat ali samo za označena.</li>
+      <li>Natisne vse nenatisnjene nalepke v en PDF (A4, A6 ali termo tiskalnik).</li>
+      <li>Izbriše nalepko v MyGLS, dokler GLS paketa ne prevzame.</li>
+    </ul></div>
+    <div class="card"><h4>🚦 Sledenje in stanja</h4><ul>
+      <li>Stanja paketov se preverjajo samodejno (vsako uro, vsi paketi v enem klicu), v seznamu so prikazana kot <strong>semafor</strong>: siva → rumena → oranžna/rdeča → zelena.</li>
+      <li>Ploščice <em>Za tisk · Čaka na kurirja · Na poti · V dostavi danes · Čaka na prevzem · Dostavljeno</em> in pas <strong>Pozor</strong> za zamude, neuspešne dostave in vračila.</li>
+      <li>Naročilo se samodejno <strong>zaključi</strong>, ko so dostavljeni vsi paketi.</li>
+      <li>Iskanje naročila po številki paketa.</li>
+    </ul></div>
+    <div class="card"><h4>📍 GLS paketomat / ParcelShop</h4><ul>
+      <li>Način dostave z uradnim GLS zemljevidom na blagajni (klasična in blokovna blagajna).</li>
+      <li>Preverjanje GLS omejitev: 40 kg, predal paketomata 60 × 55 × 40 cm, rezerva za embalažo.</li>
+      <li>Povzetje po načinu dostave (paketomat in ParcelShop / samo ParcelShopi / nikoli) in omejitev zneska.</li>
+      <li>Rok prevzema, opomnik stranki, ročna potrditev prevzema.</li>
+    </ul></div>
+    <div class="card"><h4>✉️ Stranka</h4><ul>
+      <li>E-pošta »Paket je na poti« s sledilno povezavo (SL / HR po jeziku naročila).</li>
+      <li>Sledilna povezava v e-pošti »Naročilo zaključeno« in v Moj račun.</li>
+      <li>Opomnik za prevzem paketa po povzetju.</li>
+      <li>Neprevzeti paketi: status »Neprevzeto«, vračilo na zalogo, samodejna blokada povzetja za ponavljajoče stranke.</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="namestitev">
+  <h2>2 · Namestitev in prvi koraki</h2>
+  <h3>Kaj potrebujete</h3>
+  <ul>
+    <li>WordPress z WooCommerce (deluje s HPOS – novim shranjevanjem naročil – in s klasičnim).</li>
+    <li>GLS <strong>MyGLS</strong> račun: slovenski (<code>mygls.si</code>) ali hrvaški (<code>mygls.hr</code>). Potrebujete e-pošto in geslo, s katerima se prijavite v MyGLS, in <strong>številko stranke GLS</strong> (MyGLS → Profil). Posebna aktivacija vmesnika pri GLS ni potrebna.</li>
+  </ul>
+  <h3>Namestitev</h3>
+  <ol class="steps">
+    <li>V WordPressu odprite <strong>Vtičniki → Dodaj nov → Naloži vtičnik</strong>, izberite preneseno datoteko vtičnika (npr. <code>beezee-posiljke-gls-0.10.0.zip</code>) in kliknite <span class="btn primary">Namesti zdaj</span>, nato <span class="btn">Omogoči</span>.</li>
+    <li>V levi vrstici se pojavi meni <strong>BeeZee Pošiljke</strong> s podmeniji <em>GLS – nastavitve</em>, <em>GLS – navodila</em> in <em>Blokirane stranke</em> (če imate tudi vtičnik za DPD, sta v istem meniju še podmeniji DPD). Odprite <strong>BeeZee Pošiljke → GLS – nastavitve</strong>. Zavihek <strong>Pregled</strong> ima seznam »Prvi koraki«, ki se sproti obkljukuje.</li>
+    <li>Zavihek <strong>Povezava</strong>: izberite, kje imate MyGLS račun (GLS Slovenija ali GLS Hrvaška), vpišite e-pošto, geslo in številko stranke ter kliknite <span class="btn primary">Preveri povezavo</span>. Preverjanje deluje tudi pred shranjevanjem. Nato kliknite <span class="btn primary">Shrani spremembe</span> na dnu strani.</li>
+    <li>Zavihek <strong>Nalepke</strong>: izberite <strong>tiskalnik / obliko nalepk</strong> in preverite <strong>naslov pošiljatelja</strong> (pod <em>Več možnosti</em> – kraj, kjer kurir prevzame pakete).</li>
+    <li>Zavihek <strong>Licenca</strong>: kliknite <span class="btn primary">Začni preizkus</span> ali vpišite kupljeni licenčni ključ in kliknite <span class="btn primary">Aktiviraj</span> – glej <a href="#licenca">Licenca</a>.</li>
+    <li>Če želite paketomate in ParcelShope na blagajni: <strong>WooCommerce → Nastavitve → Dostava</strong>, v dostavni coni dodajte način <strong>GLS paketomat / ParcelShop</strong> (<a href="#pickup">poglavje 9</a>). Če jih ne uporabljate, na Pregledu kliknite <em>Ne uporabljam paketomatov</em>.</li>
+    <li>Odprite <strong>WooCommerce → Naročila</strong>. Nad seznamom je nova orodna vrstica GLS, v seznamu pa stolpec <strong>GLS</strong>. Pripravljeno.</li>
+  </ol>
+  <div class="note tip"><strong>Nasvet:</strong> za nadgradnjo naložite novo različico zip datoteke čez staro (WordPress ponudi »Zamenjaj trenutno z naloženo«) ali kliknite <em>Posodobi</em> v seznamu vtičnikov. Nastavitve in podatki o pošiljkah ostanejo.</div>
+  <div class="note"><strong>Varnost:</strong> geslo za MyGLS se v bazi shrani <strong>šifrirano</strong> in se v nastavitvah ne izpisuje več. Lahko ga namesto tega vpišete v <code>wp-config.php</code> kot <code>define( 'DG_GLS_PASS', '…' );</code> – takrat je polje v nastavitvah zaklenjeno.</div>
+</section>
+
+<!-- 3 -->
+<section id="nastavitve">
+  <h2>3 · Nastavitve – zavihek za zavihkom</h2>
+  <p>Vse nastavitve so v <strong>BeeZee Pošiljke → GLS – nastavitve</strong>, razdeljene na zavihke. Ob nastavitvah je kratka razlaga; daljšo odpre modri <span class="btn">i</span>. Redke nastavitve so pod <em>Več možnosti</em>. Gumb <span class="btn primary">Shrani spremembe</span> je vedno viden na dnu in shrani vse zavihke hkrati.</p>
+
+  <h3>Pregled</h3>
+  <figure class="full"><img src="img/nastavitve-pregled.webp" alt="Nastavitve: zavihek Pregled"><figcaption>Stanje povezave, licence, osveževanja in mer izdelkov, prvi koraki in povzetek vklopljenega.</figcaption></figure>
+  <p>Kartice na vrhu pokažejo, ali povezava z MyGLS deluje, stanje licence, kdaj so se stanja paketov nazadnje osvežila in koliko izdelkov nima vpisanih mer. Seznam <strong>Prvi koraki</strong> (poveži MyGLS, dodaj način dostave »GLS paketomat / ParcelShop«, ustvari prvo nalepko) se obkljuka sam, ko je korak narejen. Če paketomatov in ParcelShopov ne uporabljate, pri tem koraku kliknite <strong>Ne uporabljam paketomatov</strong> – korak se prikaže kot preskočen; enako stikalo je v zavihku <em>Paketomat in povzetje</em>. Ko so vsi koraki opravljeni, se seznam skrči v eno vrstico (<em>vse urejeno</em>). <strong>Na kratko, kaj je vklopljeno</strong> povzame najpomembnejše nastavitve.</p>
+
+  <h3>Povezava</h3>
+  <figure class="full"><img src="img/nastavitve-povezava.webp" alt="Nastavitve: zavihek Povezava"></figure>
+  <table class="kv">
+    <tr><th>Kje imate MyGLS račun</th><td><strong>GLS Slovenija (mygls.si)</strong> ali <strong>GLS Hrvaška (mygls.hr)</strong> – GLS, s katerim imate pogodbo, torej tista stran MyGLS, na katero se prijavljate. To ni država kupcev: pošiljke v Hrvaško in druge države gredo prek istega računa, država se vzame iz naslova prejemnika. Ime strežnika se pod izbiro sproti spremeni.</td></tr>
+    <tr><th>E-pošta (uporabniško ime) / Geslo</th><td>Isti podatki kot za prijavo v MyGLS. Geslo se shrani šifrirano in se ne izpiše; polje izpolnite samo, če ga želite zamenjati.</td></tr>
+    <tr><th>Številka stranke GLS</th><td>Najdete jo v MyGLS → Profil (ID stranke, npr. 492373129).</td></tr>
+    <tr><th><span class="btn primary">Preveri povezavo</span></th><td>Preveri vse podatke skupaj (izbrani GLS, e-pošto, geslo in številko stranke) – tudi tiste, ki še niso shranjeni. Če ne uspe, se izpiše razlog. Če ste preverili še neshranjene podatke, ne pozabite klikniti <em>Shrani spremembe</em>.</td></tr>
+  </table>
+
+  <h3>Nalepke</h3>
+  <figure class="full"><img src="img/nastavitve-nalepke-vec.webp" alt="Nastavitve: zavihek Nalepke z odprtimi možnostmi"><figcaption>Zavihek Nalepke z odprtim razdelkom <em>Več možnosti</em>.</figcaption></figure>
+  <table class="kv">
+    <tr><th>Tiskalnik / oblika</th><td><strong>A4 – 4 nalepke na list</strong> (2 × 2 ali 4 × 1, navaden tiskalnik), <strong>Connect</strong> (nalepka A6), <strong>termo tiskalnik</strong> (PDF ali ZPL 203 / 300 dpi) in <strong>ShipIt termo</strong> (PDF ali ZPL). ZPL nalepke se prenesejo kot datoteka za termo tiskalnik.</td></tr>
+    <tr><th>Prvo mesto na listu A4</th><td>Na kateri nalepki (1–4) naj se tisk začne – za napol porabljen list. Velja samo za A4 (1 = zgoraj levo).</td></tr>
+    <tr><th>Vsebina na nalepki</th><td>Kaj se izpiše v polje »Content« na nalepki. <code>{order}</code> = številka naročila. Prazno = »Naročilo 24181«. Opomba iz okna za nalepko se doda na konec.</td></tr>
+    <tr><th>Privzeta teža</th><td>GLS teže ne potrebuje – privzeta teža se uporabi samo za opozorila pri paketomatu, če izdelki nimajo vpisane teže.</td></tr>
+    <tr><th>Po ustvarjeni nalepki</th><td>☐ <em>naročilo takoj označi kot Zaključeno</em>. Večina trgovin to pusti izključeno in uporablja zaključevanje ob dostavi (zavihek Stanja paketov).</td></tr>
+    <tr><th>Obvestila GLS prejemniku</th><td><strong>e-pošta (FlexDelivery – FDS)</strong>, <strong>SMS (FlexDelivery SMS – FSS)</strong> – samo skupaj z e-pošto – in <strong>SMS predobvestilo (SM2)</strong>. Za spletne trgovine GLS priporoča FDS in FSS. Vklopite samo storitve, ki jih imate v pogodbi z GLS.</td></tr>
+    <tr><th>Telefon na nalepki <small>(Več možnosti)</small></th><td>☐ <em>ne izpiši telefonskih številk na nalepki</em>.</td></tr>
+    <tr><th>Predpona reference <small>(Več možnosti)</small></th><td>Neobvezno, največ 6 znakov. Doda se pred številko naročila v referenci pošiljke in povzetja v MyGLS (npr. <code>MT24181</code>). Priporočamo začetnici trgovine, če prek istega MyGLS računa pošiljate za več trgovin; z eno trgovino pustite prazno.</td></tr>
+    <tr><th>Naslov pošiljatelja (prevzem) <small>(Več možnosti)</small></th><td>Naziv, ulica, hišna številka, pošta in kraj, država, kontaktna oseba, telefon, e-pošta – kraj, kjer kurir prevzame pakete. Prazna polja se izpolnijo iz nastavitev trgovine (WooCommerce → Nastavitve → Splošno). GLS sprejme hišno številko samo kot število – črko ali dodatek vpišite v drugo polje.</td></tr>
+  </table>
+
+  <h3>Paketomat in povzetje</h3>
+  <figure class="full"><img src="img/nastavitve-pickup-vec.webp" alt="Nastavitve: zavihek Paketomat in povzetje"></figure>
+  <table class="kv">
+    <tr><th>Paketomati in ParcelShopi</th><td>☑ <em>uporabljam GLS paketomate in ParcelShope</em>. Izklop skrije korak iz Prvih korakov in zemljevid na blagajni.</td></tr>
+    <tr><th>Povzetje v paketomatu in na ParcelShopu</th><td>Za vsak način dostave <em>GLS paketomat / ParcelShop</em> (po dostavnih conah) izberete: <em>Dovoli (paketomat in ParcelShop)</em>, <em>Samo na ParcelShopih (ne v paketomatu)</em> ali <em>Nikoli</em>. To je ista nastavitev kot v WooCommerce → Nastavitve → Dostava pri tem načinu – spremenite jo lahko tu ali tam (povezava <em>uredi način dostave</em>). Dostava na naslov ostane nespremenjena. Kadar je povzetje kje dovoljeno, nastavite še največji znesek (npr. 250 €; 0 = brez meje) in kaj se zgodi nad mejo: <em>skrij plačilo po povzetju</em>, <em>samo opozori (v administraciji)</em> ali <em>brez omejitve</em>.<br><strong>V paketomatu prejemnik povzetje plača s kartico ali FLIK</strong> – gotovine ni. Če zemljevid za izbrano točko sporoči, da plačila ne sprejema, se povzetje za to točko ne ponudi.</td></tr>
+    <tr><th>Mere izdelkov</th><td>Koliko izdelkov nima vpisanih mer (povezava <em>pokaži seznam</em>). Največji predal paketomata je <strong>60 × 55 × 40 cm</strong>, GLS sprejme pakete do <strong>40 kg</strong>. Brez mer vtičnik ne more preveriti, ali izdelek gre v predal – glej <a href="#pickup">GLS paketomat / ParcelShop</a>.</td></tr>
+    <tr><th>Način dostave</th><td>Kje dodate način »GLS paketomat / ParcelShop« in kaj nastavite pri njem – <a href="#pickup">poglavje 9</a>.</td></tr>
+    <tr><th>Neprevzeti paketi po povzetju</th><td>☑ samodejno pošlji kupcu <strong>opomnik</strong> (enkrat), ko ga paket po povzetju čaka na ParcelShopu · ☐ <em>tudi za paketomat</em> – zadnji dan roka prevzema (GLS dan po vstavitvi v paketomat pošlje svoj opomnik) · ☑ ko se paket po povzetju vrača k vam, naročilo dobi status <strong>Neprevzeto</strong> · ☑ in izdelki se vrnejo na zalogo · samodejna blokada povzetja: vklop in število neprevzetih paketov (1 ali 2, privzeto 2) nastavite na strani <a href="#blokirane">Blokirane stranke</a> – velja za DPD in GLS skupaj. Podrobno v <a href="#neprevzeti">Neprevzeti paketi</a>.</td></tr>
+    <tr><th>Roki GLS in dan opomnika <small>(razširitev)</small></th><td>Koliko časa GLS hrani paket: <strong>paketomat (SI) 96 ur</strong> od vstavitve, <strong>ParcelShop (SI) 4 dni</strong> poleg dneva dostave, <strong>Hrvaška 5 delovnih dni</strong> (paketomat in ParcelShop). Iz tega vtičnik izračuna rok »Paket vas čaka do …« v opomniku in oranžno oznako zadnji dan. Kateri dan po prihodu gre opomnik za ParcelShop: Slovenija 3., Hrvaška 3. dan (1 = isti dan, 0 = brez opomnika). Privzete vrednosti so po pravilih GLS.</td></tr>
+  </table>
+
+  <h3>Stanja paketov</h3>
+  <figure class="full"><img src="img/nastavitve-stanja.webp" alt="Nastavitve: zavihek Stanja paketov"></figure>
+  <table class="kv">
+    <tr><th>Ko so dostavljeni vsi paketi</th><td>☑ naročilo »V obdelavi« samodejno prestavi v <strong>Zaključeno</strong>. Naročilo »Zadržano« (npr. še neplačano nakazilo) ostane zadržano z značko <span class="tag mob">Dostavljeno, neplačano</span>; ko ga ob plačilu prestavite v »V obdelavi«, se zaključi samo.</td></tr>
+    <tr><th>Zamuda</th><td>Paket je v zamudi, če ni dostavljen v nastavljenem številu <strong>delovnih dni</strong> od prevzema pri GLS (privzeto 3; sobote in nedelje se ne štejejo). Velja za filter <em>Zamuda</em> in oranžno značko v stolpcu GLS.</td></tr>
+    <tr><th>Obarvane vrstice</th><td>☑ v seznamu naročil obarvaj vrstice po stanju paketa – glej <a href="#stolpec">Stolpec GLS</a>.</td></tr>
+    <tr><th>Zelena oznaka »Dostavljeno«</th><td>Po koliko dneh postane bleda (privzeto 7; 0 = vedno močno zelena). Tako hitreje vidite pakete, ki so še na poti.</td></tr>
+    <tr><th>Osveževanje</th><td>Stanja se osvežijo samodejno vsako uro; zraven piše zadnja in naslednja osvežitev – glej <a href="#cron">Osveževanje stanj</a>.</td></tr>
+  </table>
+
+  <h3>E-pošta strankam</h3>
+  <figure class="full"><img src="img/nastavitve-eposta.webp" alt="Nastavitve: zavihek E-pošta strankam"></figure>
+  <table class="kv">
+    <tr><th>Paket je na poti</th><td>☑ kupec dobi e-pošto s številko paketa in povezavo za sledenje, ko GLS prevzame paket. Vsak paket samo enkrat; ne za preklicana naročila.</td></tr>
+    <tr><th>Opomnik za prevzem</th><td>☑ paket po povzetju čaka na ParcelShopu (in v paketomatu, če je vklopljeno) – dan in roki so v zavihku <em>Paketomat in povzetje</em>.</td></tr>
+    <tr><th>Sledilna povezava</th><td>☑ v e-pošti »Naročilo zaključeno« in v Moj račun – kupec vedno vidi, kje je paket.</td></tr>
+    <tr><th>Uredi besedilo</th><td>Odpre WooCommerce → Nastavitve → E-pošta za to sporočilo: zadeva, naslov in dodatno besedilo. Kupci s Hrvaške dobijo sporočilo v hrvaščini. Podrobno v <a href="#eposta">E-pošta stranki</a>.</td></tr>
+  </table>
+
+  <h3>Licenca</h3>
+  <p>Stanje licence ali preizkusa, vpis ključa, nakup, preverjanje in deaktivacija – glej <a href="#licenca">Licenca, preizkus in posodobitve</a>.</p>
+</section>
+
+<!-- 4 -->
+<section id="seznam">
+  <h2>4 · Seznam naročil: orodna vrstica</h2>
+  <p>Nad seznamom naročil (<strong>WooCommerce → Naročila</strong>) je orodna vrstica GLS z modro značko <strong>GLS</strong>. Vse, kar je v njej, je klikljivo – vsak števec je filter.</p>
+  <figure class="full"><img src="img/orodna-vrstica.webp" alt="Orodna vrstica GLS nad seznamom naročil"><figcaption>Zgornja vrstica: hitri filtri dela in gumbi za množično ustvarjanje in tisk. Srednja: pot paketa. Spodnja: pas Pozor in podatki o osveževanju.</figcaption></figure>
+
+  <h3>Hitri filtri (zgornja vrstica)</h3>
+  <table class="legend">
+    <tr><td><span class="btn primary" style="padding:2px 10px">Vsa</span></td><td>Brez GLS filtra – vsa naročila.</td></tr>
+    <tr><td><strong>N brez pošiljke</strong></td><td>Naročila »V obdelavi« in »Zadržano«, ki še nimajo GLS pošiljke. To je vaš seznam dela za danes.</td></tr>
+    <tr><td><strong>N za tisk</strong></td><td>Nalepke so ustvarjene, a še niso natisnjene.</td></tr>
+    <tr><td><strong>N napake</strong></td><td>Ustvarjanje pošiljke ni uspelo (manjka hišna številka, MyGLS je zavrnil …). V celici je razlog in gumb za popravek.</td></tr>
+    <tr><td><strong>N dostavljeno, neplačano</strong></td><td>Vsi paketi so dostavljeni, naročilo pa je še »Zadržano« (npr. neplačano bančno nakazilo).</td></tr>
+  </table>
+  <p>Števec pri filtru je <strong>sive barve</strong>, če je 0, in <strong>odebeljen</strong>, če je kaj za narediti.</p>
+
+  <h3>Gumbi za množično delo</h3>
+  <table class="legend">
+    <tr><td><span class="btn primary" style="background:#dc2626;border-color:#dc2626">＋ Ustvari <span class="c">3</span></span></td><td>Ustvari GLS pošiljke za <strong>vsa</strong> naročila »V obdelavi« brez pošiljke – s podatki iz naročil. Naročila z napako se preskočijo in dobijo oznako <em>napaka</em>; poglejte jih prek filtra <em>napake</em>.</td></tr>
+    <tr><td><span class="btn">🖶 Natisni <span class="c">1</span></span></td><td>Natisne <strong>vse nenatisnjene</strong> nalepke v en PDF (največ 99 pošiljk naenkrat).</td></tr>
+    <tr><td><span class="btn light">Označena ▾</span></td><td>Isto, a samo za naročila, ki ste jih <strong>označili s kljukico</strong> v seznamu: <em>Ustvari za označena</em>, <em>Natisni označena</em>.</td></tr>
+    <tr><td><span class="btn light">?</span></td><td>Odpre ta navodila (poglavje o stolpcu GLS).</td></tr>
+  </table>
+
+  <h3>Pot paketa (ploščice)</h3>
+  <p>Šest ploščic prikazuje, koliko naročil je v posamezni fazi. Vsako naročilo je šteto samo enkrat – po <strong>najslabšem</strong> paketu (če ima naročilo dva paketa in je eden dostavljen, drugi pa na poti, je naročilo »Na poti«).</p>
+  <table class="legend">
+    <tr><td>🖶 <strong>Za tisk</strong></td><td>Nalepka je ustvarjena, še ni natisnjena – opravilo za vas (bela ploščica s črtkano obrobo). Ko nalepko natisnete, naročilo preide v »Čaka na kurirja«.</td></tr>
+    <tr><td><span class="led grey"></span><strong>Čaka na kurirja</strong></td><td>Nalepka je natisnjena, GLS paketa še ni prevzel.</td></tr>
+    <tr><td><span class="led yel"></span><strong>Na poti</strong></td><td>GLS je paket prevzel, paket potuje.</td></tr>
+    <tr><td><span class="led yel"></span><strong>V dostavi danes</strong></td><td>Paket je danes na dostavnem vozilu.</td></tr>
+    <tr><td><span class="led yel"></span><strong>Čaka na prevzem</strong></td><td>Paket je v paketomatu ali na ParcelShopu, stranka ga še ni prevzela.</td></tr>
+    <tr><td><span class="led grn"></span><strong>Dostavljeno</strong></td><td>Vsi paketi naročila so dostavljeni (zadnjih 30 dni).</td></tr>
+  </table>
+
+  <h3>Pas <span style="color:var(--red)">⚠ Pozor</span></h3>
+  <p>Prikaže se samo, kadar je kaj narobe. Vsak števec je filter:</p>
+  <ul>
+    <li><span class="led ora"></span><strong>Neuspešna dostava</strong> – poskus dostave ni uspel (stranke ni bilo, napačen naslov …); razlog sporoči GLS.</li>
+    <li><span class="led ora"></span><strong>Zamuda</strong> – paket ni dostavljen več delovnih dni po prevzemu (nastavitev <em>Zamuda</em>).</li>
+    <li><span class="led red"></span><strong>Vrača se</strong> – paket se vrača pošiljatelju (tudi: potekel rok prevzema v paketomatu ali na ParcelShopu).</li>
+  </ul>
+  <figure class="full"><img src="img/filter-zamuda.webp" alt="Izbran filter Zamuda"><figcaption>Izbran filter je obarvan; z gumbom <em>Vsa</em> se vrnete na celoten seznam.</figcaption></figure>
+
+  <h3>Osveževanje</h3>
+  <p>Desno spodaj piše, kdaj so bila stanja nazadnje preverjena pri GLS in kdaj bodo naslednjič. Če so stanja ob odprtju seznama starejša od ure, se osvežijo <strong>v ozadju</strong>.</p>
+</section>
+
+<!-- 5 -->
+<section id="stolpec">
+  <h2>5 · Stolpec GLS: semafor, značke, gumbi</h2>
+  <p>Vsako naročilo ima v stolpcu GLS svojo celico. Zgoraj so tri <strong>pike napredka</strong> (1 nalepka ustvarjena · 2 natisnjena · 3 na poti / dostavljeno), pod njimi <strong>značka stanja</strong>, številka paketa, dodatne značke in gumbi.</p>
+  <figure class="full"><img src="img/seznam.webp" alt="Seznam naročil s stolpcem GLS"><figcaption>Seznam naročil z orodno vrstico in stolpcem GLS. Vsa imena so izmišljena.</figcaption></figure>
+
+  <h3>Semafor – barve stanj</h3>
+  <p>Barva pik in značke vam pove, ali morate kaj narediti, ne da bi brali vsako celico posebej:</p>
+  <table class="legend">
+    <tr><td><span class="pill grey"><span class="led grey"></span>siva</span></td><td><strong>Pri nas.</strong> Brez pošiljke, nalepka ustvarjena / natisnjena, GLS paketa še ni prevzel.</td></tr>
+    <tr><td><span class="pill yel"><span class="led yel"></span>rumena</span></td><td><strong>V teku.</strong> Na poti, v dostavi danes, čaka na prevzem v paketomatu ali na ParcelShopu.</td></tr>
+    <tr><td><span class="pill ora"><span class="led ora"></span>oranžna</span></td><td><strong>Pozornost.</strong> Zamuda, neuspešna dostava, nalepka ustvarjena ali natisnjena, a GLS paketa ni prevzel več kot 1 delovni dan, zadnji dan roka prevzema.</td></tr>
+    <tr><td><span class="pill red"><span class="led red"></span>rdeča</span></td><td><strong>Problem.</strong> Paket se vrača, neprevzeto, napaka pri ustvarjanju.</td></tr>
+    <tr><td><span class="pill grn"><span class="led grn"></span>zelena</span></td><td><strong>Dostavljeno.</strong> Po nastavljenih dneh (privzeto 7) značka zbledi v sivo – zato imata dve dostavljeni naročili lahko različno barvo.</td></tr>
+  </table>
+  <p><strong>Obarvane vrstice:</strong> naročila, pri katerih morate ukrepati – brez pošiljke (temno siv trak), zamuda, neuspešna dostava, pozabljena nalepka, zadnji dan roka prevzema (oranžen trak) ter vrača se / neprevzeto (rdeč trak) – imajo na levi debel barvni trak in rahlo obarvano ozadje. Paketi na poti imajo tanek rumen trak, dostavljena naročila so bolj bleda. Če vam je barvnih vrstic preveč, jih izklopite v <em>Nastavitve → Stanja paketov → Obarvane vrstice</em>; značke v stolpcu ostanejo obarvane.</p>
+  <p>Glava stolpca je modra značka <strong>GLS</strong> – če imate tudi vtičnik za DPD, ima njegov stolpec rdečo značko <strong>DPD</strong>.</p>
+
+  <h3>Primeri celic</h3>
+  <div class="row cells">
+    <figure><img src="img/celica-brez.webp" alt=""><figcaption><strong>Brez pošiljke.</strong> Povzetje 54 €. Gumba: ustvari, uredi.</figcaption></figure>
+    <figure><img src="img/celica-hr.webp" alt=""><figcaption>Brez pošiljke, naslov na <strong>Hrvaškem</strong> (značka HR).</figcaption></figure>
+    <figure><img src="img/celica-brez-hisne.webp" alt=""><figcaption>Manjka <strong>hišna številka</strong>, telefon ni videti kot mobilni – popravite v oknu <em>Uredi</em>.</figcaption></figure>
+    <figure><img src="img/celica-ustvarjena.webp" alt=""><figcaption><strong>Ustvarjena</strong>, še ne natisnjena – gumb za tisk je modro poudarjen.</figcaption></figure>
+    <figure><img src="img/celica-natisnjena.webp" alt=""><figcaption><strong>Čaka na kurirja</strong> – natisnjena, GLS je še ni prevzel. Po enem delovnem dnevu brez prevzema postane oranžna.</figcaption></figure>
+    <figure><img src="img/celica-na-poti.webp" alt=""><figcaption><strong>Na poti</strong> – GLS je paket prevzel.</figcaption></figure>
+    <figure><img src="img/celica-v-dostavi.webp" alt=""><figcaption><strong>V dostavi danes</strong>, s povzetjem.</figcaption></figure>
+    <figure><img src="img/celica-caka-prevzem.webp" alt=""><figcaption><strong>Čaka na prevzem</strong> na ParcelShopu, 2 dneva. Modra kljukica = ročno označi kot prevzeto.</figcaption></figure>
+    <figure><img src="img/celica-paketomat-zadnji-dan.webp" alt=""><figcaption>Paket v <strong>paketomatu</strong> – zadnji dan roka prevzema, zato oranžno.</figcaption></figure>
+    <figure><img src="img/celica-neuspesna.webp" alt=""><figcaption><strong>Neuspešna dostava</strong> z razlogom, ki ga sporoči GLS, in časom.</figcaption></figure>
+    <figure><img src="img/celica-zamuda.webp" alt=""><figcaption><strong>Zamuda</strong> – paket ni dostavljen 5 delovnih dni po prevzemu; zadnje stanje pri GLS.</figcaption></figure>
+    <figure><img src="img/celica-vraca-se.webp" alt=""><figcaption><strong>Vrača se</strong> (potekel rok prevzema) + <em>Neprevzeto</em> – paket po povzetju, ki ga stranka ni prevzela.</figcaption></figure>
+    <figure><img src="img/celica-dostavljeno.webp" alt=""><figcaption><strong>Dostavljeno</strong> z datumom. Ostane samo gumb za sledenje.</figcaption></figure>
+    <figure><img src="img/celica-dostavljeno-staro.webp" alt=""><figcaption>Dostavljeno pred več kot 7 dnevi – značka je zbledela.</figcaption></figure>
+  </div>
+
+  <h3>Značke</h3>
+  <table class="legend">
+    <tr><td><span class="tag cod">Povzetje 25,00 €</span></td><td>Naročilo je plačano po povzetju; znesek gre na nalepko.</td></tr>
+    <tr><td><span class="tag hr">HR</span></td><td>Naslov prejemnika je na Hrvaškem (e-pošta stranki bo v hrvaščini).</td></tr>
+    <tr><td><span class="tag pudo">ParcelShop</span> <span class="tag pudo">Paketomat</span></td><td>Dostava na prevzemno mesto; ob prehodu z miško vidite ime in naslov točke.</td></tr>
+    <tr><td><span class="tag mob">Brez hišne št.</span></td><td>V naslovu ni hišne številke – GLS jo zahteva posebej. Vpišite jo v oknu <em>Uredi</em>.</td></tr>
+    <tr><td><span class="tag mob">Ni mobilna?</span></td><td>Telefon ni videti kot mobilna številka. GLS na mobilno številko pošilja SMS obvestila (FSS, SM2) – po potrebi jo popravite v oknu <em>Uredi</em>. Nalepka se vseeno ustvari.</td></tr>
+    <tr><td><span class="tag mob">Neprevzeto</span></td><td>Paket po povzetju se je vrnil – naročilo ima status »Neprevzeto«.</td></tr>
+    <tr><td><span class="tag mob">Povzetje blokirano</span></td><td>Stranka ima blokirano plačilo po povzetju (naročilo je bilo oddano pred blokado ali ročno).</td></tr>
+    <tr><td><span class="tag mob">Dostavljeno, neplačano</span></td><td>Vsi paketi dostavljeni, naročilo še »Zadržano«. Ko prejmete plačilo, ga prestavite v »V obdelavi« – zaključi se samo.</td></tr>
+  </table>
+  <p>Če manjka prijava v MyGLS ali licenca, celica namesto stanja pokaže, kaj manjka (<em>Manjka prijava v MyGLS</em>, <em>Ni licence</em>), s povezavo na pravi zavihek nastavitev.</p>
+
+  <h3>Gumbi v celici</h3>
+  <p>Ob prehodu z miško vsak gumb pokaže opis. Kateri gumbi so prikazani, je odvisno od stanja pošiljke.</p>
+  <table class="icons">
+    <tr><th></th><th>Gumb</th><th>Kaj naredi</th></tr>
+    <tr><td><span class="ib primary" style="background:#dc2626;border-color:#dc2626">＋</span></td><td>Ustvari pošiljko pri GLS</td><td>Ustvari GLS nalepko s podatki iz naročila (brez okna).</td></tr>
+    <tr><td><span class="ib">✎</span></td><td>Uredi podatke / več paketov</td><td>Odpre okno, kjer popravite ulico, hišno številko, telefon, število paketov in opombo (<a href="#ustvari">poglavje 6</a>). Pri napaki: <em>Popravi podatke in ustvari</em> ali <em>Poskusi znova</em>.</td></tr>
+    <tr><td><span class="ib primary">🖶</span></td><td>Natisni nalepko</td><td>Odpre PDF nalepke. Modro poudarjen, dokler nalepka ni natisnjena; potem <em>Natisni ponovno</em>.</td></tr>
+    <tr><td><span class="ib">📍</span></td><td>Sledenje paketu</td><td>Odpre GLS sledenje za ta paket.</td></tr>
+    <tr><td><span class="ib">↻</span></td><td>Osveži stanje</td><td>Takoj preveri stanje pri GLS – tudi če je bila nalepka natisnjena v MyGLS ali če želite preveriti, ali je GLS paket že prevzel.</td></tr>
+    <tr><td><span class="ib danger">🗑</span></td><td>Izbriši pošiljko</td><td>Izbriše pošiljko v MyGLS – samo dokler je GLS še ni prevzel.</td></tr>
+    <tr><td><span class="ib danger">✕</span></td><td>Odstrani številko</td><td>Odstrani številko paketa samo iz naročila (npr. če je bila pošiljka že izbrisana v MyGLS). V MyGLS se nič ne spremeni.</td></tr>
+    <tr><td><span class="ib primary">✓</span></td><td>Označi kot prevzeto</td><td>Pri paketomatu / ParcelShopu: stranka je paket prevzela, GLS pa tega (še) ni sporočil.</td></tr>
+  </table>
+  <div class="note"><strong>Potrditev:</strong> brisanje in blokade vedno najprej vprašajo »Res?« – nič se ne zgodi po nesreči. Dvojni klik ali dve odprti okni hkrati ne ustvarita dveh nalepk.</div>
+</section>
+
+<!-- 6 -->
+<section id="ustvari">
+  <h2>6 · Ustvarjanje pošiljke</h2>
+  <p>Pošiljko lahko ustvarite na tri načine: z gumbom <span class="ib primary" style="background:#dc2626;border-color:#dc2626">＋</span> v celici (brez vprašanj, s podatki iz naročila), z gumbom <span class="btn primary" style="background:#dc2626;border-color:#dc2626">＋ Ustvari</span> v orodni vrstici za vsa naročila naenkrat, ali prek okna <span class="ib">✎</span>, kjer podatke najprej preverite.</p>
+
+  <div class="row">
+    <figure><img src="img/okno-nalepka.webp" alt="Okno GLS pošiljka" style="width:360px"><figcaption>Okno za ustvarjanje pošiljke z možnostjo popravkov.</figcaption></figure>
+    <div>
+      <h3 style="margin-top:0">Polja v oknu</h3>
+      <table class="kv">
+        <tr><th>Ulica / Hišna št.</th><td>Vtičnik hišno številko sam izloči iz naslova. Če je ne najde, polje opozori rdeče – GLS hišno številko zahteva posebej (samo število; dodatek, npr. »a«, gre v ulico ali drugo polje).</td></tr>
+        <tr><th>Mobilni telefon</th><td>Številka se normalizira v mednarodno obliko (386…, 385…). Okno opozori, če ni videti kot mobilna.</td></tr>
+        <tr><th>Št. paketov</th><td>1–99. Vsak paket dobi svojo nalepko in sledilno številko. Povzetje velja za celo pošiljko.</td></tr>
+        <tr><th>Opomba (na nalepki)</th><td>Doda se v polje »Content« na nalepki (za vsebino iz nastavitve <em>Vsebina na nalepki</em>).</td></tr>
+      </table>
+      <p>Okno opozori tudi na težo nad mejo paketomata, kadar gre paket v paketomat.</p>
+      <p><span class="btn">Prekliči</span> <span class="btn primary">Ustvari pošiljko</span></p>
+    </div>
+  </div>
+
+  <h3>Kaj se zgodi ob ustvarjanju</h3>
+  <ol class="steps">
+    <li>Vtičnik preveri, da ima naročilo ime, ulico, hišno številko, kraj, poštno številko in telefon (pri paketomatu / ParcelShopu: ime, točko, telefon in e-pošto). Če kaj manjka, dobite sporočilo, naročilo pa oznako <em>napaka</em>.</li>
+    <li>Pošiljka se ustvari v MyGLS: referenca = (predpona +) številka naročila, država prejemnika iz naslova, povzetje iz zneska naročila (če je naročilo plačano po povzetju), število paketov, izbrane storitve (FDS, FSS, SM2; pri paketomatu / ParcelShopu dostava na izbrano točko).</li>
+    <li>GLS nalepko vrne že ob ustvarjanju; vtičnik jo shrani, zato ponovni tisk ne kliče GLS.</li>
+    <li>V naročilo se zapišejo številke paketov in opomba (datum, kdo, številke); celica preide v stanje <span class="pill grey">Ustvarjena</span>.</li>
+    <li>Če je vklopljeno »Po ustvarjeni nalepki → Zaključeno«, se naročilo takoj zaključi; sicer ostane v obdelavi, dokler paketi niso dostavljeni.</li>
+  </ol>
+  <div class="note warn"><strong>Pozor:</strong> pošiljke se ustvarijo samo za naročila s statusom <strong>V obdelavi</strong> ali <strong>Zadržano</strong> (pri množičnem ustvarjanju samo »V obdelavi«). Naročilo, ki že ima pošiljko, se preskoči.</div>
+
+  <h3>Okvir »GLS nalepka« v naročilu</h3>
+  <div class="row">
+    <figure><img src="img/okvir-brez.webp" alt="Okvir naročila brez pošiljke" style="width:260px"><figcaption>Naročilo brez pošiljke.</figcaption></figure>
+    <figure><img src="img/okvir-s-posiljko.webp" alt="Okvir naročila s pošiljko" style="width:260px"><figcaption>Naročilo s pošiljko.</figcaption></figure>
+    <div>
+      <p>Vse, kar je v stolpcu GLS, je tudi v <strong>okvirju na desni strani naročila</strong> (WooCommerce → Naročila → odprite naročilo):</p>
+      <ul>
+        <li><strong>Naročilo brez pošiljke:</strong> povzetje, referenca in država, polja ulica, hišna številka, mobilni telefon, število paketov in opomba ter gumb <span class="btn primary">Ustvari GLS nalepko</span>.</li>
+        <li><strong>Naročilo s pošiljko:</strong> številke paketov (klik = sledenje), <span class="btn primary">Natisni</span> / <em>Natisni ponovno</em> in <strong>stanje pri GLS</strong> z izvirno GLS kodo; pri paketomatu / ParcelShopu še rok prevzema in ali je bil opomnik poslan.</li>
+        <li>Na dnu je blok <strong>Povzetje za to stranko</strong> (<a href="#blokirane">poglavje 11</a>).</li>
+      </ul>
+      <p>V <strong>opombah naročila</strong> vtičnik beleži vsak korak: ustvarjeno, natisnjeno, prevzel GLS, prispel v paketomat / ParcelShop, dostavljeno, opomnik poslan, vrnjeno …</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="tisk">
+  <h2>7 · Tiskanje in brisanje nalepk</h2>
+  <ul>
+    <li><strong>Posamezno:</strong> gumb <span class="ib primary">🖶</span> v celici odpre PDF z nalepko (nalepkami) tega naročila.</li>
+    <li><strong>Vse naenkrat:</strong> <span class="btn">🖶 Natisni <span class="c">N</span></span> v orodni vrstici odpre en PDF z vsemi nenatisnjenimi nalepkami; naročila se prestavijo iz <em>Za tisk</em> v <em>Čaka na kurirja</em>.</li>
+    <li><strong>Samo označena:</strong> označite naročila s kljukico in izberite <span class="btn light">Označena ▾</span> → <em>Natisni označena</em>.</li>
+    <li>Oblika (A4, Connect A6, termo PDF / ZPL, ShipIt) je v nastavitvah. ZPL nalepke se prenesejo kot datoteka za termo tiskalnik.</li>
+    <li>Pri obliki A4 nastavite <strong>prvo mesto na listu</strong> (1–4) v zavihku Nalepke – tako porabite napol porabljen list. Polja so oštevilčena: <strong>1</strong> zgoraj levo, <strong>2</strong> zgoraj desno, <strong>3</strong> spodaj levo, <strong>4</strong> spodaj desno (pri 4 × 1: od zgoraj navzdol).</li>
+  </ul>
+  <h3>Ponovni tisk</h3>
+  <p>Vtičnik nalepko shrani že ob ustvarjanju, zato <em>Natisni ponovno</em> deluje tudi takrat, ko je paket že pri GLS, in ne kliče MyGLS.</p>
+  <div class="note"><strong>Omejitev:</strong> v en PDF gre največ <strong>99 pošiljk</strong> (omejitev MyGLS). Pri več nalepkah kliknite <em>Natisni</em> večkrat – vsakič se natisnejo naslednje nenatisnjene.</div>
+  <h3>Brisanje</h3>
+  <p>Ikona koša <span class="ib danger">🗑</span> izbriše pošiljko v MyGLS – <strong>dokler GLS paketa ne prevzame</strong>. Pri več paketih v naročilu ostanejo samo tisti, ki jih GLS ni izbrisal. Če ste pošiljko izbrisali že v MyGLS, jo z <span class="ib danger">✕</span> odstranite samo iz naročila.</p>
+</section>
+
+<!-- 8 -->
+<section id="stanja">
+  <h2>8 · Stanja paketov in samodejno zaključevanje</h2>
+  <p>Vtičnik vsako uro v enem klicu vpraša MyGLS za stanje vseh aktivnih paketov (ustvarjenih v zadnjih 45 dneh, tudi za starejša naročila) in posodobi celice, ploščice in filtre. Stanje lahko kadarkoli osvežite tudi sami z gumbom <span class="ib">↻</span>.</p>
+  <table>
+    <tr><th>Stanje</th><th>Pomen</th><th>Kaj naredi vtičnik</th></tr>
+    <tr><td><span class="pill grey">Ustvarjena</span> / <span class="pill grey">Čaka na kurirja</span></td><td>Paket je še pri vas.</td><td>Nič. Po 1 delovnem dnevu brez prevzema se obarva oranžno (ni bil predan kurirju?).</td></tr>
+    <tr><td><span class="pill yel">Na poti</span></td><td>GLS je paket prevzel.</td><td>Pošlje stranki e-pošto <strong>»Paket je na poti«</strong> s sledilno številko. Začne šteti rok za zamudo.</td></tr>
+    <tr><td><span class="pill yel">V dostavi danes</span></td><td>Paket je na dostavnem vozilu.</td><td>–</td></tr>
+    <tr><td><span class="pill yel">Čaka na prevzem · N dni</span></td><td>Paket je v paketomatu / na ParcelShopu.</td><td>Šteje dni, izračuna rok prevzema, pošlje opomnik (povzetje), zadnji dan roka obarva oranžno.</td></tr>
+    <tr><td><span class="pill ora">Zamuda · N del. dni</span></td><td>Ni dostavljen po nastavljenih delovnih dneh.</td><td>Prikaže zadnje stanje pri GLS; v pasu Pozor; opomba v naročilu.</td></tr>
+    <tr><td><span class="pill ora">Neuspešna dostava</span></td><td>Poskus dostave ni uspel.</td><td>Prikaže razlog, ki ga sporoči GLS; v pasu Pozor.</td></tr>
+    <tr><td><span class="pill red">Vrača se</span></td><td>Paket se vrača pošiljatelju (tudi: potekel rok prevzema).</td><td>Opomba v naročilu; pri povzetju → <em>Neprevzeto</em> (<a href="#neprevzeti">poglavje 10</a>).</td></tr>
+    <tr><td><span class="pill grn">Dostavljeno 12. 12.</span></td><td>Paket je dostavljen (ali prevzet v paketomatu / na ParcelShopu).</td><td>Ko so dostavljeni <strong>vsi</strong> paketi naročila, naročilo prestavi v <strong>Zaključeno</strong> (če je nastavitev vklopljena). Stranka dobi običajno e-pošto »Naročilo zaključeno« s sledilno povezavo.</td></tr>
+  </table>
+  <h3>Pravila zaključevanja</h3>
+  <ul>
+    <li>Zaključi se samo naročilo v statusu <strong>V obdelavi</strong>.</li>
+    <li><strong>Zadržano</strong> naročilo (neplačano nakazilo) ostane zadržano z značko <span class="tag mob">Dostavljeno, neplačano</span> in je v filtru <em>dostavljeno, neplačano</em>. Ko prejmete plačilo in ga prestavite v »V obdelavi«, se zaključi samo.</li>
+    <li>Preklicana, vrnjena in neuspešna naročila se nikoli ne spreminjajo.</li>
+    <li>Ročno zaključevanje vedno deluje kot doslej – vtičnik ga ne prepisuje.</li>
+  </ul>
+  <div class="note"><strong>Za razvijalce:</strong> ob prvem skenu GLS se sproži <code>do_action( 'bz_posiljke_first_scan', $order, 'GLS', $status )</code>; filter <code>bz_posiljke_with_carrier</code> pove, ali je paket že pri prevozniku.</div>
+</section>
+
+<!-- 9 -->
+<section id="pickup">
+  <h2>9 · GLS paketomat / ParcelShop</h2>
+  <p>Vtičnik doda način dostave <strong>»GLS paketomat / ParcelShop«</strong>. Stranka na blagajni izbere prevzemno mesto na uradnem GLS zemljevidu, naslov točke se zapiše v naročilo, nalepka se ustvari z ID točke.</p>
+  <h3>Vklop</h3>
+  <ol class="steps">
+    <li><strong>WooCommerce → Nastavitve → Dostava → dostavna cona</strong> (npr. Slovenija) → <em>Dodaj način dostave</em> → <strong>GLS paketomat / ParcelShop</strong>.</li>
+    <li>Kliknite <em>Uredi</em> pri načinu in nastavite vrstice spodaj.</li>
+    <li>Preverite na blagajni: pri načinu se pokaže okvir z gumbom <em>Izberi prevzemno mesto</em>.</li>
+  </ol>
+  <figure class="full"><img src="img/pickup-nastavitve.webp" alt="Nastavitve načina dostave GLS paketomat / ParcelShop"><figcaption>Nastavitve načina dostave.</figcaption></figure>
+  <table class="kv">
+    <tr><th>Naziv</th><td>Ime, ki ga vidi stranka (npr. »GLS paketomat ali ParcelShop«).</td></tr>
+    <tr><th>Davek / Cena / Brezplačno nad</th><td>Kot pri vsakem načinu dostave: cena (brez davka, če cene vnašate brez davka) in znesek košarice, nad katerim je dostava brezplačna.</td></tr>
+    <tr><th>Točke</th><td><em>Paketomati in ParcelShopi</em>, <em>Samo ParcelShopi (brez paketomatov)</em> ali <em>Samo paketomati</em>.</td></tr>
+    <tr><th>Plačilo po povzetju</th><td><em>Dovoli (do meje v nastavitvah vtičnika)</em>, <em>Samo na ParcelShopih (ne v paketomatu)</em> ali <em>Nikoli</em>. Isto izbiro vidite tudi v vtičniku na zavihku Paketomat in povzetje. V paketomatu stranka povzetje plača s kartico ali FLIK. Če izbrana točka plačila ne sprejema, se povzetje vedno skrije.</td></tr>
+    <tr><th>Največja teža košarice (kg)</th><td>Nad to težo se način ne ponudi. GLS: največ <strong>40 kg</strong>.</td></tr>
+    <tr><th>ParcelShop: največje mere (cm)</th><td>Neobvezno. Če izdelek (v katerikoli legi) ne gre v to škatlo, se način ne ponudi.</td></tr>
+    <tr><th>Paketomat: največji predal (cm)</th><td>GLS: <strong>60 × 55 × 40 cm</strong>. Če izdelek ne gre v predal, stranka lahko izbere samo ParcelShop (paketomati se skrijejo).</td></tr>
+    <tr><th>Rezerva za embalažo (cm)</th><td>Prišteje se vsaki meri izdelka (npr. 1 = 1 cm na vsako stran). Uporabite, če so mere izdelkov vpisane brez embalaže.</td></tr>
+    <tr><th>Ne ponudi za razrede dostave</th><td>Če je v košarici izdelek iz izbranega razreda dostave (npr. »veliki paketi«), se način ne ponudi.</td></tr>
+  </table>
+  <div class="note warn"><strong>Pomembno – mere in teža.</strong> Preverja se <strong>vsak izdelek posebej</strong> po merah v <em>Izdelek → Dostava</em>. Izdelki brez mer se ne preverjajo; več izdelkov skupaj se ne preverja kot en paket; mere izdelka niso mere paketa (zato rezerva za embalažo). Koliko izdelkov nima mer, vidite v nastavitvah vtičnika (<em>Paketomat in povzetje → Mere izdelkov → pokaži seznam</em>). Mere 0 = brez preverjanja. Paket, ki presega omejitve GLS, se na prevzemno mesto ne more dostaviti – zato mere izdelkov vpišite.</div>
+
+  <h3>Na blagajni</h3>
+  <div class="row">
+    <figure><img src="img/blagajna-pred.webp" alt="Blagajna pred izbiro točke" style="width:420px"><figcaption>Pred izbiro: brez točke naročila ni mogoče oddati (okvir se po poskusu oddaje obarva rdeče).</figcaption></figure>
+    <figure><img src="img/blagajna-po.webp" alt="Blagajna po izbiri točke" style="width:420px"><figcaption>Po izbiri: vrsta, ime in naslov točke; <em>Zamenjaj prevzemno mesto</em>.</figcaption></figure>
+  </div>
+  <ul>
+    <li>Deluje na <strong>klasični</strong> in <strong>blokovni</strong> blagajni WooCommerce; besedila so v jeziku strani (SL / HR / EN).</li>
+    <li>Uradni GLS zemljevid se odpre v oknu nad blagajno (<code>map.gls-slovenia.com</code> oz. <code>map.gls-croatia.com</code> za Hrvaško).</li>
+    <li>Izbrana točka se zapiše v naročilo (naslov dostave = naslov točke), v stolpcu GLS je značka <span class="tag pudo">ParcelShop</span> ali <span class="tag pudo">Paketomat</span>.</li>
+    <li>Po prihodu paketa na točko celica šteje dni (<span class="pill yel">Čaka na prevzem · 2 dneva</span>), zadnji dan roka postane oranžna. Z <span class="ib primary">✓</span> lahko prevzem potrdite ročno.</li>
+  </ul>
+  <p><strong>Rok prevzema:</strong> paketomat 96 ur od vstavitve; ParcelShop SI 4 dni (do konca dneva) poleg dneva dostave; Hrvaška 5 delovnih dni. Rok je viden v celici, v okvirju naročila in v opomniku.</p>
+</section>
+
+<!-- 10 -->
+<section id="neprevzeti">
+  <h2>10 · Neprevzeti paketi po povzetju</h2>
+  <p>Paketi po povzetju, ki jih stranka v paketomatu ali na ParcelShopu ne prevzame, so strošek (pošiljanje tja in nazaj, nič prodaje). Vtičnik zato:</p>
+  <h3>1 · Pošlje opomnik</h3>
+  <div class="row">
+    <figure><img src="img/eposta-opomnik.webp" alt="E-pošta opomnik za prevzem" style="width:380px"><figcaption>Opomnik za ParcelShop (slovenska različica).</figcaption></figure>
+    <div>
+      <p>Stranki, ki je plačala <strong>po povzetju</strong> in paketa na ParcelShopu še ni prevzela, se <strong>enkrat</strong> pošlje opomnik na nastavljeni dan po prihodu paketa (privzeto 3. dan). V opomniku je: kje paket čaka, do kdaj (rok prevzema) in znesek za plačilo ob prevzemu.</p>
+      <p>Za <strong>paketomate</strong> pošilja opomnike že GLS, zato je naš opomnik za paketomat privzeto izklopljen. Če ga vklopite, gre zadnji dan roka in omeni plačilo s kartico ali FLIK.</p>
+      <ul>
+        <li>Pošlje se v jeziku naročila (SL / HR).</li>
+        <li>Pošlje se ob urnem preverjanju stanj; v naročilu dobi opombo.</li>
+        <li>Vklop / izklop in besedilo: <strong>WooCommerce → Nastavitve → E-pošta → GLS: opomnik za prevzem (povzetje)</strong>.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>2 · Status »Neprevzeto«</h3>
+  <p>Ko GLS sporoči, da se paket po povzetju vrača pošiljatelju, naročilo dobi status <strong>Neprevzeto</strong> (nov status v seznamu naročil, filter <em>Neprevzeto</em>). Ob tem:</p>
+  <ul>
+    <li>izdelki se <strong>vrnejo na zalogo</strong> (če je vklopljeno),</li>
+    <li>naročilo je <strong>izključeno iz prihodkov v Analitiki</strong> (kot preklicano),</li>
+    <li>v opombi naročila je opozorilo, da je treba za že izdan račun narediti dobropis,</li>
+    <li>v celici je značka <span class="tag mob">Neprevzeto</span>, naročilo pa je zapisano v dnevnik neprevzetih paketov (stran <em>Blokirane stranke</em>).</li>
+  </ul>
+  <p class="small">Naročila, ki niso po povzetju, ob vračilu dobijo samo opombo – status se ne spremeni.</p>
+  <h3>3 · Blokira povzetje</h3>
+  <p>Ob <strong>drugem</strong> neprevzetem paketu iste stranke (ujemanje po e-naslovu ali telefonu) se stranka samodejno doda na seznam blokiranih – blagajna ji ne ponudi več plačila po povzetju. Naroča lahko še naprej s takojšnjim plačilom. Neprevzeti paketi DPD in GLS se štejejo skupaj.</p>
+</section>
+
+<!-- 11 -->
+<section id="blokirane">
+  <h2>11 · Blokirane stranke (plačilo po povzetju)</h2>
+  <figure class="full"><img src="img/blokirane.webp" alt="Stran Blokirane stranke"><figcaption>BeeZee Pošiljke → Blokirane stranke – skupna stran za DPD in GLS.</figcaption></figure>
+  <table class="kv">
+    <tr><th>Samodejna blokada</th><td>☑ stranko samodejno dodaj na seznam po <strong>1.</strong> ali <strong>2.</strong> (privzeto) neprevzetem paketu po povzetju. Neprevzeti paketi DPD in GLS se štejejo skupaj. Sprememba velja za naslednje neprevzete pakete; stranke na seznamu ostanejo, dokler jih ne odblokirate. Izklop = brez samodejne blokade (dnevnik se še vodi, ročna blokada deluje).</td></tr>
+    <tr><th>Seznam</th><td>Seznam je skupen za vso trgovino (DPD in GLS). Vse blokirane stranke: ime, e-naslov, telefon, razlog (samodejno / ročno), naročilo, datum. Pri vsaki je povezava <em>odblokiraj</em>.</td></tr>
+    <tr><th>Ročni vnos</th><td>E-naslov in/ali telefon, ime, razlog → <span class="btn primary">Blokiraj povzetje</span>.</td></tr>
+    <tr><th>Uvoz seznama</th><td>Vsaka stranka v svojo vrstico (e-naslov in/ali telefon) – npr. iz dosedanjega seznama ali pravila drugega vtičnika. Že blokirane se preskočijo.</td></tr>
+    <tr><th>Dnevnik neprevzetih paketov</th><td>Vsi neprevzeti paketi po povzetju: naročilo, prevoznik (DPD / GLS), stranka, paket, razlog, datum. Tu vidite, kdo je blizu blokade.</td></tr>
+  </table>
+  <h3>Blokada iz naročila</h3>
+  <figure><img src="img/okvir-parcelshop.webp" alt="Okvir naročila s blokom Povzetje za to stranko" style="width:280px"><figcaption>Blok <em>Povzetje za to stranko</em> na dnu okvirja GLS nalepka.</figcaption></figure>
+  <ul>
+    <li><strong>Blokiraj povzetje</strong> – po e-naslovu in telefonu iz naročila.</li>
+    <li><strong>tudi na računu</strong> – pri registrirani stranki blokira tudi njen uporabniški račun (ne glede na e-naslov / telefon, ki ga bo vpisala naslednjič).</li>
+    <li><strong>Odblokiraj povzetje</strong> – kadar je bil razlog upravičen (paket se je izgubil, stranka je bila v bolnišnici …).</li>
+  </ul>
+  <div class="note ok"><strong>Kaj blokada je in kaj ni:</strong> blokada <strong>samo skrije plačilo po povzetju</strong> na blagajni (klasični in blokovni). Nikoli ne prepove naročanja – stranka lahko plača s kartico ali nakazilom.</div>
+</section>
+
+<!-- 12 -->
+<section id="eposta">
+  <h2>12 · E-pošta stranki in Moj račun</h2>
+  <figure class="full"><img src="img/eposta-seznam.webp" alt="E-pošte vtičnika v seznamu WooCommerce e-pošt"><figcaption>Obe e-pošti vtičnika sta v <strong>WooCommerce → Nastavitve → E-pošta</strong>; tam ju vklopite / izklopite in uredite besedilo (zadeva, naslov, dodatno besedilo).</figcaption></figure>
+  <div class="row">
+    <figure><img src="img/eposta-na-poti.webp" alt="E-pošta Paket je na poti" style="width:380px"><figcaption><strong>GLS: paket je na poti</strong> – pošlje se, ko GLS prevzame paket. Vsak paket samo enkrat. Pri paketomatu / ParcelShopu je v njej tudi izbrano prevzemno mesto.</figcaption></figure>
+    <div>
+      <table class="kv">
+        <tr><th>Paket je na poti</th><td>Ko GLS prevzame paket – s številko in povezavo za sledenje.</td></tr>
+        <tr><th>Opomnik za prevzem</th><td>Glej <a href="#neprevzeti">poglavje 10</a>. Kje paket čaka, do kdaj, znesek.</td></tr>
+        <tr><th>Naročilo zaključeno</th><td>Običajna WooCommerce e-pošta, dopolnjena s sledilno povezavo (če je vklopljeno).</td></tr>
+      </table>
+      <ul>
+        <li>Jezik: <strong>slovenščina</strong> za naslove v Sloveniji, <strong>hrvaščina</strong> za naslove na Hrvaškem. Besedili lahko prilagodite.</li>
+        <li>Za <strong>preklicana</strong> naročila se e-pošta ne pošilja.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Moj račun</h3>
+  <div class="row">
+    <figure><img src="img/moj-racun-caka.webp" alt="Moj račun – paket čaka" style="width:420px"><figcaption>Paket čaka na ParcelShopu.</figcaption></figure>
+    <figure><img src="img/moj-racun-dostavljeno.webp" alt="Moj račun – dostavljeno" style="width:420px"><figcaption>Dostavljeno.</figcaption></figure>
+  </div>
+  <p>Stranka pri vsakem naročilu v <strong>Moj račun → Naročila → Ogled</strong> vidi odsek <em>Sledenje pošiljki</em> (HR: <em>Praćenje pošiljke</em>) s stanjem, prevzemnim mestom in rokom ter povezavo <em>Sledi paketu →</em> do dostave. Vklop: nastavitev <em>Sledilna povezava</em> v zavihku E-pošta strankam.</p>
+</section>
+
+<!-- 13 -->
+<section id="test">
+  <h2>13 · Testna kopija trgovine</h2>
+  <p>Vtičnik lahko namestite tudi na <strong>testno kopijo</strong> trgovine – npr. <code>staging.vasa-trgovina.si</code>, <code>test.…</code>, <code>demo.…</code>, kopijo na lastnem računalniku (localhost, IP-naslov, <code>.local</code>, <code>.test</code>) ali testno domeno gostitelja (npr. <code>*.wpengine.com</code>).</p>
+  <ul>
+    <li>Na testni kopiji <strong>brezplačnega preizkusa ni mogoče začeti</strong> – preizkus začnite na pravi domeni trgovine, ključ dobite po e-pošti.</li>
+    <li>Na testno kopijo lahko vpišete <strong>kupljen ključ</strong>; ne porabi mesta licence.</li>
+  </ul>
+  <div class="note tip"><strong>Pozor:</strong> nalepke, ustvarjene na testni kopiji, so <strong>prave pošiljke</strong> v vašem MyGLS (vtičnik vedno uporablja pravi MyGLS). Če nalepke ne potrebujete, jo takoj izbrišite (<span class="ib danger">🗑</span>), dokler je GLS ni prevzel.</div>
+</section>
+
+<!-- 14 -->
+<section id="cron">
+  <h2>14 · Osveževanje stanj (cron)</h2>
+  <p>Vtičnik preverja stanja pri GLS:</p>
+  <ul>
+    <li><strong>vsako uro</strong> za vse aktivne pakete (ustvarjene v zadnjih 45 dneh) – v enem klicu,</li>
+    <li><strong>v ozadju ob odprtju seznama naročil</strong>, če je zadnja osvežitev starejša od ure,</li>
+    <li>takoj, ko kliknete <span class="ib">↻</span>.</li>
+  </ul>
+  <p>Ob urnem preverjanju se pošljejo tudi e-pošte »Paket je na poti« in opomniki ter zaključijo dostavljena naročila.</p>
+  <div class="note warn"><strong>WP-Cron teče samo, ko nekdo obišče stran.</strong> Ponoči ali v trgovini z malo obiska je zato »vsako uro« lahko redkeje. Priporočilo: v <code>wp-config.php</code> dodajte <code>define( 'DISABLE_WP_CRON', true );</code> in pri gostitelju nastavite strežniški cron vsakih 15 minut, npr.:
+  <pre><code>*/15 * * * * wget -q -O - https://vasa-trgovina.si/wp-cron.php?doing_wp_cron &gt;/dev/null 2&gt;&amp;1</code></pre>
+  V nastavitvah (zavihek <em>Stanja paketov</em> in Pregled) vidite, kdaj je bila zadnja osvežitev.</div>
+</section>
+
+<!-- 15 -->
+<section id="dpd">
+  <h2>15 · Skupaj z vtičnikom za DPD</h2>
+  <p><strong>BeeZee Pošiljke – GLS</strong> in <strong>BeeZee Pošiljke – DPD</strong> delujeta hkrati in nista odvisna drug od drugega:</p>
+  <ul>
+    <li>isti meni <strong>BeeZee Pošiljke</strong> s podmeniji obeh vtičnikov,</li>
+    <li>ena stran <strong>Blokirane stranke</strong> in skupen dnevnik neprevzetih paketov,</li>
+    <li>skupen status <strong>Neprevzeto</strong> in skupno štetje neprevzetih paketov za blokado,</li>
+    <li>vsak ima svoj stolpec v seznamu naročil (GLS modra, DPD rdeča značka); vrstice obarva vtičnik za DPD,</li>
+    <li>z <strong>enim licenčnim ključem</strong> za paket »BeeZee Pošiljke – DPD + GLS« odklenete oba.</li>
+  </ul>
+</section>
+
+<!-- 16 -->
+<section id="drobno">
+  <h2>16 · Drobne, a koristne funkcije</h2>
+  <div class="grid2">
+    <div class="card"><h4>🔍 Iskanje po številki paketa</h4><p>V iskalnik nad seznamom naročil vpišite številko GLS paketa – najde pripadajoče naročilo. Stranka pokliče »kje je paket 9000…« – brez brskanja po MyGLS.</p></div>
+    <div class="card"><h4>🇭🇷 Hrvaška</h4><p>Pošiljke na hrvaške naslove gredo prek istega računa (država iz naslova). E-pošta, opomnik in Moj račun so za HR stranke v hrvaščini. Vtičnik deluje tudi s hrvaškim MyGLS računom (<code>mygls.hr</code>) in HR roki prevzema.</p></div>
+    <div class="card"><h4>🗂 HPOS in klasično shranjevanje</h4><p>Deluje z novim shranjevanjem naročil WooCommerce (HPOS) in klasičnim – tudi v načinu sinhronizacije.</p></div>
+    <div class="card"><h4>📝 Opombe naročila</h4><p>Vsak korak (ustvarjeno, natisnjeno, prevzel GLS, prispel na točko, zamuda, dostavljeno, opomnik, vrnjeno, blokada) je zapisan v opombah naročila z datumom – revizijska sled za vprašanja strank.</p></div>
+    <div class="card"><h4>🔐 Pravice</h4><p>Pošiljke ustvarja, tiska in briše vsak, ki lahko ureja naročila (npr. vloga Upravitelj trgovine). Nastavitve in blokade strank: samo uporabniki s pravico upravljanja WooCommerce.</p></div>
+    <div class="card"><h4>🧹 Brez nereda</h4><p>Stara dostavljena naročila zbledijo, ploščica <em>Dostavljeno</em> šteje zadnjih 30 dni, pas Pozor se pokaže samo, ko je kaj narobe.</p></div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section id="tezave">
+  <h2>17 · Težave in rešitve</h2>
+  <table>
+    <tr><th style="width:38%">Težava</th><th>Rešitev</th></tr>
+    <tr><td>»Manjka prijava v MyGLS«</td><td>Izpolnite zavihek Povezava (vključno s številko stranke) in kliknite <em>Preveri povezavo</em>.</td></tr>
+    <tr><td>»Preveri povezavo« ne uspe / napaka pri prijavi</td><td>Preverite državo računa (SI / HR), e-pošto in geslo – z njimi se morate prijaviti na mygls.si (mygls.hr) – in številko stranke (MyGLS → Profil).</td></tr>
+    <tr><td>»Shranjenega gesla ni mogoče prebrati«</td><td>Varnostni ključi WordPressa (<code>wp-config.php</code>) so bili zamenjani – vpišite geslo znova.</td></tr>
+    <tr><td>Značka <span class="tag mob">Brez hišne št.</span> ali sporočilo »manjka hišna številka«</td><td>Kliknite <span class="ib">✎</span> in vpišite hišno številko v svoje polje – GLS jo zahteva posebej, samo kot število.</td></tr>
+    <tr><td>Napaka 31</td><td>MyGLS zavrne isto zahtevo, poslano 5-krat v 5 minutah. Počakajte 5 minut in poskusite znova.</td></tr>
+    <tr><td>Zemljevid na blagajni se ne odpre</td><td>Preverite, ali vtičnik za predpomnjenje, združevanje skript ali varnost ne blokira <code>map.gls-slovenia.com</code> (oz. <code>map.gls-croatia.com</code>).</td></tr>
+    <tr><td>Način »GLS paketomat / ParcelShop« se stranki ne ponudi</td><td>Košarica presega največjo težo, izdelek presega mere, razred dostave je izključen, ali so paketomati in ParcelShopi izklopljeni v nastavitvah vtičnika. Preverite mere izdelkov (<em>pokaži seznam</em>).</td></tr>
+    <tr><td>Stanja se ne osvežujejo / naročilo se ne zaključi</td><td>Kliknite <span class="ib">↻</span>. Če se ponavlja, nastavite strežniški cron (<a href="#cron">poglavje 14</a>). Naročilo se zaključi samo iz statusa »V obdelavi« – »Zadržano« ostane zadržano.</td></tr>
+    <tr><td>Stranka ne more plačati po povzetju</td><td>Preverite <strong>BeeZee Pošiljke → Blokirane stranke</strong> (ujemanje po e-naslovu ali telefonu) in blok <em>Povzetje za to stranko</em> v naročilu. Odblokiraj, če je upravičeno. Preverite tudi nastavitev povzetja pri načinu dostave.</td></tr>
+    <tr><td>Dve dostavljeni naročili imata različno barvo</td><td>Ni napaka: zelena značka po nastavljenih dneh (privzeto 7) zbledi v sivo.</td></tr>
+    <tr><td>Pošiljka je bila izbrisana v MyGLS, naročilo pa jo še kaže</td><td>Gumb <span class="ib danger">✕</span> odstrani številko samo iz naročila.</td></tr>
+  </table>
+</section>
+
+<!-- 18 -->
+<section id="pregled">
+  <h2>18 · Pregled vseh funkcij</h2>
+  <table>
+    <tr><th style="width:28%">Področje</th><th>Funkcije</th></tr>
+    <tr><td>Povezava z GLS</td><td>MyGLS SI / HR · šifrirano geslo ali <code>wp-config.php</code> · številka stranke · test povezave tudi pred shranjevanjem</td></tr>
+    <tr><td>Ustvarjanje pošiljk</td><td>iz celice, iz okna s popravki, za vsa naročila naenkrat, za označena · samodejna hišna številka · normalizacija telefona · več paketov (1–99) · opomba in vsebina na nalepki · povzetje iz naročila · predpona reference · storitve FDS, FSS, SM2 · naslov pošiljatelja · preverjanje manjkajočih podatkov · zaščita pred dvojnim ustvarjanjem · zapis v opombe</td></tr>
+    <tr><td>Tiskanje in brisanje</td><td>A4 (2 × 2, 4 × 1) s prvim mestom na listu · Connect A6 · termo PDF / ZPL · ShipIt · posamezno, vse nenatisnjene, označene · do 99 pošiljk v PDF · ponovni tisk brez klica GLS · brisanje v MyGLS pred prevzemom · odstrani številko iz naročila</td></tr>
+    <tr><td>Stanja in sledenje</td><td>urno preverjanje v enem klicu · preverjanje v ozadju ob odprtju seznama · ročna osvežitev · semafor (siva / rumena / oranžna / rdeča / zelena) · obarvane vrstice · bledenje dostavljenih · pike napredka · ploščice poti paketa · pas Pozor (neuspešna, zamuda, vrača se) · filtri brez pošiljke / za tisk / napake / dostavljeno neplačano · zamuda v delovnih dneh · iskanje po številki paketa</td></tr>
+    <tr><td>Statusi naročil</td><td>samodejno Zaključeno ob dostavi vseh paketov (ali takoj po nalepki) · Dostavljeno, neplačano za zadržana · Neprevzeto (zaloga nazaj, izključeno iz Analitike, opomba za dobropis)</td></tr>
+    <tr><td>GLS paketomat / ParcelShop</td><td>način dostave z uradnim GLS zemljevidom (klasična in blokovna blagajna, SL / HR / EN) · paketomati in/ali ParcelShopi · cena, brezplačno nad · omejitve 40 kg, predal 60 × 55 × 40 · rezerva za embalažo · izključeni razredi dostave · seznam izdelkov brez mer · povzetje po načinu (paketomat in ParcelShop / samo ParcelShopi / nikoli), do meje · povzetje samo na točkah, ki plačilo sprejemajo · značke ParcelShop / Paketomat · štetje dni čakanja · rok prevzema SI / HR / paketomat · ročna potrditev prevzema</td></tr>
+    <tr><td>Neprevzeti paketi po povzetju</td><td>opomnik SL / HR (dan nastavljiv, za paketomat po izbiri) · status Neprevzeto · dnevnik · samodejna blokada ob 2. neprevzetem (DPD in GLS skupaj) · ročna blokada iz naročila (tudi na računu) · stran Blokirane stranke z uvozom · skrivanje povzetja na blagajni</td></tr>
+    <tr><td>Stranka</td><td>e-pošta Paket je na poti (SL / HR, uredljiva) · sledilna povezava v Naročilo zaključeno · Moj račun: Sledenje pošiljki · opomnik za prevzem</td></tr>
+    <tr><td>Tehnično</td><td>HPOS + klasično · WP-Cron ali strežniški cron · opombe naročila kot revizijska sled · skupaj z vtičnikom za DPD · filtri za razvijalce (<code>dg_gls_is_cod</code>, <code>dg_gls_create_statuses</code>, <code>dg_gls_parcel</code>, <code>dg_gls_pickup_points</code>, <code>dg_gls_tracking_url</code> …) · kljuka <code>bz_posiljke_first_scan</code></td></tr>
+  </table>
+  <p class="small">BeeZee Pošiljke – GLS 0.10.0 · © BeeZee.si · Vsa imena in naročila na slikah so izmišljena.</p>
+</section>
+
+<!-- 19 -->
+<section id="licenca">
+  <h2>19 · Licenca, preizkus in posodobitve</h2>
+  <p>Licenca je letna in velja za <strong>eno trgovino</strong> (agencijska za do 5 trgovin). Paket »BeeZee Pošiljke – DPD + GLS« ima en ključ za oba vtičnika. Uredite jo v <strong>BeeZee Pošiljke → GLS – nastavitve → Licenca</strong>.</p>
+  <figure class="full"><img src="img/licenca.webp" alt="Razdelek Licenca v nastavitvah"><figcaption>Zavihek Licenca: stanje in rok veljavnosti, ključ, gumbi Aktiviraj / Preveri zdaj / Deaktiviraj / Podaljšaj in povezava na Moj račun.</figcaption></figure>
+  <h3>Brezplačni preizkus</h3>
+  <ul>
+    <li><strong>10 dni ali 30 nalepk</strong> (kar nastopi prej), brezplačno in brez obveznosti. Kliknite <span class="btn primary">Začni preizkus</span> – ključ preizkusa se shrani sam, dobite ga tudi po e-pošti.</li>
+    <li><strong>Dnevi začnejo teči šele ob prvi nalepki.</strong> Če še čakate na podatke za MyGLS, preizkus ne poteče.</li>
+    <li>Pri začetku preizkusa lahko obkljukate, da želite prejemati novice o BeeZee Pošiljke (privzeto ne). Med preizkusom vam ne glede na to pošljemo kratke nasvete ob začetku, opomnik pred koncem in sporočilo ob koncu.</li>
+    <li>Preizkus je mogoč enkrat na trgovino (vse poddomene štejejo kot ena) in enkrat na e-naslov. Na testni kopiji preizkusa ni mogoče začeti (<a href="#test">poglavje 13</a>).</li>
+  </ul>
+  <h3>Samodejno podaljšanje s kartico</h3>
+  <p>Ko licenco plačate s <strong>plačilno kartico</strong> (ob nakupu ali ob plačilu predračuna), lahko obkljukate <em>Samodejno podaljšaj licenco vsako leto s plačilno kartico</em>. Takrat:</p>
+  <ul>
+    <li>opomnikov s predračunom ne dobite; <strong>7 dni pred iztekom</strong> dobite obvestilo, da bo kartica bremenjena,</li>
+    <li>na dan izteka se kartica bremeni in licenca se podaljša za eno leto – po e-pošti dobite potrdilo,</li>
+    <li>če bremenitev ne uspe (npr. potekla kartica), dobite e-pošto s povezavo za plačilo s kartico ali po predračunu; licenca ima še 3 dni tolerance,</li>
+    <li>samodejno podaljšanje izklopite kadarkoli v <a href="https://trgovina.beezee.si/moj-racun/" target="_blank" rel="noopener">Moj račun → Licence</a> na trgovina.beezee.si ali s povezavo v obvestilu.</li>
+  </ul>
+  <h3>Kaj se zgodi ob izteku</h3>
+  <table>
+    <tr><th style="width:34%">Kdaj</th><th>Kaj vidite</th></tr>
+    <tr><td>30, 14 in 3 dni pred iztekom</td><td>Rumeno obvestilo v vtičniku (skrijete ga za 7 dni). Brez samodejnega podaljšanja dobite še e-pošto s predračunom: plačate s <strong>plačilno kartico</strong> (gumb <span class="btn">Podaljšaj</span> ali povezava v e-pošti) ali <strong>po predračunu</strong> (bančno nakazilo ali UPN QR koda). Licenca se podaljša za eno leto od starega datuma izteka.</td></tr>
+    <tr><td>Prve 3 dni po izteku (toleranca)</td><td>Rdeče obvestilo »nove nalepke še N dni« – vse še deluje.</td></tr>
+    <tr><td>Po toleranci</td><td>Ustavi se <strong>samo ustvarjanje novih nalepk</strong>. V celici in oknu za nalepko je namesto gumba sporočilo s povezavo na zavihek <em>Licenca</em>.</td></tr>
+  </table>
+  <div class="note tip"><strong>Vedno deluje, ne glede na licenco:</strong> ponovni tisk, sledenje, brisanje, stanja paketov, nastavitve in zemljevid na blagajni – vaši kupci ne opazijo ničesar.</div>
+  <h3>Selitev trgovine</h3>
+  <p>Pred selitvijo na novo domeno kliknite <span class="btn">Deaktiviraj</span> – mesto se sprosti. Na novi domeni vpišite ključ in kliknite <span class="btn primary">Aktiviraj</span>. Če se domena spremeni brez deaktivacije, vtičnik to opazi in prosi za ponovno aktivacijo.</p>
+  <h3>Preverjanje in posodobitve</h3>
+  <ul>
+    <li>Vtičnik licenco preveri enkrat na dan v ozadju – nikoli med ustvarjanjem nalepke. Če licenčni strežnik kdaj ne odgovori, velja zadnje znano stanje in nič se ne ustavi.</li>
+    <li>Nove različice se pokažejo v <strong>Vtičniki</strong> kot pri drugih vtičnikih in se namestijo z enim klikom (z veljavno licenco).</li>
+  </ul>
+</section>
+
+</main>
+</div>
+</body>
+</html>

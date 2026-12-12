@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BeeZee Pošiljke – DPD · navodila za uporabo</title>
+<style>
+:root{
+  --ink:#1d2327;--muted:#646970;--line:#dcdcde;--bg:#f6f7f7;--card:#fff;
+  --blue:#2271b1;--blue-d:#135e96;--blue-l:#e8f1fa;
+  --grey:#8c8f94;--grey-l:#f0f0f1;
+  --yel:#c98f00;--yel-l:#fff4cc;
+  --ora:#d4700e;--ora-l:#ffe6cc;
+  --red:#b32d2e;--red-l:#fbe9e9;
+  --grn:#1e8a3c;--grn-l:#e2f3e6;
+  --cod:#8a6100;--cod-l:#fff3cd;--cod-b:#e2c35a;
+  --pudo:#d6133f;
+  --radius:10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--blue)}
+code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:#eef0f2;border:1px solid #e0e3e6;border-radius:4px;padding:0 5px}
+pre{background:#1d2327;color:#f0f0f1;padding:12px 14px;border-radius:8px;overflow:auto;font-size:13px;line-height:1.5}
+pre code{background:none;border:0;color:inherit;padding:0}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .5em}
+h1{font-size:34px;letter-spacing:-.01em}
+h2{font-size:26px;margin-top:0;padding-top:8px;border-bottom:2px solid var(--line);padding-bottom:8px}
+h3{font-size:19px;margin-top:28px;color:#0b2a44}
+h4{font-size:16px;margin-top:20px}
+p{margin:.4em 0 .9em}
+ul,ol{padding-left:22px}
+li{margin:.25em 0}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:14px;margin:10px 0 18px}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f0f3f6;font-weight:600}
+tr:nth-child(even) td{background:#fafbfc}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.layout{display:grid;grid-template-columns:270px 1fr;gap:0;min-height:100vh}
+nav.toc{position:sticky;top:0;height:100vh;overflow:auto;background:#1d2327;color:#c3c4c7;padding:22px 18px;font-size:13.5px}
+nav.toc .brand{color:#fff;font-weight:700;font-size:16px;margin-bottom:4px}
+nav.toc .ver{color:#8c8f94;font-size:12px;margin-bottom:18px}
+nav.toc ol{list-style:none;padding:0;margin:0}
+nav.toc li{margin:0}
+nav.toc a{display:block;color:#c3c4c7;text-decoration:none;padding:5px 8px;border-radius:6px;border-left:3px solid transparent}
+nav.toc a:hover{background:#2c3338;color:#fff}
+nav.toc a .n{display:inline-block;width:24px;color:#8c8f94}
+main{padding:36px 48px 80px;max-width:1120px}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 30px;margin:0 0 26px}
+.hero{background:linear-gradient(135deg,#0b2a44 0%,#135e96 60%,#2271b1 100%);color:#fff;border:0;padding:38px 40px}
+.hero p{font-size:17px;max-width:760px;color:#e4edf5}
+.hero .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.hero .meta span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 12px;font-size:13px}
+.lead{font-size:16.5px;color:#3c434a}
+/* figure */
+figure{margin:14px 0 22px;background:#f8f9fa;border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:inline-block;max-width:100%}
+figure.full{display:block}
+figure img{display:block;max-width:100%;height:auto;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+figure figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.row{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.row>*{flex:1 1 260px}
+.row.cells figure{flex:0 0 auto;width:262px}
+.row.cells figure img{width:232px}
+/* UI imitations */
+.btn{display:inline-flex;align-items:center;gap:6px;border-radius:6px;padding:4px 12px;font-weight:600;font-size:13.5px;border:1px solid var(--blue);color:var(--blue);background:#fff;white-space:nowrap;vertical-align:middle;line-height:1.5}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.danger{border-color:var(--red);color:var(--red)}
+.btn.light{border-color:var(--line);color:var(--ink)}
+.btn .c{background:rgba(0,0,0,.12);border-radius:999px;padding:0 7px;font-size:12px}
+.btn.primary .c{background:rgba(255,255,255,.25)}
+.ib{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid #c3c4c7;border-radius:6px;background:#fff;vertical-align:middle;margin:0 2px;font-size:14px;color:#1d2327}
+.ib.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.ib.danger{color:var(--red)}
+.ib svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 11px;font-weight:600;font-size:13px;background:var(--grey-l);color:#3c434a;vertical-align:middle;white-space:nowrap}
+.pill.grey{background:#eceef0;color:#3c434a}
+.pill.yel{background:var(--yel-l);color:#6b4d00}
+.pill.ora{background:var(--ora-l);color:#7a3e00}
+.pill.red{background:var(--red-l);color:var(--red)}
+.pill.grn{background:var(--grn-l);color:var(--grn)}
+.pill.old{background:#f0f0f1;color:#8c8f94}
+.tag{display:inline-block;border-radius:4px;padding:0 6px;font-size:11px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;vertical-align:middle;line-height:1.7;white-space:nowrap}
+.tag.cod{background:var(--cod-l);color:var(--cod);border:1px solid var(--cod-b)}
+.tag.pudo{background:var(--pudo);color:#fff}
+.tag.mob{background:#fff;color:var(--red);border:1px solid #f1b4b4}
+.tag.hr{background:#f0f0f1;color:#50575e;border:1px solid #c3c4c7}
+.tag.test{background:#1d2327;color:#fff}
+.tag.link{background:#e8f1fa;color:#135e96;border:1px solid #9ec2e6}
+.tag.num{background:#f0f0f1;color:#50575e;text-transform:none;font-weight:600}
+.tag.next{background:#e8f1fa;color:#135e96;border:1px solid #9ec2e6}
+.led{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:4px}
+.led.grey{background:#a7aaad}.led.yel{background:#dba400}.led.ora{background:#e8841a}.led.red{background:#d63638}.led.grn{background:#1e8a3c}
+.dots{display:inline-flex;align-items:center;gap:0;vertical-align:middle}
+.dots i{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #c3c4c7;background:#fff}
+.dots b{display:inline-block;width:16px;height:2px;background:#c3c4c7}
+.dots.grey i.on{background:#8c8f94;border-color:#8c8f94}
+.dots.yel i.on{background:#dba400;border-color:#dba400}
+.dots.grn i.on{background:#1e8a3c;border-color:#1e8a3c}
+/* callouts */
+.note{border-left:4px solid var(--blue);background:var(--blue-l);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.note.warn{border-color:var(--ora);background:#fff4e8}
+.note.danger{border-color:var(--red);background:var(--red-l)}
+.note.ok{border-color:var(--grn);background:var(--grn-l)}
+.note.tip{border-color:var(--yel);background:#fffbe6}
+.note strong:first-child{display:inline-block;margin-right:4px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+.steps li{position:relative;padding:8px 0 8px 44px;border-bottom:1px dashed var(--line)}
+.steps li:last-child{border:0}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:#fff}
+.card h4{margin-top:0}
+.kv th{width:230px;background:#f8f9fa}
+.legend td:first-child{width:220px;white-space:nowrap}
+.icons td:first-child{width:60px;text-align:center}
+.icons td:nth-child(2){width:180px;font-weight:600}
+.small{font-size:13px;color:var(--muted)}
+.muted{color:var(--muted)}
+.email{border:1px solid var(--line);border-radius:8px;padding:12px 16px;background:#fff;font-size:14px}
+.email .subj{font-weight:700;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px}
+.kbd{font-weight:600}
+@media (max-width:980px){.layout{grid-template-columns:1fr}nav.toc{position:relative;height:auto}main{padding:20px 16px}section{padding:18px}}
+@media print{nav.toc{display:none}.layout{display:block}section{break-inside:avoid;border:0;padding:0 0 16px}main{max-width:none;padding:0}}
+</style>
+<meta name="description" content="Navodila za uporabo vtičnika BeeZee Pošiljke – DPD za WooCommerce: DPD nalepke iz naročila, tisk, stanja paketov, DPD Pickup in paketomati, neprevzeti paketi po povzetju, licenca.">
+<link rel="canonical" href="https://beezee.si/posiljke/navodila/">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+.bz-web{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 20px;background:#fff;border-bottom:3px solid #dc0032;font-size:14px}
+.bz-web a{text-decoration:none;font-weight:600}
+.bz-web .bz-back{color:#1d2327}
+.bz-web .bz-sp{flex:1}
+.bz-web .bz-cta{background:#f5b800;color:#1d2327;border-radius:999px;padding:6px 16px}
+.bz-web+.layout nav.toc{top:50px;height:calc(100vh - 50px)}
+html{scroll-padding-top:66px}
+@media (max-width:980px){.bz-web{position:relative}.bz-web+.layout nav.toc{top:0;height:auto}}
+@media print{.bz-web{display:none}}
+</style>
+</head>
+<body>
+<div class="bz-web"><a class="bz-back" href="/posiljke/">← BeeZee Pošiljke – DPD</a><span class="bz-sp"></span><a href="/#kontakt">Pomoč</a><a class="bz-cta" href="/posiljke/prenos/">Preizkusi brezplačno</a></div>
+
+<div class="layout">
+<nav class="toc">
+  <div class="brand">BeeZee Pošiljke – DPD</div>
+  <div class="ver">Navodila za uporabo · verzija 1.9.9 · december 2026</div>
+  <ol>
+    <li><a href="#uvod"><span class="n">1</span>Kaj vtičnik zna</a></li>
+    <li><a href="#namestitev"><span class="n">2</span>Namestitev in prvi koraki</a></li>
+    <li><a href="#nastavitve"><span class="n">3</span>Nastavitve – zavihek za zavihkom</a></li>
+    <li><a href="#seznam"><span class="n">4</span>Seznam naročil: orodna vrstica</a></li>
+    <li><a href="#stolpec"><span class="n">5</span>Stolpec DPD: semafor, značke, gumbi</a></li>
+    <li><a href="#ustvari"><span class="n">6</span>Ustvarjanje pošiljke</a></li>
+    <li><a href="#tisk"><span class="n">7</span>Tiskanje nalepk</a></li>
+    <li><a href="#stanja"><span class="n">8</span>Stanja paketov in zaključevanje</a></li>
+    <li><a href="#delna"><span class="n">9</span>Delna odprema (več pošiljk)</a></li>
+    <li><a href="#povezi"><span class="n">10</span>Dve naročili v enem paketu, ročna številka</a></li>
+    <li><a href="#odpoklic"><span class="n">11</span>Odpoklici (pošlje dobavitelj)</a></li>
+    <li><a href="#pickup"><span class="n">12</span>DPD Pickup / paketomat</a></li>
+    <li><a href="#neprevzeti"><span class="n">13</span>Neprevzeti paketi po povzetju</a></li>
+    <li><a href="#blokirane"><span class="n">14</span>Blokirane stranke (povzetje)</a></li>
+    <li><a href="#eposta"><span class="n">15</span>E-pošta stranki in Moj račun</a></li>
+    <li><a href="#test"><span class="n">16</span>Testna kopija trgovine</a></li>
+    <li><a href="#cron"><span class="n">17</span>Osveževanje stanj (cron)</a></li>
+    <li><a href="#drobno"><span class="n">18</span>Drobne, a koristne funkcije</a></li>
+    <li><a href="#tezave"><span class="n">19</span>Težave in rešitve</a></li>
+    <li><a href="#pregled"><span class="n">20</span>Pregled vseh funkcij</a></li>
+    <li><a href="#licenca"><span class="n">21</span>Licenca, preizkus in posodobitve</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<section class="hero">
+  <h1>BeeZee Pošiljke – DPD · navodila za uporabo</h1>
+  <p>Vtičnik za WooCommerce, ki DPD pošiljke ustvari, natisne, spremlja in zaključi kar iz seznama naročil. Brez prepisovanja naslovov v EasyShip, brez ročnega preverjanja, kje je paket.</p>
+  <div class="meta"><span>Verzija 1.9.9</span><span>WordPress 6.x–7.x · WooCommerce 8.x–11.x</span><span>HPOS in klasično shranjevanje naročil</span><span>DPD Slovenija in DPD Hrvaška</span><span>Avtor: BeeZee.si</span></div>
+</section>
+
+<!-- 1 -->
+<section id="uvod">
+  <h2>1 · Kaj vtičnik zna</h2>
+  <p class="lead">Vse delo z DPD pošiljkami se zgodi v stolpcu <strong>DPD</strong> v seznamu naročil WooCommerce. Vsako naročilo ima svojo celico s stanjem paketa, značkami in gumbi – kar potrebujete, je en klik stran.</p>
+  <div class="grid2">
+    <div class="card"><h4>📦 Pošiljke</h4><ul>
+      <li>Ustvari DPD nalepko iz naročila (naslov, mobilni telefon, teža, povzetje, več paketov, opomba kurirju).</li>
+      <li>Ustvari nalepke za <em>vsa</em> naročila v obdelavi naenkrat.</li>
+      <li>Natisne vse nenatisnjene nalepke v en PDF (A4 ali A6).</li>
+      <li>Delna odprema: več pošiljk za eno naročilo, status »Delno poslano«.</li>
+      <li>Dve naročili v enem paketu; ročni vpis številke paketa iz EasyShipa.</li>
+      <li>Odpoklici: paket pošlje dobavitelj neposredno stranki.</li>
+    </ul></div>
+    <div class="card"><h4>🚦 Sledenje in stanja</h4><ul>
+      <li>Stanja paketov se preverjajo samodejno (vsako uro), v seznamu so prikazana kot <strong>semafor</strong>: siva → rumena → oranžna/rdeča → zelena.</li>
+      <li>Ploščice <em>Čaka na kurirja · Na poti · V dostavi danes · Čaka na prevzem · Dostavljeno</em> in pas <strong>Pozor</strong> za zamude, neuspešne dostave in vračila.</li>
+      <li>Naročilo se samodejno <strong>zaključi</strong>, ko so dostavljeni vsi paketi.</li>
+      <li>Iskanje naročila po številki paketa.</li>
+    </ul></div>
+    <div class="card"><h4>📍 DPD Pickup / paketomat</h4><ul>
+      <li>Način dostave z DPD zemljevidom prevzemnih mest na blagajni (klasična in blokovna blagajna).</li>
+      <li>Preverjanje DPD omejitev: 20 kg, mere za Pickup točko in predal paketomata, rezerva za embalažo.</li>
+      <li>Omejitev povzetja na prevzemnem mestu (npr. 250 €).</li>
+      <li>Rok prevzema, opomnik stranki, ročna potrditev prevzema.</li>
+    </ul></div>
+    <div class="card"><h4>✉️ Stranka</h4><ul>
+      <li>E-pošta »Paket je na poti« s sledilno povezavo (SL / HR po jeziku naročila).</li>
+      <li>Sledilna povezava v e-pošti »Naročilo zaključeno« in v Moj račun.</li>
+      <li>Opomnik za prevzem paketa po povzetju.</li>
+      <li>Neprevzeti paketi: status »Neprevzeto«, vračilo na zalogo, samodejna blokada povzetja za ponavljajoče stranke.</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="namestitev">
+  <h2>2 · Namestitev in prvi koraki</h2>
+  <h3>Kaj potrebujete</h3>
+  <ul>
+    <li>WordPress z WooCommerce (deluje s HPOS – novim shranjevanjem naročil – in s klasičnim).</li>
+    <li>DPD <strong>EasyShip</strong> račun: slovenski (<code>easyship.si</code>) ali hrvaški (<code>easyship.hr</code>). Uporabniško ime in geslo dobite od DPD.</li>
+    <li>Priporočeno: ključ za <strong>DPD sledenje (Meta API)</strong>. Je brezplačen; zahtevate ga pri IT podpori svojega DPD (DPD Slovenija: <a href="mailto:it@dpd.si">it@dpd.si</a>), ki ga zaprosi v vašem imenu. Z njim delujejo vse funkcije za paketomate, Pickup točke in odpoklice – glej <a href="#nastavitve">Nastavitve → Povezava</a>.</li>
+  </ul>
+  <h3>Namestitev</h3>
+  <ol class="steps">
+    <li>V WordPressu odprite <strong>Vtičniki → Dodaj nov → Naloži vtičnik</strong>, izberite preneseno datoteko vtičnika (npr. <code>beezee-posiljke-dpd-1.9.9.zip</code>) in kliknite <span class="btn primary">Namesti zdaj</span>, nato <span class="btn">Omogoči</span>.</li>
+    <li>V levi vrstici se pojavi meni <strong>BeeZee Pošiljke</strong> s podmeniji <em>DPD – nastavitve</em>, <em>DPD – navodila</em> in <em>Blokirane stranke</em> (če imate tudi vtičnik za GLS, sta v istem meniju še podmeniji GLS). Odprite <strong>BeeZee Pošiljke → DPD – nastavitve</strong>. Zavihek <strong>Pregled</strong> ima seznam »Prvi koraki«, ki se sproti obkljukuje.</li>
+    <li>Zavihek <strong>Povezava</strong>: izberite, kje imate EasyShip račun (DPD Slovenija ali DPD Hrvaška), vpišite uporabniško ime in geslo ter kliknite <span class="btn primary">Preveri povezavo</span>. Preverjanje deluje tudi pred shranjevanjem. Nato kliknite <span class="btn primary">Shrani spremembe</span> na dnu strani.</li>
+    <li>Zavihek <strong>Nalepke</strong>: izberite <strong>obliko nalepk</strong> (A4 za navaden tiskalnik, A6 za tiskalnik nalepk) in <strong>privzeto težo</strong>.</li>
+    <li>Zavihek <strong>Licenca</strong>: kliknite <span class="btn primary">Začni preizkus</span> ali vpišite kupljeni licenčni ključ in kliknite <span class="btn primary">Aktiviraj</span> – glej <a href="#licenca">Licenca</a>.</li>
+    <li>Odprite <strong>WooCommerce → Naročila</strong>. Nad seznamom je nova orodna vrstica DPD, v seznamu pa stolpec <strong>DPD</strong>. Pripravljeno.</li>
+  </ol>
+  <div class="note tip"><strong>Nasvet:</strong> za nadgradnjo naložite novo različico zip datoteke čez staro (WordPress ponudi »Zamenjaj trenutno z naloženo«). Nastavitve in podatki o pošiljkah ostanejo.</div>
+  <div class="note"><strong>Varnost:</strong> geslo za EasyShip in ključ Meta API se v bazi shranita <strong>šifrirano</strong> in se v nastavitvah ne izpisujeta več. Lahko ju namesto tega vpišete v <code>wp-config.php</code> kot <code>define( 'DG_DPD_PASS', '…' );</code> in <code>define( 'DG_DPD_META_KEY', '…' );</code> – takrat sta polji v nastavitvah zaklenjeni.</div>
+</section>
+
+<!-- 3 -->
+<section id="nastavitve">
+  <h2>3 · Nastavitve – zavihek za zavihkom</h2>
+  <p>Vse nastavitve so v <strong>BeeZee Pošiljke → DPD – nastavitve</strong>, razdeljene na zavihke. Ob nastavitvah je kratka razlaga; daljšo odpre modri <span class="btn">i</span>. Redke nastavitve so pod <em>Več možnosti</em>. Gumb <span class="btn primary">Shrani spremembe</span> je vedno viden na dnu in shrani vse zavihke hkrati.</p>
+
+  <h3>Pregled</h3>
+  <figure class="full"><img src="img/nastavitve-1.webp" alt="Nastavitve: zavihek Pregled"><figcaption>Stanje povezave, licence, osveževanja in mer izdelkov, prvi koraki in povzetek vklopljenega.</figcaption></figure>
+  <p>Kartice na vrhu pokažejo, ali povezava z EasyShip deluje, stanje licence, kdaj so se stanja paketov nazadnje osvežila in koliko izdelkov nima mer. Seznam <strong>Prvi koraki</strong> se obkljuka sam, ko je korak narejen. Če Pickup točk in paketomatov ne uporabljate (npr. veleprodaja), pri koraku za DPD Pickup kliknite <strong>Ne uporabljam paketomatov</strong> – korak se prikaže kot preskočen (z možnostjo »razveljavi«), enako stikalo je v zavihku <em>Pickup in povzetje</em>. Ko so vsi koraki opravljeni ali preskočeni, se seznam skrči v eno vrstico. <strong>Na kratko, kaj je vklopljeno</strong> povzame najpomembnejše nastavitve.</p>
+
+  <h3>Povezava</h3>
+  <figure class="full"><img src="img/nastavitve-2.webp" alt="Nastavitve: zavihek Povezava"></figure>
+  <table class="kv">
+    <tr><th>Kje imate EasyShip račun</th><td><strong>DPD Slovenija (easyship.si)</strong> ali <strong>DPD Hrvaška (easyship.hr)</strong> – DPD, s katerim imate pogodbo. To ni država kupcev: pošiljke v drugo državo (npr. iz SI na HR naslov) gredo prek istega računa, država se vzame iz naslova prejemnika.</td></tr>
+    <tr><th>Uporabniško ime / Geslo</th><td>Isti podatki kot za prijavo na spletno stran DPD EasyShip. Geslo se shrani šifrirano in se ne izpiše; polje izpolnite samo, če ga želite zamenjati.</td></tr>
+    <tr><th><span class="btn primary">Preveri povezavo</span></th><td>Preveri vse tri podatke skupaj (izbrani DPD, uporabniško ime, geslo) – tudi tiste, ki še niso shranjeni. Če ne uspe, se izpiše razlog. Če ste preverili še neshranjene podatke, ne pozabite klikniti <em>Shrani spremembe</em>.</td></tr>
+    <tr><th>DPD sledenje (Meta API) – priporočeno</th><td>Ključ odpre centralni DPD sistem sledenja. Z njim vtičnik sledi <strong>odpoklicem</strong> (sam dobi številko paketa in ga ob dostavi označi kot dostavljenega), <strong>zazna prevzem</strong> paketa na Pickup točki ali v paketomatu in izpiše <strong>razlog</strong> zamude ali vračila. Brez ključa te stvari potrjujete ročno (✓). Okolje <em>Produkcija</em> ali <em>Preprod</em> (testno). Gumb <span class="btn primary">Preveri ključ</span> preveri tudi še neshranjen ključ. Ključ je brezplačen: pišite IT podpori svojega DPD (DPD Slovenija: <a href="mailto:it@dpd.si">it@dpd.si</a>) z imenom podjetja in številko stranke; DPD ga zaprosi v vašem imenu.</td></tr>
+  </table>
+
+  <h3>Nalepke</h3>
+  <table class="kv">
+    <tr><th>Oblika nalepk</th><td><strong>A4</strong> (navaden tiskalnik, 4 nalepke na list) ali <strong>A6</strong> (tiskalnik nalepk, ena nalepka na list).</td></tr>
+    <tr><th>Tisk na polo A4</th><td>☑ <em>pred tiskom vprašaj, na kateri nalepki na poli (1–4) naj se tisk začne</em>. Vtičnik nalepke na polo razporedi sam, zato nastavitev začetne pozicije v EasyShipu za tisk iz vtičnika ne velja. Če kljukico odstranite, se tisk vedno začne na 1. nalepki.</td></tr>
+    <tr><th>Privzeta teža</th><td>Uporabi se, če izdelki v naročilu nimajo vpisane teže. Sicer se teža sešteje iz izdelkov in jo lahko pred ustvarjanjem popravite.</td></tr>
+    <tr><th>Po ustvarjeni nalepki</th><td>☐ <em>naročilo takoj označi kot Zaključeno</em>. Večina trgovin to pusti izključeno in uporablja zaključevanje ob dostavi (zavihek Stanja paketov).</td></tr>
+    <tr><th>Predpona reference <small>(Več možnosti)</small></th><td>Neobvezno, največ 3 znaki. Doda se pred številko naročila na DPD seznamu paketov in pri izplačilih povzetij (npr. <code>MT24181</code>). Priporočamo začetnici imena trgovine, če prek istega EasyShip računa pošiljate za več trgovin – tako takoj vidite, kateri trgovini pripada paket. Z eno trgovino pustite prazno. Dovoljeni so črke, številke in <code># - / _</code>.</td></tr>
+    <tr><th>Delna odprema <small>(Več možnosti)</small></th><td>Rok, ki ga kupec dobi v e-pošti, ko pošljete samo del naročila (npr. »preostanek pošljemo v 7–10 delovnih dneh«). Prazno = brez roka. Podrobno v <a href="#delna">Delna odprema</a>.</td></tr>
+  </table>
+
+  <h3>Pickup in povzetje</h3>
+  <figure class="full"><img src="img/nastavitve-3.webp" alt="Nastavitve: zavihek Pickup in povzetje"></figure>
+  <table class="kv">
+    <tr><th>Povzetje na Pickup in v paketomatu</th><td>Za vsak način dostave <em>DPD Pickup / paketomat</em> (po dostavnih conah) izberete: <em>Dovoli</em>, <em>Samo na Pickup točkah (ne v paketomatu)</em> ali <em>Nikoli</em>. To je ista nastavitev kot v WooCommerce → Nastavitve → Dostava pri tem načinu – spremenite jo lahko tu ali tam. Pri dostavi na naslov se nič ne spremeni. Kadar je povzetje kje dovoljeno, nastavite še največji znesek (DPD priporoča 250 €) in kaj se zgodi nad mejo: <em>skrij plačilo po povzetju</em>, <em>samo opozori</em> ali <em>brez omejitve</em>. Na Pregledu piše dejansko stanje (npr. <em>izklopljeno</em> ali <em>samo Pickup točke (ne paketomat), do 250 €</em>).</td></tr>
+    <tr><th>Mere izdelkov</th><td>Koliko izdelkov nima vpisanih mer (povezava <em>pokaži seznam</em>). Paketomat sprejme paket do 60 × 35 × 12 cm, Pickup točka do 60 × 40 × 35 cm (do 20 kg). Brez mer vtičnik ne more preveriti, ali izdelek gre v predal – glej <a href="#pickup">DPD Pickup</a>.</td></tr>
+    <tr><th>Neprevzeti paketi po povzetju</th><td>☑ samodejno pošlji kupcu <strong>opomnik</strong> (enkrat), ko ga paket po povzetju čaka · ☑ ko se paket po povzetju vrača k vam, naročilo dobi status <strong>Neprevzeto</strong> · ☑ in izdelki se vrnejo na zalogo · samodejna blokada povzetja: vklop in število neprevzetih paketov (1 ali 2, privzeto 2) nastavite na strani <a href="#blokirane">Blokirane stranke</a> – velja za DPD in GLS skupaj. Podrobno v <a href="#neprevzeti">Neprevzeti paketi</a>.</td></tr>
+    <tr><th>Roki DPD in dan opomnika <small>(razširitev)</small></th><td>Koliko časa DPD hrani paket: <strong>paketomat 72 ur</strong>, <strong>Pickup točka SI 5 dni</strong>, <strong>HR 3 dni</strong> (koledarski dnevi). Kateri dan po prihodu gre opomnik: paketomat 2., Pickup SI 3., HR 2. dan (1 = isti dan, 0 = brez). Privzete vrednosti so po pravilih DPD.</td></tr>
+  </table>
+
+  <h3>Stanja paketov</h3>
+  <figure class="full"><img src="img/nastavitve-4.webp" alt="Nastavitve: zavihek Stanja paketov"></figure>
+  <table class="kv">
+    <tr><th>Ko so dostavljeni vsi paketi</th><td>☑ naročilo »V obdelavi« samodejno prestavi v <strong>Zaključeno</strong>. Velja za naše pošiljke in odpoklice. Naročilo »Zadržano« (neplačano nakazilo) ostane zadržano z značko <span class="tag mob">Dostavljeno, neplačano</span>; ko ga prestavite v »V obdelavi«, se zaključi samo.</td></tr>
+    <tr><th>Zamuda</th><td>Paket je v zamudi, če ni dostavljen v nastavljenem številu <strong>delovnih dni</strong> od prevzema pri kurirju (privzeto 3; sobote in nedelje se ne štejejo). Velja za filter <em>Zamuda</em> in oranžno značko v stolpcu DPD. Med zamude spada tudi napačno razvrščen paket.</td></tr>
+    <tr><th>Zelena oznaka »Dostavljeno«</th><td>Po koliko dneh postane bleda (privzeto 7; 0 = vedno močno zelena). Tako hitreje vidite pakete, ki so še na poti.</td></tr>
+    <tr><th>Osveževanje</th><td>Stanja se osvežijo samodejno vsako uro; zraven piše zadnja in naslednja osvežitev. Če osvežitve ni več kot 3 ure (pri trgovini z malo obiska), se pokaže opozorilo s povezavo na <a href="#cron">Osveževanje stanj</a>.</td></tr>
+  </table>
+
+  <h3>E-pošta strankam</h3>
+  <table class="kv">
+    <tr><th>Paket je na poti</th><td>☑ kupec dobi e-pošto s številko paketa in povezavo za sledenje, ko kurir prevzame paket.</td></tr>
+    <tr><th>Opomnik za prevzem</th><td>☑ isto stikalo kot v zavihku Pickup in povzetje.</td></tr>
+    <tr><th>Sledilna povezava</th><td>☑ DPD sledilna povezava v e-pošti »Naročilo zaključeno« in v Moj račun.</td></tr>
+    <tr><th>Uredi besedilo</th><td>Odpre WooCommerce → Nastavitve → E-pošta za to sporočilo: zadeva, naslov in dodatno besedilo. Podrobno v <a href="#eposta">E-pošta stranki</a>.</td></tr>
+  </table>
+
+  <h3>Licenca</h3>
+  <p>Stanje licence ali preizkusa, vpis ključa, nakup, preverjanje in deaktivacija – glej <a href="#licenca">Licenca, preizkus in posodobitve</a>.</p>
+</section>
+
+<!-- 4 -->
+<section id="seznam">
+  <h2>4 · Seznam naročil: orodna vrstica</h2>
+  <p>Nad seznamom naročil (<strong>WooCommerce → Naročila</strong>) je orodna vrstica DPD. Vse, kar je v njej, je klikljivo – vsak števec je filter.</p>
+  <figure class="full"><img src="img/orodna-vrstica.webp" alt="Orodna vrstica DPD nad seznamom naročil"><figcaption>Zgornja vrstica: hitri filtri dela in gumbi za množično ustvarjanje in tisk. Srednja: pot paketa. Spodnja: pas Pozor in podatki o osveževanju.</figcaption></figure>
+
+  <h3>Hitri filtri (zgornja vrstica)</h3>
+  <table class="legend">
+    <tr><td><span class="btn primary" style="padding:2px 10px">Vsa</span></td><td>Brez DPD filtra – vsa naročila.</td></tr>
+    <tr><td><strong>N brez pošiljke</strong></td><td>Naročila »V obdelavi« in »Zadržano«, ki še nimajo DPD pošiljke. To je vaš seznam dela za danes.</td></tr>
+    <tr><td><strong>N za tisk</strong></td><td>Nalepke so ustvarjene, a še niso natisnjene.</td></tr>
+    <tr><td><strong>N napake</strong></td><td>Ustvarjanje pošiljke ni uspelo (manjka hišna številka, telefon, EasyShip je zavrnil …). V celici je razlog in gumb za popravek.</td></tr>
+    <tr><td><strong>N dostavljeno, neplačano</strong></td><td>Vsi paketi so dostavljeni, naročilo pa je še »Zadržano« (npr. neplačano bančno nakazilo).</td></tr>
+  </table>
+  <p>Števec pri filtru je <strong>sive barve</strong>, če je 0, in <strong>odebeljen</strong>, če je kaj za narediti.</p>
+
+  <h3>Gumbi za množično delo</h3>
+  <table class="legend">
+    <tr><td><span class="btn primary">＋ Ustvari <span class="c">2</span></span></td><td>Ustvari DPD pošiljke za <strong>vsa</strong> naročila »V obdelavi« brez pošiljke – s podatki iz naročil (teža iz izdelkov ali privzeta). Naročila z napako se preskočijo in dobijo oznako <em>napaka</em>; poglejte jih prek filtra <em>napake</em>.</td></tr>
+    <tr><td><span class="btn">🖶 Natisni <span class="c">1</span></span></td><td>Natisne <strong>vse nenatisnjene</strong> nalepke v en PDF (največ 30 naenkrat).</td></tr>
+    <tr><td><span class="btn light">Označena ▾</span></td><td>Isto, a samo za naročila, ki ste jih <strong>označili s kljukico</strong> v seznamu: <em>Ustvari za označena</em>, <em>Natisni označena</em>.</td></tr>
+  </table>
+
+  <h3>Pot paketa (ploščice)</h3>
+  <p>Šest ploščic prikazuje, koliko naročil je v posamezni fazi. Vsako naročilo je šteto samo enkrat – po <strong>najslabšem</strong> paketu (če ima naročilo dva paketa in je eden dostavljen, drugi pa na poti, je naročilo »Na poti«).</p>
+  <table class="legend">
+    <tr><td>🖶 <strong>Za tisk</strong></td><td>Nalepka je ustvarjena, še ni natisnjena – opravilo za vas (bela ploščica s črtkano obrobo). Ko nalepko natisnete, naročilo preide v »Čaka na kurirja«.</td></tr>
+    <tr><td><span class="led grey"></span><strong>Čaka na kurirja</strong></td><td>Nalepka je natisnjena, kurir paketa še ni prevzel.</td></tr>
+    <tr><td><span class="led yel"></span><strong>Na poti</strong></td><td>Kurir je paket prevzel, paket potuje.</td></tr>
+    <tr><td><span class="led yel"></span><strong>V dostavi danes</strong></td><td>Paket je danes na dostavnem vozilu.</td></tr>
+    <tr><td><span class="led yel"></span><strong>Čaka na prevzem</strong></td><td>Paket je na Pickup točki ali v paketomatu, stranka ga še ni prevzela. Zadnji dan roka prevzema postane ploščica oranžna.</td></tr>
+    <tr><td><span class="led grn"></span><strong>Dostavljeno</strong></td><td>Vsi paketi naročila so dostavljeni (zadnjih 30 dni).</td></tr>
+  </table>
+
+  <h3>Pas <span style="color:var(--red)">⚠ Pozor</span></h3>
+  <p>Prikaže se samo, kadar je kaj narobe. Vsak števec je filter:</p>
+  <ul>
+    <li><span class="led ora"></span><strong>Neuspešna dostava</strong> – poskus dostave ni uspel (stranke ni bilo, napačen naslov …) ali neuspešen prevzem odpoklica pri dobavitelju.</li>
+    <li><span class="led ora"></span><strong>Zamuda</strong> – paket ni dostavljen več delovnih dni po prevzemu (nastavitev <em>Zamuda</em>) ali ga je DPD vrnil v sistem.</li>
+    <li><span class="led red"></span><strong>Vrača se</strong> – paket se vrača pošiljatelju. Ostane v tej skupini tudi, ko ga DPD na poti nazaj skenira kot »na poti« – do nove pošiljke za naročilo.</li>
+  </ul>
+  <figure class="full"><img src="img/filter-vraca-se.webp" alt="Izbran filter Vrača se"><figcaption>Izbran filter je obarvan; z gumbom <em>Vsa</em> se vrnete na celoten seznam.</figcaption></figure>
+
+  <h3>Osveževanje</h3>
+  <p>Desno spodaj piše, kdaj so bila stanja nazadnje preverjena pri DPD in kdaj bodo naslednjič. Ob odprtju seznama se stanja osvežijo <strong>v ozadju</strong>, če je zadnja osvežitev starejša od 30 minut; če se je kaj spremenilo, se pojavi povezava <em>spremenjenih: N – osveži stran</em>.</p>
+</section>
+
+<!-- 5 -->
+<section id="stolpec">
+  <h2>5 · Stolpec DPD: semafor, značke, gumbi</h2>
+  <p>Vsako naročilo ima v stolpcu DPD svojo celico. Zgoraj so tri <strong>pike napredka</strong> (1 nalepka ustvarjena · 2 natisnjena · 3 na poti / dostavljeno), pod njimi <strong>značka stanja</strong>, številka paketa, dodatne značke in gumbi.</p>
+  <figure class="full"><img src="img/seznam.webp" alt="Seznam naročil s stolpcem DPD"><figcaption>Seznam naročil z orodno vrstico in stolpcem DPD. Vsa imena so izmišljena.</figcaption></figure>
+
+  <h3>Semafor – barve stanj</h3>
+  <p>Barva pik in značke vam pove, ali morate kaj narediti, ne da bi brali vsako celico posebej:</p>
+  <table class="legend">
+    <tr><td><span class="pill grey"><span class="led grey"></span>siva</span></td><td><strong>Pri nas.</strong> Nalepka ustvarjena / natisnjena, kurir paketa še ni prevzel. Brez pošiljke.</td></tr>
+    <tr><td><span class="pill yel"><span class="led yel"></span>rumena</span></td><td><strong>V teku.</strong> Na poti, v dostavi danes, čaka na prevzem na Pickup točki.</td></tr>
+    <tr><td><span class="pill ora"><span class="led ora"></span>oranžna</span></td><td><strong>Pozornost.</strong> Zamuda, neuspešna dostava, nalepka natisnjena, a kurir paketa ni prevzel več kot 1 delovni dan, zadnji dan roka prevzema na Pickup točki.</td></tr>
+    <tr><td><span class="pill red"><span class="led red"></span>rdeča</span></td><td><strong>Problem.</strong> Paket se vrača, neprevzeto, napaka pri ustvarjanju.</td></tr>
+    <tr><td><span class="pill grn"><span class="led grn"></span>zelena</span></td><td><strong>Dostavljeno.</strong> Po nastavljenih dneh (privzeto 7) značka zbledi v sivo – zato imata dve dostavljeni naročili lahko različno barvo.</td></tr>
+  </table>
+  <p><strong>Obarvane vrstice</strong> (od 1.9.8): naročila, pri katerih morate ukrepati – brez pošiljke (temno siv trak), zamuda, neuspešna dostava, pozabljena nalepka, zadnji dan roka prevzema (oranžen trak) ter vrača se / neprevzeto (rdeč trak) – imajo na levi debel barvni trak in rahlo obarvano ozadje. Paketi na poti imajo tanek rumen trak, dostavljena naročila so bolj bleda. Če vam je barvnih vrstic preveč, jih izklopite v <em>Nastavitve → Stanja paketov → Obarvane vrstice</em>; značke v stolpcu ostanejo obarvane.</p>
+  <p>Glava stolpca je rdeča značka <strong>DPD</strong> – če imate tudi vtičnik za GLS, ima njegov stolpec modro značko <strong>GLS</strong>.</p>
+
+  <h3>Primeri celic</h3>
+  <div class="row cells">
+    <figure><img src="img/celica-brez.webp" alt=""><figcaption><strong>Brez pošiljke.</strong> Povzetje 50 €. Gumbi: ustvari, uredi, poveži #, odpoklic.</figcaption></figure>
+    <figure><img src="img/celica-ustvarjena.webp" alt=""><figcaption><strong>Ustvarjena</strong>, še ne natisnjena – gumb za tisk je modro poudarjen.</figcaption></figure>
+    <figure><img src="img/celica-natisnjena.webp" alt=""><figcaption><strong>Natisnjena</strong>, čaka na kurirja. Po enem delovnem dnevu brez prevzema postane oranžna.</figcaption></figure>
+    <figure><img src="img/celica-na-poti.webp" alt=""><figcaption><strong>Na poti</strong> – kurir je paket prevzel.</figcaption></figure>
+    <figure><img src="img/celica-v-dostavi.webp" alt=""><figcaption><strong>V dostavi danes</strong>, dostava v paketomat.</figcaption></figure>
+    <figure><img src="img/celica-caka-prevzem.webp" alt=""><figcaption><strong>Čaka na prevzem</strong> na Pickup točki, 2 dneva. Modra kljukica = ročno označi kot prevzeto.</figcaption></figure>
+    <figure><img src="img/celica-neuspesna.webp" alt=""><figcaption><strong>Neuspešna dostava</strong> – DPD bo poskusil znova ali paket čaka v depoju.</figcaption></figure>
+    <figure><img src="img/celica-zamuda.webp" alt=""><figcaption><strong>Zamuda pri DPD</strong> z razlogom (če ga DPD sporoči) in datumom. DPD razlog pošlje v angleščini – vtičnik pogosta sporočila prevede v slovenščino, izvirnik vidite, če miško podržite nad besedilom.</figcaption></figure>
+    <figure><img src="img/celica-vraca-se.webp" alt=""><figcaption><strong>Vrača se</strong> + <em>Neprevzeto</em> (paket po povzetju, ki ga stranka ni prevzela).</figcaption></figure>
+    <figure><img src="img/celica-dostavljeno.webp" alt=""><figcaption><strong>Dostavljeno</strong> z datumom. Ostane samo gumb za sledenje.</figcaption></figure>
+    <figure><img src="img/celica-dostavljeno-staro.webp" alt=""><figcaption>Dostavljeno pred več kot 7 dnevi – značka je zbledela.</figcaption></figure>
+    <figure><img src="img/celica-povezano-b.webp" alt=""><figcaption>Naročilo z dvema naročiloma v enem paketu – glavno (<em>+ #104</em>) …</figcaption></figure>
+    <figure><img src="img/celica-povezano-a.webp" alt=""><figcaption>… in povezano (<em>V paketu #103</em>). Glej <a href="#povezi">poglavje 10</a>.</figcaption></figure>
+  </div>
+
+  <h3>Značke</h3>
+  <table class="legend">
+    <tr><td><span class="tag cod">Povzetje 25,00 €</span></td><td>Naročilo je plačano po povzetju; znesek gre na nalepko. Pri delni odpremi piše <em>(1. pošiljka)</em> – povzetje gre na prvo pošiljko.</td></tr>
+    <tr><td><span class="tag hr">HR</span></td><td>Naslov prejemnika je na Hrvaškem (e-pošta stranki bo v hrvaščini).</td></tr>
+    <tr><td><span class="tag pudo">Pickup</span> <span class="tag pudo">Paketomat</span></td><td>Dostava na prevzemno mesto; ob prehodu z miško vidite ime in naslov točke.</td></tr>
+    <tr><td><span class="tag mob">Brez hišne št.</span></td><td>V naslovu ni hišne številke – brez nje DPD pošiljke ne sprejme. Vpišite jo v oknu <em>Uredi</em>.</td></tr>
+    <tr><td><span class="tag mob">Napačen kraj</span></td><td>Kraj v naslovu ni pravi (npr. samo črka »t«, številke) ali je ime druge pošte. Ob prehodu z miško vidite pravi kraj za poštno številko (npr. 2360 → Radlje ob Dravi); popravite ga v oknu <em>Uredi</em> z enim klikom. Vas ali naselje, ki ni pošta, ni napaka.</td></tr>
+    <tr><td><span class="tag mob">Napačna pošta</span></td><td>Poštna številka nima pravega števila števk (Slovenija 4, Hrvaška 5) ali manjka.</td></tr>
+    <tr><td><span class="tag mob">Ni mobilna?</span></td><td>Telefon ni videti kot mobilna številka. DPD od 1. 10. 2026 zahteva mobilno številko prejemnika (SMS obvestila) – po potrebi jo popravite v oknu <em>Uredi</em>.</td></tr>
+    <tr><td><span class="tag link">V paketu #103</span> · <span class="tag link">+ #104</span></td><td>Dve naročili v enem paketu (povezano / glavno naročilo).</td></tr>
+    <tr><td><span class="tag num">ročno vpisana</span></td><td>Številka paketa je vpisana ročno – nalepka je bila narejena v EasyShipu.</td></tr>
+    <tr><td><span class="tag next">Sledi 2. pošiljka · 7 dni</span></td><td>Delna odprema: del naročila je poslan, naslednjo pošiljko dodate z gumbom <strong>+</strong>.</td></tr>
+    <tr><td><span class="tag mob">Neprevzeto</span></td><td>Paket po povzetju se je vrnil – naročilo ima status »Neprevzeto«.</td></tr>
+    <tr><td><span class="tag mob">Povzetje blokirano</span></td><td>Stranka ima blokirano plačilo po povzetju (naročilo je bilo oddano pred blokado ali ročno).</td></tr>
+    <tr><td><span class="tag mob">Dostavljeno, neplačano</span></td><td>Vsi paketi dostavljeni, naročilo še »Zadržano«. Ko prejmete plačilo, ga prestavite v »V obdelavi« – zaključi se samo.</td></tr>
+    <tr><td><span class="tag mob">EasyShip stanja ne pozna</span></td><td>EasyShip za paket vrača UNKNOWN, čeprav ga je kurir že prevzel – prikazano je zadnje znano stanje.</td></tr>
+  </table>
+
+  <h3>Gumbi v celici</h3>
+  <p>Ob prehodu z miško vsak gumb pokaže opis. Kateri gumbi so prikazani, je odvisno od stanja pošiljke.</p>
+  <table class="icons">
+    <tr><th></th><th>Gumb</th><th>Kaj naredi</th></tr>
+    <tr><td><span class="ib primary">＋</span></td><td>Ustvari pošiljko</td><td>Ustvari DPD nalepko s podatki iz naročila (brez okna). Pri delni odpremi: <em>Dodaj N. pošiljko</em>.</td></tr>
+    <tr><td><span class="ib">✎</span></td><td>Uredi podatke</td><td>Odpre okno, kjer popravite naslov (ulica, hišna številka, pošta, kraj), telefon, težo, število paketov, opombo (<a href="#ustvari">poglavje 6</a>). <em>Shrani naslov</em> popravek samo zapiše v naročilo, <em>Shrani in ustvari nalepko</em> ga zapiše in ustvari pošiljko. Pri napaki: <em>Popravi podatke in ustvari</em>.</td></tr>
+    <tr><td><span class="ib">#</span></td><td>Poveži s pošiljko</td><td>Dve naročili v enem paketu ali ročni vpis številke paketa iz EasyShipa (<a href="#povezi">poglavje 10</a>).</td></tr>
+    <tr><td><span class="ib">🔗</span></td><td>Poveži odpoklic</td><td>Paket pošlje dobavitelj neposredno stranki (<a href="#odpoklic">poglavje 11</a>).</td></tr>
+    <tr><td><span class="ib primary">🖶</span></td><td>Natisni nalepko</td><td>Odpre PDF nalepke. Modro poudarjen, dokler nalepka ni natisnjena; potem <em>Natisni ponovno</em>.</td></tr>
+    <tr><td><span class="ib">📍</span></td><td>Sledenje paketu</td><td>Odpre DPD sledenje za ta paket (v jeziku stranke).</td></tr>
+    <tr><td><span class="ib">↻</span></td><td>Osveži stanje</td><td>Takoj preveri stanje pri DPD – tudi če je bila nalepka natisnjena v EasyShipu ali če želite preveriti, ali je kurir paket že prevzel.</td></tr>
+    <tr><td><span class="ib danger">🗑</span></td><td>Izbriši pošiljko</td><td>Izbriše pošiljko v EasyShipu (dokler nalepka <strong>ni natisnjena</strong>). Po tisku: <em>Storniraj pošiljko</em> – dokler je kurir ni prevzel.</td></tr>
+    <tr><td><span class="ib danger">✕</span></td><td>Odstrani številko</td><td>Odstrani številko paketa samo iz naročila (npr. če je bila pošiljka že izbrisana v EasyShipu). V EasyShipu se nič ne spremeni.</td></tr>
+    <tr><td><span class="ib primary">✓</span></td><td>Označi kot prevzeto</td><td>Pri Pickup / paketomatu: stranka je paket prevzela, DPD pa stanja še ni sporočil.</td></tr>
+    <tr><td><span class="ib danger">⤮</span></td><td>Razdruži</td><td>Pri povezanem naročilu: naročilo je spet brez pošiljke, pošiljka glavnega naročila ostane.</td></tr>
+  </table>
+  <div class="note"><strong>Potrditev:</strong> brisanje, storno, razdruževanje in blokade vedno najprej vprašajo »Res?« – nič se ne zgodi po nesreči.</div>
+</section>
+
+<!-- 6 -->
+<section id="ustvari">
+  <h2>6 · Ustvarjanje pošiljke</h2>
+  <p>Pošiljko lahko ustvarite na tri načine: z gumbom <span class="ib primary">＋</span> v celici (brez vprašanj, s podatki iz naročila), z gumbom <span class="btn primary">＋ Ustvari</span> v orodni vrstici za vsa naročila naenkrat, ali prek okna <span class="ib">✎</span>, kjer podatke najprej preverite.</p>
+
+  <div class="row">
+    <figure><img src="img/okno-nalepka.webp" alt="Okno DPD pošiljka" style="width:360px"><figcaption>Okno za ustvarjanje pošiljke z možnostjo popravkov.</figcaption></figure>
+    <div>
+      <h3 style="margin-top:0">Polja v oknu</h3>
+      <table class="kv">
+        <tr><th>Ulica / Hišna št.</th><td>Vtičnik hišno številko sam izloči iz naslova (tudi iz druge vrstice naslova). Če je ne najde, polje opozori rdeče – brez nje DPD pošiljke ne sprejme.</td></tr>
+        <tr><th>Pošta / Kraj</th><td>Kraj se preveri glede na poštno številko. Če ni pravi, okno izpiše pravi kraj in gumb <em>Popravi v …</em> (npr. 2360 → Radlje ob Dravi).</td></tr>
+        <tr><th>Mobilni telefon</th><td>Številka se normalizira v mednarodno obliko (386…, 385…). Če ni videti kot mobilna, celica dobi značko <span class="tag mob">Ni mobilna?</span>.</td></tr>
+        <tr><th>Teža skupaj (kg)</th><td>Vsota tež izdelkov (ali privzeta teža, če tež ni). Lahko jo popravite.</td></tr>
+        <tr><th>Št. paketov</th><td>Več paketov: vsak dobi svojo nalepko, teža se razdeli enakomerno, povzetje gre na prvi paket.</td></tr>
+        <tr><th>Opomba za kurirja</th><td>Natisne se na nalepko (npr. »pustiti pri sosedu«).</td></tr>
+        <tr><th>☐ sledi še ena pošiljka</th><td>Del naročila pošljete kasneje – glej <a href="#delna">Delna odprema</a>.</td></tr>
+      </table>
+      <p>Spodaj sta bližnjici <em>Paket pošlje dobavitelj? Poveži odpoklic …</em> in <em>Paket že obstaja? Poveži z obstoječo pošiljko / vpiši številko paketa …</em>.</p>
+      <p><span class="btn">Prekliči</span> <span class="btn">Shrani naslov</span> <span class="btn primary">Shrani in ustvari nalepko</span></p>
+      <p><strong>Popravek naslova ostane v naročilu</strong> (naslov za dostavo, v opombi piše, kaj se je spremenilo) – tudi če pošiljko kasneje izbrišete. Tipka Enter v polju naslova pomeni <em>Shrani naslov</em>, nalepka se tako nikoli ne ustvari po nesreči.</p>
+    </div>
+  </div>
+
+  <h3>Kaj se zgodi ob ustvarjanju</h3>
+  <ol class="steps">
+    <li>Vtičnik preveri, da ima naročilo ime, ulico, hišno številko, kraj, poštno številko in telefon (pri Pickup dostavi: ime, točko in telefon). Če kaj manjka, dobite sporočilo, naročilo pa oznako <em>napaka</em>. Če kraj ali poštna številka nista prava (<span class="tag mob">Napačen kraj</span>), vtičnik vpraša, ali želite naslov najprej popraviti ali nalepko <em>vseeno ustvariti</em>.</li>
+    <li>Pošiljka se ustvari v EasyShipu: referenca = (predpona +) številka naročila, država prejemnika iz naslova, povzetje iz zneska naročila (če je naročilo plačano po povzetju), teža, število paketov, opomba.</li>
+    <li>V naročilo se zapišejo številke paketov in opomba (datum, kdo, številke); celica preide v stanje <span class="pill grey">Ustvarjena</span>.</li>
+    <li>Če je vklopljeno »Po ustvarjeni nalepki → Zaključeno«, se naročilo takoj zaključi; sicer ostane v obdelavi, dokler paketi niso dostavljeni.</li>
+  </ol>
+  <div class="note warn"><strong>Pozor:</strong> pošiljke se ustvarijo samo za naročila s statusom <strong>V obdelavi</strong> ali <strong>Zadržano</strong>. Naročilo, ki že ima pošiljko, se preskoči – za naslednji del naročila uporabite <em>Dodaj pošiljko</em>.</div>
+
+  <h3>Okvir »DPD nalepka« v naročilu</h3>
+  <div class="row">
+    <div><p>Vse, kar je v stolpcu DPD, je tudi v <strong>okvirju na desni strani naročila</strong> (WooCommerce → Naročila → odprite naročilo). Okvir je skrčen:</p>
+      <ul>
+        <li><strong>Naročilo s pošiljko:</strong> značka stanja (ista kot v stolpcu, npr. <span class="pill grey">Ustvarjena</span>) in številka paketa v isti vrstici, pod njima ena vrstica gumbov – <span class="btn primary">Natisni</span> (dokler nalepka ni natisnjena, nato ikona za ponovni tisk), sledenje, osveži stanje, kopiraj povezavo za sledenje, izbriši / storniraj.</li>
+        <li><strong>Naročilo brez pošiljke:</strong> ulica in hišna številka, pošta in kraj, telefon, teža in število paketov; opomba in »sledi še ena pošiljka« sta pod <em>Več možnosti</em>. Gumba <span class="btn primary">Ustvari DPD nalepko</span> in <span class="btn">Shrani naslov</span>.</li>
+        <li><strong>Redke možnosti so zaprte</strong> – <em>Dodaj pošiljko (2. del naročila – delna odprema)</em>, <em>Odpoklic</em>, <em>Povzetje za stranko</em>. Na desni vsake vrstice vidite stanje (»ni povezan«, »ni blokirano«); blokirano povzetje ali povezan odpoklic je obarvan. Kar odprete ali zaprete, si brskalnik zapomni za naslednje naročilo.</li>
+      </ul>
+      <p>V <strong>opombah naročila</strong> vtičnik beleži vsak korak: ustvarjeno, natisnjeno, prevzel kurir, dostavljeno, opomnik poslan, vrnjeno …</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="tisk">
+  <h2>7 · Tiskanje nalepk</h2>
+  <ul>
+    <li><strong>Posamezno:</strong> gumb <span class="ib primary">🖶</span> v celici odpre PDF z nalepko (nalepkami) tega naročila.</li>
+    <li><strong>Vse naenkrat:</strong> <span class="btn">🖶 Natisni <span class="c">N</span></span> v orodni vrstici odpre en PDF z vsemi nenatisnjenimi nalepkami.</li>
+    <li><strong>Samo označena:</strong> označite naročila s kljukico in izberite <span class="btn light">Označena ▾</span> → <em>Natisni označena</em>.</li>
+    <li>Oblika (A4 s štirimi nalepkami na list ali A6) je v nastavitvah.</li>
+    <li>Po tisku celica preide v <span class="pill grey">Natisnjena</span>; gumb postane <em>Natisni ponovno</em>.</li>
+  </ul>
+  <h3>Začetna pozicija na poli A4</h3>
+  <p>Pri obliki A4 se pred tiskom odpre polo s štirimi polji. Kliknite polje (ali pritisnite tipko 1–4), na katerem naj se tisk začne, in nato <em>Natisni</em> (ali Enter). Polja pred izbranim ostanejo prazna – tako porabite napol porabljeno polo. Predogled pokaže, koliko pol boste potrebovali. Naslednji tisk se spet začne na 1. polju.</p>
+  <p>Polja so oštevilčena: <strong>1</strong> zgoraj levo, <strong>2</strong> zgoraj desno, <strong>3</strong> spodaj levo, <strong>4</strong> spodaj desno.</p>
+  <h3>Ponovni tisk</h3>
+  <p>Vtičnik vsako nalepko ob prvem tisku shrani. <em>Natisni ponovno</em> in <em>Natisni označena</em> zato delujeta tudi takrat, ko je paket že predan DPD-ju in ga EasyShip ne izda več – tudi za več naročil skupaj na isto polo, z izbrano začetno pozicijo. V opombah naročila se zabeleži »ponovno natisnjena iz shranjene kopije«.</p>
+  <div class="note">Nalepke, natisnjene pred verzijo 1.9.7, so shranjene kot cela pola v postavitvi iz EasyShipa. Pri ponovnem tisku se natisnejo na koncu take, kot so – njihove postavitve ni mogoče spremeniti.</div>
+  <div class="note"><strong>Omejitev:</strong> v en PDF gre največ <strong>30 paketov</strong> (omejitev EasyShip API-ja). Pri več nalepkah kliknite <em>Natisni</em> večkrat – vsakič se natisnejo naslednje nenatisnjene.</div>
+  <div class="note tip"><strong>Nalepka je bila natisnjena v EasyShipu?</strong> EasyShip nalepke ne izda dvakrat (napaka ES-471). Vtičnik v tem primeru preveri stanje pri DPD in naročilo sam označi kot <em>natisnjeno</em> (ali <em>stornirano</em>, če je bila pošiljka stornirana). Sledenje in vsa stanja delujejo naprej.</div>
+</section>
+
+<!-- 8 -->
+<section id="stanja">
+  <h2>8 · Stanja paketov in samodejno zaključevanje</h2>
+  <p>Vtičnik vsako uro vpraša DPD za stanje vseh aktivnih paketov (ustvarjenih v zadnjih 45 dneh, tudi za starejša naročila) in posodobi celice, ploščice in filtre. Stanje lahko kadarkoli osvežite tudi sami z gumbom <span class="ib">↻</span>.</p>
+  <table>
+    <tr><th>Stanje</th><th>Pomen</th><th>Kaj naredi vtičnik</th></tr>
+    <tr><td><span class="pill grey">Ustvarjena</span> / <span class="pill grey">Natisnjena</span></td><td>Paket je še pri vas.</td><td>Nič. Po 1 delovnem dnevu brez prevzema pri natisnjeni nalepki se obarva oranžno (ni bil predan kurirju?).</td></tr>
+    <tr><td><span class="pill yel">Na poti</span></td><td>Kurir je paket prevzel.</td><td>Pošlje stranki e-pošto <strong>»Paket je na poti«</strong> s sledilno številko. Začne šteti rok za zamudo.</td></tr>
+    <tr><td><span class="pill yel">V dostavi danes</span></td><td>Paket je na dostavnem vozilu.</td><td>–</td></tr>
+    <tr><td><span class="pill yel">Čaka na prevzem · N dni</span></td><td>Paket je na Pickup točki / v paketomatu.</td><td>Šteje dni, pošlje opomnik (povzetje), zadnji dan roka obarva oranžno.</td></tr>
+    <tr><td><span class="pill ora">Zamuda pri DPD</span></td><td>Ni dostavljen po nastavljenih delovnih dneh ali vrnjen v DPD sistem.</td><td>Prikaže razlog in datum; v pasu Pozor.</td></tr>
+    <tr><td><span class="pill ora">Neuspešna dostava</span></td><td>Poskus dostave ni uspel.</td><td>V pasu Pozor; DPD običajno poskusi znova.</td></tr>
+    <tr><td><span class="pill red">Vrača se</span></td><td>Paket se vrača pošiljatelju.</td><td>Opomba v naročilu; pri povzetju → <em>Neprevzeto</em> (<a href="#neprevzeti">poglavje 13</a>).</td></tr>
+    <tr><td><span class="pill grn">Dostavljeno 17. 11.</span></td><td>Paket je dostavljen.</td><td>Ko so dostavljeni <strong>vsi</strong> paketi naročila, naročilo prestavi v <strong>Zaključeno</strong> (če je nastavitev vklopljena). Stranka dobi običajno e-pošto »Naročilo zaključeno« s sledilno povezavo.</td></tr>
+    <tr><td><span class="pill grey">Stornirana</span></td><td>Pošiljka je bila stornirana.</td><td>Naročilo je spet brez pošiljke.</td></tr>
+  </table>
+  <h3>Pravila zaključevanja</h3>
+  <ul>
+    <li>Zaključi se samo naročilo v statusu <strong>V obdelavi</strong> (in <em>Delno poslano</em>, ko so dostavljeni vsi deli).</li>
+    <li><strong>Zadržano</strong> naročilo (neplačano nakazilo) ostane zadržano z značko <span class="tag mob">Dostavljeno, neplačano</span> in je v filtru <em>dostavljeno, neplačano</em>. Ko prejmete plačilo in ga prestavite v »V obdelavi«, se zaključi samo.</li>
+    <li>Preklicana, vrnjena in neuspešna naročila se nikoli ne spreminjajo.</li>
+    <li>Ročno zaključevanje vedno deluje kot doslej – vtičnik ga ne prepisuje.</li>
+  </ul>
+  <div class="note"><strong>Stara naročila:</strong> če nalepko ustvarite za starejše naročilo (npr. stranka je plačala s kartico šele po dveh tednih), se stanje spremlja enako kot pri novih – velja datum ustvarjene nalepke, ne datum naročila.</div>
+</section>
+
+<!-- 9 -->
+<section id="delna">
+  <h2>9 · Delna odprema (več pošiljk za eno naročilo)</h2>
+  <p>Kadar del naročila pošljete takoj, del pa kasneje (izdelek še ni na zalogi):</p>
+  <ol class="steps">
+    <li>V oknu <span class="ib">✎</span> obkljukajte <strong>☑ sledi še ena pošiljka</strong> in ustvarite nalepko.</li>
+    <li>Naročilo dobi status <strong>Delno poslano</strong> (vidi ga tudi stranka v Moj račun). Povzetje gre na to prvo pošiljko. V celici je značka <span class="tag next">Sledi 2. pošiljka · N dni</span>.</li>
+    <li>Stranka v e-pošti »Paket je na poti« dobi razlago, da preostanek sledi – z rokom iz nastavitve <em>Delna odprema</em> (npr. »v 7–10 delovnih dneh«).</li>
+    <li>Ko je preostanek pripravljen, kliknite <span class="ib primary">＋</span> <em>Dodaj 2. pošiljko</em> (v celici ali v okvirju naročila pod <em>Dodaj pošiljko (2. del naročila)</em>). Če spet obkljukate »sledi še ena«, lahko dodate tudi 3. pošiljko.</li>
+    <li>Ko so dostavljeni vsi paketi vseh pošiljk, se naročilo zaključi. Vsaka pošiljka ima svoje sledenje v Moj račun in e-pošti.</li>
+  </ol>
+  <p class="small">Iz »Zadržano« (neplačano) naročilo ne preide v »Delno poslano« – ostane zadržano.</p>
+</section>
+
+<!-- 10 -->
+<section id="povezi">
+  <h2>10 · Dve naročili v enem paketu in ročno vpisana številka</h2>
+  <div class="row">
+    <figure><img src="img/okno-povezi.webp" alt="Okno Poveži s pošiljko" style="width:400px"><figcaption>Okno <em>Poveži s pošiljko</em> (gumb <span class="ib">#</span> v celici ali povezava v okvirju naročila).</figcaption></figure>
+    <div>
+      <h3 style="margin-top:0">A · Dve naročili v enem paketu</h3>
+      <p>Stranka je v nekaj minutah oddala dve naročili in ju želite poslati v enem paketu.</p>
+      <ol class="steps">
+        <li>Za <strong>prvo</strong> naročilo ustvarite nalepko kot običajno. Znesek povzetja in težo v oknu <span class="ib">✎</span> ročno uskladi na obe naročili.</li>
+        <li>Pri <strong>drugem</strong> naročilu kliknite <span class="ib">#</span>, vpišite <strong>številko prvega naročila</strong> (ali kar številko paketa) in kliknite <span class="btn primary">Poveži</span>.</li>
+      </ol>
+      <p>Drugo naročilo dobi <strong>isto številko paketa</strong>, značko <span class="tag link">V paketu #103</span>, prvo pa <span class="tag link">+ #104</span>. Stanje, tisk, storno in e-pošta so pri prvem (glavnem) naročilu; povezano naročilo se osvežuje skupaj z njim in se zaključi hkrati.</p>
+      <p>Stranka dobi <strong>eno</strong> e-pošto »Paket je na poti« z obema številkama naročil v zadevi in besedilu (»V tem paketu sta združeni naročili #103 in #104«). V e-pošti »Naročilo zaključeno« in v Moj račun ima povezano naročilo opombo <em>Poslano skupaj z naročilom #103 v enem paketu</em> – sledilna številka je torej najdljiva tudi za nazaj.</p>
+    </div>
+  </div>
+  <figure><img src="img/okvir-povezano.webp" alt="Okvir povezanega naročila" style="width:280px"><figcaption>Okvir povezanega naročila s povezavo <em>Razdruži</em>.</figcaption></figure>
+  <p><strong>Razdruži</strong> (gumb <span class="ib danger">⤮</span> ali povezava v okvirju): povezano naročilo je spet brez pošiljke, pošiljka glavnega naročila ostane nedotaknjena.</p>
+
+  <h3>B · Nalepka narejena v EasyShipu – ročni vpis številke</h3>
+  <p>Če ste nalepko iz kakršnegakoli razloga naredili neposredno v EasyShipu, v isto okno vpišite <strong>14-mestno številko paketa</strong>. Naročilo dobi sledenje, stanja, e-pošto in zaključevanje kot vsako drugo; v celici je značka <span class="tag num">ročno vpisana</span>.</p>
+  <div class="note warn"><strong>Povzetje se bere iz naročila.</strong> Vtičnik ne spreminja povzetja na nalepki in ga ne prepisuje iz EasyShipa – če ima nalepka v EasyShipu povzetje, naročilo pa ne (ali obratno), poskrbi za skladnost sam. Vpis številke paketa, ki je že dostavljen, vtičnik zavrne.</div>
+</section>
+
+<!-- 11 -->
+<section id="odpoklic">
+  <h2>11 · Odpoklici (paket pošlje dobavitelj neposredno stranki)</h2>
+  <div class="row">
+    <figure><img src="img/okno-odpoklic.webp" alt="Okno Poveži odpoklic" style="width:380px"><figcaption>Okno <em>Poveži odpoklic</em> (gumb <span class="ib">🔗</span> ali okvir v naročilu).</figcaption></figure>
+    <div>
+      <p>Odpoklic (collection request) v EasyShipu naročite kot doslej: DPD prevzame paket pri dobavitelju in ga dostavi vaši stranki. V vtičniku ga samo <strong>povežete z naročilom</strong>, da ima naročilo sledenje in se zaključi samo:</p>
+      <ol class="steps">
+        <li>V EasyShipu → <em>Odpoklici → Seznam odpoklicev</em> prepiši številko paketa ali referenco (<code>ESb27a2a…</code>).</li>
+        <li>V naročilu kliknite <span class="ib">🔗</span>, prilepite eno ali več številk (ločite z vejico) in potrdite s <span class="btn primary">Poveži</span>.</li>
+        <li>Če del naročila pošljete tudi sami, obkljukajte <strong>☐ del naročila pošljemo tudi mi</strong> – potem lahko za isto naročilo ustvarite še DPD nalepko. Naročilo se zaključi, ko sta dostavljena oba.</li>
+      </ol>
+      <p>Če številka paketa ob vpisu reference še ni dodeljena, jo vtičnik preverja vsako uro in jo sam dopolni.</p>
+    </div>
+  </div>
+  <table class="kv">
+    <tr><th>Z ključem DPD sledenja (Meta API)</th><td>Stanje odpoklica se bere iz centralnega DPD sledenja: vsako uro, na dan prevzema pa vsakih 15 minut (12.–21. ure). Ko je paket dostavljen, se naročilo zaključi samo. Stranka dobi »Paket je na poti«, ko je znana številka paketa.</td></tr>
+    <tr><th>Brez ključa</th><td>EasyShip stanj odpoklicev ne sporoča. Ko dobavitelj / stranka potrdi dostavo, kliknite kljukico <span class="ib primary">✓</span> pri odpoklicu v stolpcu DPD – <em>Označi kot dostavljeno</em>.</td></tr>
+    <tr><th>Odpoklic pod računom dobavitelja</th><td>Za odpoklice, ki jih DPD vodi pod dobaviteljevim računom, sledenje tudi s ključem ni na voljo (oznaka <em>brez sledenja</em>) – dostavo označite ročno.</td></tr>
+    <tr><th>Odstrani odpoklic</th><td>Gumb <span class="ib danger">✕</span> pri odpoklicu ga odstrani iz naročila; v EasyShipu ostane.</td></tr>
+  </table>
+</section>
+
+<!-- 12 -->
+<section id="pickup">
+  <h2>12 · DPD Pickup / paketomat</h2>
+  <p>Vtičnik doda način dostave <strong>»DPD Pickup / paketomat«</strong>. Stranka na blagajni izbere prevzemno mesto na DPD zemljevidu, naslov točke se zapiše v naročilo, nalepka se ustvari z ID točke.</p>
+  <h3>Vklop</h3>
+  <ol class="steps">
+    <li><strong>WooCommerce → Nastavitve → Dostava → dostavna cona</strong> (npr. Slovenija) → <em>Dodaj način dostave</em> → <strong>DPD Pickup / paketomat</strong>.</li>
+    <li>Kliknite <em>Uredi</em> pri načinu in nastavite vrstice spodaj.</li>
+    <li>Preverite na blagajni: pri načinu se pokaže okvir z gumbom <em>Izberi prevzemno mesto</em>.</li>
+  </ol>
+  <figure class="full"><img src="img/pickup-nastavitve.webp" alt="Nastavitve načina dostave DPD Pickup / paketomat"><figcaption>Nastavitve načina dostave.</figcaption></figure>
+  <table class="kv">
+    <tr><th>Naziv</th><td>Ime, ki ga vidi stranka (npr. »DPD Pickup točka ali paketomat«).</td></tr>
+    <tr><th>Davek / Cena / Brezplačno nad</th><td>Kot pri vsakem načinu dostave: cena (brez davka, če cene vnašate brez davka) in znesek košarice (po popustih), nad katerim je dostava brezplačna.</td></tr>
+    <tr><th>Točke</th><td><em>Pickup točke in paketomati</em> ali <em>Samo Pickup točke</em> (brez paketomatov).</td></tr>
+    <tr><th>Plačilo po povzetju</th><td><em>Dovoli (do meje v nastavitvah vtičnika)</em>, <em>Samo na Pickup točkah (ne v paketomatu)</em> ali <em>Nikoli</em>. Isto izbiro vidite tudi v vtičniku na zavihku Pickup in povzetje. Meja zneska (250 €) je v nastavitvah vtičnika. Če izbrana točka povzetja ne sprejema, se povzetje vedno skrije.</td></tr>
+    <tr><th>Največja teža košarice (kg)</th><td>Nad to težo se način ne ponudi. DPD: največ <strong>20 kg</strong>.</td></tr>
+    <tr><th>Pickup točka: največje mere (cm)</th><td>DPD: <strong>60 × 40 × 35 cm</strong>. Če izdelek (v katerikoli legi) ne gre v to škatlo, se način ne ponudi.</td></tr>
+    <tr><th>Paketomat: največji predal (cm)</th><td>DPD: <strong>60 × 35 × 12 cm</strong> (največji predal – v vsakem paketomatu sta samo dva). Če izdelek ne gre v predal, stranka lahko izbere samo Pickup točko (paketomati se skrijejo).</td></tr>
+    <tr><th>Rezerva za embalažo (cm)</th><td>Prišteje se vsaki meri izdelka (npr. 1 = 1 cm na vsako stran). Uporabite, če so mere izdelkov vpisane brez embalaže.</td></tr>
+    <tr><th>Ne ponudi za razrede dostave</th><td>Če je v košarici izdelek iz izbranega razreda dostave (npr. »veliki paketi«), se način ne ponudi.</td></tr>
+  </table>
+  <div class="note warn"><strong>Pomembno – mere izdelkov.</strong> Preverja se <strong>vsak izdelek posebej</strong> po merah v <em>Izdelek → Dostava</em>. Izdelki brez mer se ne preverjajo; več izdelkov skupaj se ne preverja kot en paket; mere izdelka niso mere paketa (zato rezerva za embalažo). Koliko izdelkov nima mer, vidite v nastavitvah vtičnika (<em>Pickup in povzetje → Mere izdelkov → pokaži seznam</em>). Mere 0 = brez preverjanja. Virtualni izdelki se ne štejejo.</div>
+
+  <h3>Na blagajni</h3>
+  <div class="row">
+    <figure><img src="img/blagajna-pickup-pred.webp" alt="Blagajna pred izbiro točke" style="width:380px"><figcaption>Pred izbiro: brez točke naročila ni mogoče oddati.</figcaption></figure>
+    <figure><img src="img/blagajna-pickup-po.webp" alt="Blagajna po izbiri točke" style="width:400px"><figcaption>Po izbiri: tip in naslov točke; <em>Zamenjaj prevzemno mesto</em>.</figcaption></figure>
+  </div>
+  <ul>
+    <li>Deluje na <strong>klasični</strong> in <strong>blokovni</strong> blagajni WooCommerce; besedila so v jeziku strani (SL / HR / EN).</li>
+    <li>DPD zemljevid prevzemnih mest se odpre v oknu nad blagajno.</li>
+    <li>Izbrana točka se zapiše v naročilo (naslov dostave = naslov točke), v stolpcu DPD je značka <span class="tag pudo">Pickup</span> ali <span class="tag pudo">Paketomat</span>.</li>
+    <li>Po prihodu paketa na točko celica šteje dni (<span class="pill yel">Čaka na prevzem · 2 dneva</span>), zadnji dan roka postane oranžna. Z <span class="ib primary">✓</span> lahko prevzem potrdite ročno.</li>
+  </ul>
+</section>
+
+<!-- 13 -->
+<section id="neprevzeti">
+  <h2>13 · Neprevzeti paketi po povzetju</h2>
+  <p>Paketi po povzetju, ki jih stranka na Pickup točki ali v paketomatu ne prevzame, so strošek (pošiljanje tja in nazaj, nič prodaje). Vtičnik zato:</p>
+  <h3>1 · Pošlje opomnik</h3>
+  <div class="row">
+    <figure><img src="img/eposta-opomnik.webp" alt="E-pošta opomnik za prevzem" style="width:380px"><figcaption>Opomnik (slovenska različica).</figcaption></figure>
+    <div>
+      <p>Stranki, ki je plačala <strong>po povzetju</strong> in paketa še ni prevzela, se pošlje opomnik <strong>enkrat</strong>, na nastavljeni dan po prihodu paketa (paketomat 2. dan, Pickup SI 3. dan, HR 2. dan). V opomniku je: kje paket čaka, do kdaj (rok prevzema), znesek povzetja in – če bi ta neprevzeti paket pomenil blokado (nastavitev na strani Blokirane stranke) – opozorilo, da se povzetje onemogoči.</p>
+      <ul>
+        <li>Pošlje se v jeziku naročila (SL / HR).</li>
+        <li>Pošlje se ob urnem preverjanju stanj; v naročilu dobi opombo.</li>
+        <li>Povezana naročila (dve v enem paketu) dobijo en opomnik.</li>
+        <li>Vklop / izklop in besedilo: <strong>WooCommerce → Nastavitve → E-pošta → DPD: opomnik za prevzem (povzetje)</strong>.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>2 · Status »Neprevzeto«</h3>
+  <p>Ko DPD sporoči, da se paket po povzetju vrača pošiljatelju, naročilo dobi status <strong>Neprevzeto</strong> (nov status v seznamu naročil, filter <em>Neprevzeto</em>). Ob tem:</p>
+  <ul>
+    <li>izdelki se <strong>vrnejo na zalogo</strong> (če je vklopljeno),</li>
+    <li>naročilo je <strong>izključeno iz prihodkov v Analitiki</strong> (kot preklicano),</li>
+    <li>v opombi naročila je opozorilo, da je treba za že izdan račun narediti dobropis,</li>
+    <li>v celici je značka <span class="tag mob">Neprevzeto</span>, naročilo pa je zapisano v dnevnik neprevzetih paketov (stran <em>Blokirane stranke</em>).</li>
+  </ul>
+  <p class="small">Naročila, ki niso po povzetju, ob vračilu dobijo samo opombo – status se ne spremeni.</p>
+  <h3>3 · Blokira povzetje</h3>
+  <p>Ob <strong>drugem</strong> neprevzetem paketu iste stranke (ujemanje po e-naslovu ali telefonu) se stranka samodejno doda na seznam blokiranih – blagajna ji ne ponudi več plačila po povzetju. Naroča lahko še naprej s takojšnjim plačilom.</p>
+</section>
+
+<!-- 14 -->
+<section id="blokirane">
+  <h2>14 · Blokirane stranke (plačilo po povzetju)</h2>
+  <figure class="full"><img src="img/blokirane.webp" alt="Stran Blokirane stranke"><figcaption>BeeZee Pošiljke → Blokirane stranke.</figcaption></figure>
+  <table class="kv">
+    <tr><th>Samodejna blokada</th><td>☑ stranko samodejno dodaj na seznam po <strong>1.</strong> ali <strong>2.</strong> (privzeto) neprevzetem paketu po povzetju. Neprevzeti paketi DPD in GLS se štejejo skupaj. Sprememba velja za naslednje neprevzete pakete; stranke na seznamu ostanejo, dokler jih ne odblokirate. Izklop = brez samodejne blokade (dnevnik se še vodi, ročna blokada deluje).</td></tr>
+    <tr><th>Seznam</th><td>Seznam je skupen za vso trgovino (DPD in GLS). Vse blokirane stranke: ime, e-naslov, telefon, razlog (samodejno / ročno), naročilo, datum. Pri vsaki je povezava <em>odblokiraj</em>.</td></tr>
+    <tr><th>Ročni vnos</th><td>E-naslov in/ali telefon, ime, razlog → <span class="btn primary">Blokiraj povzetje</span>.</td></tr>
+    <tr><th>Uvoz seznama</th><td>Vsaka stranka v svojo vrstico (e-naslov in/ali telefon) – npr. iz dosedanjega seznama ali pravila drugega vtičnika. Že blokirane se preskočijo.</td></tr>
+    <tr><th>Dnevnik neprevzetih paketov</th><td>Vsi neprevzeti paketi po povzetju: naročilo, prevoznik (DPD / GLS), stranka, paket, razlog, datum. Tu vidite, kdo je blizu blokade.</td></tr>
+  </table>
+  <h3>Blokada iz naročila</h3>
+  <figure><img src="img/okvir-pickup.webp" alt="Okvir naročila s blokom Povzetje za to stranko" style="width:280px"><figcaption>Blok <em>Povzetje za to stranko</em> na dnu okvirja DPD nalepka.</figcaption></figure>
+  <ul>
+    <li><strong>Blokiraj povzetje</strong> – po e-naslovu in telefonu iz naročila.</li>
+    <li><strong>tudi na računu</strong> – pri registrirani stranki blokira tudi njen uporabniški račun (ne glede na e-naslov / telefon, ki ga bo vpisala naslednjič).</li>
+    <li><strong>Odblokiraj povzetje</strong> – kadar je bil razlog upravičen (paket se je izgubil, stranka je bila v bolnišnici …).</li>
+  </ul>
+  <div class="note ok"><strong>Kaj blokada je in kaj ni:</strong> blokada <strong>samo skrije plačilo po povzetju</strong> na blagajni (klasični in blokovni). Nikoli ne prepove naročanja – stranka lahko plača s kartico ali nakazilom. Če stranka vseeno poskuša s povzetjem, dobi prijazno sporočilo, naj izbere drug način plačila.</div>
+</section>
+
+<!-- 15 -->
+<section id="eposta">
+  <h2>15 · E-pošta stranki in Moj račun</h2>
+  <figure class="full"><img src="img/eposta-seznam.webp" alt="E-pošte vtičnika v seznamu WooCommerce e-pošt"><figcaption>Obe e-pošti vtičnika sta v <strong>WooCommerce → Nastavitve → E-pošta</strong>; tam ju vklopite / izklopite in uredite besedilo (zadeva, naslov, dodatno besedilo).</figcaption></figure>
+  <div class="row">
+    <figure><img src="img/eposta-na-poti.webp" alt="E-pošta Paket je na poti" style="width:380px"><figcaption><strong>DPD: paket je na poti</strong> – pošlje se, ko kurir prevzame paket (pri odpoklicu: ko je znana številka). Vsak paket samo enkrat.</figcaption></figure>
+    <figure><img src="img/eposta-zakljuceno.webp" alt="E-pošta Naročilo zaključeno s sledenjem" style="width:380px"><figcaption><strong>Naročilo zaključeno</strong> (običajna WooCommerce e-pošta) s sledilno povezavo in opombo o združenem paketu.</figcaption></figure>
+  </div>
+  <ul>
+    <li>Jezik: <strong>slovenščina</strong> za naslove v Sloveniji, <strong>hrvaščina</strong> za naslove na Hrvaškem (ali hrvaško trgovino). Besedili lahko prilagodite.</li>
+    <li>Pri delni odpremi stranka dobi razlago, da preostanek sledi (z rokom iz nastavitev).</li>
+    <li>Pri dveh naročilih v enem paketu je v zadevi in besedilu navedeno obe naročili.</li>
+    <li>Če je sledilna številka že bila v e-pošti »Naročilo zaključeno« (naročilo zaključeno takoj po nalepki), se »Paket je na poti« ne pošlje še enkrat.</li>
+    <li>Za <strong>preklicana</strong> naročila se e-pošta ne pošilja.</li>
+  </ul>
+  <h3>Moj račun</h3>
+  <div class="row">
+    <figure><img src="img/moj-racun-caka.webp" alt="Moj račun – paket čaka" style="width:420px"><figcaption>Paket čaka na prevzemnem mestu.</figcaption></figure>
+    <figure><img src="img/moj-racun-povezano.webp" alt="Moj račun – povezano naročilo" style="width:420px"><figcaption>Povezano naročilo z opombo o skupnem paketu.</figcaption></figure>
+    <figure><img src="img/moj-racun-dostavljeno.webp" alt="Moj račun – dostavljeno" style="width:420px"><figcaption>Dostavljeno.</figcaption></figure>
+  </div>
+  <p>Stranka pri vsakem naročilu v <strong>Moj račun → Naročila → Ogled</strong> vidi odsek <em>Sledenje pošiljki</em> s stanjem in povezavo <em>Sledi paketu →</em>. Vklop: nastavitev <em>Sledenje za stranko</em>.</p>
+</section>
+
+<!-- 16 -->
+<section id="test">
+  <h2>16 · Testna kopija trgovine</h2>
+  <p>Vtičnik lahko najprej preizkusite na <strong>testni kopiji</strong> trgovine. Ločimo dve vrsti kopij:</p>
+  <ul>
+    <li><strong>Kopija na spletu (testna poddomena)</strong>, npr. <code>staging.vasa-trgovina.si</code> ali <code>test.vasa-trgovina.si</code> – kopija na strežniku gostitelja. Tu lahko <strong>začnete brezplačni preizkus</strong>. Preizkus velja za vso domeno: isti ključ preizkusa vpišete tudi v pravo trgovino, nalepke in dnevi se štejejo skupaj (npr. 8 nalepk na kopiji → v pravi trgovini ostane 22). Testna poddomena ne porabi mesta licence.</li>
+    <li><strong>Kopija na lastnem računalniku</strong> (localhost, IP-naslov, <code>.local</code>, <code>.test</code>) ali testna domena gostitelja (npr. <code>*.wpengine.com</code>) – tu preizkusa ni mogoče začeti, ker ni prave domene, po kateri bi prepoznali trgovino. Vpišete lahko kupljen ključ; ne porabi mesta licence.</li>
+  </ul>
+  <div class="note tip"><strong>Pozor:</strong> nalepke, ustvarjene na testni kopiji, so <strong>prave pošiljke</strong> pri DPD (vtičnik vedno uporablja pravi EasyShip). Če nalepke ne potrebujete, jo takoj izbrišite (<span class="ib danger">🗑</span>), dokler ni natisnjena.</div>
+</section>
+
+<!-- 17 -->
+<section id="cron">
+  <h2>17 · Osveževanje stanj (cron)</h2>
+  <p>Vtičnik preverja stanja pri DPD:</p>
+  <ul>
+    <li><strong>vsako uro</strong> za vse aktivne pakete (ustvarjene v zadnjih 45 dneh),</li>
+    <li><strong>vsakih 15 minut</strong> (12.–21. ure) za odpoklice na dan prevzema, če je vpisan ključ DPD sledenja,</li>
+    <li><strong>v ozadju ob odprtju seznama naročil</strong>, če je zadnja osvežitev starejša od 30 minut,</li>
+    <li>takoj, ko kliknete <span class="ib">↻</span>.</li>
+  </ul>
+  <p>Ob urnem preverjanju se pošljejo tudi e-pošte »Paket je na poti« in opomniki ter zaključijo dostavljena naročila.</p>
+  <div class="note warn"><strong>WP-Cron teče samo, ko nekdo obišče stran.</strong> Ponoči ali v trgovini z malo obiska je zato »vsako uro« lahko redkeje. Priporočilo: v <code>wp-config.php</code> dodajte <code>define( 'DISABLE_WP_CRON', true );</code> in pri gostitelju nastavite strežniški cron vsakih 15 minut, npr.:
+  <pre><code>*/15 * * * * wget -q -O - https://vasa-trgovina.si/wp-cron.php?doing_wp_cron &gt;/dev/null 2&gt;&amp;1</code></pre>
+  V nastavitvah (zavihek <em>Stanja paketov</em>) vidite, kdaj je bila zadnja osvežitev.</div>
+</section>
+
+<!-- 18 -->
+<section id="drobno">
+  <h2>18 · Drobne, a koristne funkcije</h2>
+  <div class="grid2">
+    <div class="card"><h4>🔍 Iskanje po številki paketa</h4><p>V iskalnik nad seznamom naročil vpišite številko DPD paketa (tudi številko odpoklica) – najde pripadajoče naročilo. Stranka pokliče »kje je paket 1698…« – brez brskanja po EasyShipu.</p></div>
+    <div class="card"><h4>🇭🇷 Hrvaška</h4><p>Pošiljke na hrvaške naslove gredo prek istega računa (država iz naslova). E-pošta, opomnik in Moj račun so za HR stranke v hrvaščini. Vtičnik deluje tudi s hrvaškim EasyShip računom (<code>easyship.hr</code>) in HR roki prevzema.</p></div>
+    <div class="card"><h4>🗂 HPOS in klasično shranjevanje</h4><p>Deluje z novim shranjevanjem naročil WooCommerce (HPOS) in klasičnim – tudi v načinu sinhronizacije.</p></div>
+    <div class="card"><h4>📝 Opombe naročila</h4><p>Vsak korak (ustvarjeno, natisnjeno, prevzel kurir, dostavljeno, opomnik, vrnjeno, povezano, blokada) je zapisan v opombah naročila z datumom – revizijska sled za vprašanja strank.</p></div>
+    <div class="card"><h4>🔐 Pravice</h4><p>Pošiljke ustvarja, tiska, briše in povezuje vsak, ki lahko ureja naročila (npr. vloga Upravitelj trgovine). Nastavitve in blokade strank: samo uporabniki s pravico upravljanja WooCommerce.</p></div>
+    <div class="card"><h4>🧹 Brez nereda</h4><p>Stara dostavljena naročila zbledijo, ploščica <em>Dostavljeno</em> šteje zadnjih 30 dni, pas Pozor se pokaže samo, ko je kaj narobe.</p></div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section id="tezave">
+  <h2>19 · Težave in rešitve</h2>
+  <table>
+    <tr><th style="width:38%">Težava</th><th>Rešitev</th></tr>
+    <tr><td>Značka <span class="tag mob">Brez hišne št.</span> ali sporočilo »manjka hišna številka«</td><td>Kliknite <span class="ib">✎</span> in vpišite hišno številko v svoje polje. DPD brez nje pošiljke ne sprejme.</td></tr>
+    <tr><td>Značka <span class="tag mob">Ni mobilna?</span></td><td>DPD zahteva mobilno številko prejemnika za SMS obvestila. Pokličite stranko ali popravite številko v oknu <span class="ib">✎</span>. Nalepka se vseeno ustvari – značka je samo opozorilo.</td></tr>
+    <tr><td>»Preveri povezavo« ne uspe</td><td>Preverite uporabniško ime, geslo in izbrani DPD (SI / HR / test). Geslo mora biti isto kot za prijavo v EasyShip.</td></tr>
+    <tr><td>»Shranjenega gesla ni mogoče prebrati«</td><td>Varnostni ključi WordPressa (<code>wp-config.php</code>) so bili zamenjani – vpišite geslo (in ključ Meta API) znova.</td></tr>
+    <tr><td>Nalepke ni mogoče natisniti (ES-471)</td><td>Nalepka je bila že natisnjena v EasyShipu ali je paket že predan DPD. Vtičnik naročilo sam označi kot natisnjeno; sledenje deluje.</td></tr>
+    <tr><td>Stanja se ne osvežujejo / naročilo se ne zaključi</td><td>Kliknite <span class="ib">↻</span>. Če se ponavlja, nastavite strežniški cron (<a href="#cron">poglavje 17</a>). Naročilo se zaključi samo iz statusa »V obdelavi« – »Zadržano« ostane zadržano.</td></tr>
+    <tr><td>Odpoklic se ne označi kot dostavljen</td><td>Brez ključa Meta API kliknite <span class="ib primary">✓</span>. Odpoklici pod dobaviteljevim računom sledenja nimajo (oznaka <em>brez sledenja</em>).</td></tr>
+    <tr><td>Način Pickup se stranki ne ponudi</td><td>Košarica presega 20 kg, izdelek presega mere, razred dostave je izključen, ali znesek povzetja presega mejo z nastavitvijo <em>skrij način dostave</em>. Preverite mere izdelkov (<em>pokaži seznam</em>).</td></tr>
+    <tr><td>Stranka ne more plačati po povzetju</td><td>Preverite <strong>BeeZee Pošiljke → Blokirane stranke</strong> (ujemanje po e-naslovu ali telefonu) in blok <em>Povzetje za to stranko</em> v naročilu. Odblokiraj, če je upravičeno.</td></tr>
+    <tr><td>Dve dostavljeni naročili imata različno barvo</td><td>Ni napaka: zelena značka po nastavljenih dneh (privzeto 7) zbledi v sivo.</td></tr>
+    <tr><td>Pošiljka je bila izbrisana v EasyShipu, naročilo pa jo še kaže</td><td>Gumb <span class="ib danger">✕</span> odstrani številko samo iz naročila.</td></tr>
+  </table>
+</section>
+
+<!-- 20 -->
+<section id="pregled">
+  <h2>20 · Pregled vseh funkcij</h2>
+  <table>
+    <tr><th style="width:28%">Področje</th><th>Funkcije</th></tr>
+    <tr><td>Povezava z DPD</td><td>EasyShip SI / HR / test · šifrirano geslo ali <code>wp-config.php</code> · test povezave · DPD sledenje Meta API (produkcija / preprod) · test sledenja</td></tr>
+    <tr><td>Ustvarjanje pošiljk</td><td>iz celice, iz okna s popravki, za vsa naročila naenkrat, za označena · samodejna hišna številka · normalizacija telefona · teža iz izdelkov ali privzeta · več paketov · opomba kurirju · povzetje iz naročila · predpona reference · preverjanje manjkajočih podatkov · zapis v opombe</td></tr>
+    <tr><td>Tiskanje</td><td>A4 / A6 · posamezno, vse nenatisnjene, označene · do 30 paketov v PDF · ponovni tisk · prepoznavanje nalepk, natisnjenih v EasyShipu (ES-471)</td></tr>
+    <tr><td>Stanja in sledenje</td><td>urno preverjanje · preverjanje v ozadju ob odprtju seznama · ročna osvežitev · semafor (siva / rumena / oranžna / rdeča / zelena) · bledenje dostavljenih · pike napredka · ploščice poti paketa · pas Pozor (neuspešna, zamuda, vrača se) · filtri brez pošiljke / za tisk / napake / dostavljeno neplačano · zamuda v delovnih dneh · UNKNOWN zaščita · iskanje po številki paketa</td></tr>
+    <tr><td>Statusi naročil</td><td>samodejno Zaključeno ob dostavi vseh paketov (ali takoj po nalepki) · Dostavljeno, neplačano za zadržana · Delno poslano · Neprevzeto (zaloga nazaj, izključeno iz Analitike, opomba za dobropis)</td></tr>
+    <tr><td>Posebne pošiljke</td><td>delna odprema z več pošiljkami in rokom · dve naročili v enem paketu (ena e-pošta, opomba v zaključeni e-pošti in Moj račun, Razdruži) · ročni vpis številke paketa iz EasyShipa · odpoklici (številka / referenca, več naenkrat, mešano z lastno pošiljko, samodejna številka, ročna dostava ✓)</td></tr>
+    <tr><td>Brisanje in storno</td><td>izbriši nenatisnjeno · storniraj natisnjeno (pred prevzemom) · odstrani številko iz naročila · razdruži</td></tr>
+    <tr><td>DPD Pickup / paketomat</td><td>način dostave z zemljevidom (klasična in blokovna blagajna, SL / HR / EN) · Pickup in/ali paketomati · cena, brezplačno nad · omejitve 20 kg, 60×40×35, 60×35×12 · rezerva za embalažo · izključeni razredi dostave · seznam izdelkov brez mer · povzetje do meje (skrij povzetje / skrij način) · značke Pickup / Paketomat · štetje dni čakanja · rok prevzema SI / HR / paketomat · ročna potrditev prevzema</td></tr>
+    <tr><td>Neprevzeti paketi po povzetju</td><td>opomnik SL / HR (dan nastavljiv) · status Neprevzeto · dnevnik · samodejna blokada ob 2. neprevzetem · ročna blokada iz naročila (tudi na računu) · stran Blokirane stranke z uvozom · skrivanje povzetja na blagajni</td></tr>
+    <tr><td>Stranka</td><td>e-pošta Paket je na poti (SL / HR, uredljiva) · sledilna povezava v Naročilo zaključeno · Moj račun: Sledenje pošiljki · opomnik za prevzem</td></tr>
+    <tr><td>Tehnično</td><td>HPOS + klasično · WP-Cron ali strežniški cron · opombe naročila kot revizijska sled · filtri za razvijalce (<code>dg_dpd_is_cod</code>, <code>dg_dpd_create_statuses</code>, <code>dg_dpd_pickup_points</code> …)</td></tr>
+  </table>
+  <p class="small">BeeZee Pošiljke – DPD 1.9.9 · © BeeZee.si · Vsa imena in naročila na slikah so izmišljena.</p>
+</section>
+
+<!-- 21 -->
+<section id="licenca">
+  <h2>21 · Licenca, preizkus in posodobitve</h2>
+  <p>Licenca je letna in velja za <strong>eno trgovino</strong> (agencijska za do 5 trgovin). Uredite jo v <strong>BeeZee Pošiljke → DPD – nastavitve → Licenca</strong>.</p>
+  <figure class="full"><img src="img/licenca.webp" alt="Razdelek Licenca v nastavitvah"><figcaption>Zavihek Licenca: stanje in rok veljavnosti, ključ, gumbi Aktiviraj / Preveri zdaj / Deaktiviraj / Podaljšaj.</figcaption></figure>
+  <h3>Brezplačni preizkus</h3>
+  <ul>
+    <li><strong>10 dni ali 30 nalepk</strong> (kar nastopi prej), brezplačno in brez obveznosti. Kliknite <span class="btn primary">Začni preizkus</span> – ključ preizkusa se shrani sam, dobite ga tudi po e-pošti.</li>
+    <li><strong>Dnevi začnejo teči šele ob prvi nalepki.</strong> Če še čakate na dostop do DPD EasyShip, preizkus ne poteče.</li>
+    <li>Pri začetku preizkusa lahko obkljukate, da želite prejemati novice o BeeZee Pošiljke (privzeto ne). Med preizkusom vam ne glede na to pošljemo kratke nasvete ob začetku, opomnik pred koncem in sporočilo ob koncu.</li>
+    <li>Preizkus je mogoč enkrat na trgovino (vse poddomene štejejo kot ena) in enkrat na e-naslov. Začnete ga lahko tudi na testni poddomeni (npr. staging.vasa-trgovina.si) – isti ključ nato velja tudi v pravi trgovini, nalepke in dnevi se štejejo skupaj. Na kopiji na lastnem računalniku (localhost …) preizkusa ni mogoče začeti – tam vpišite kupljen ključ (<a href="#test">poglavje 16</a>).</li>
+  </ul>
+  <h3>Samodejno podaljšanje s kartico</h3>
+  <p>Ko licenco plačate s <strong>plačilno kartico</strong> (ob nakupu ali ob plačilu predračuna), lahko obkljukate <em>Samodejno podaljšaj licenco vsako leto s plačilno kartico</em>. Takrat:</p>
+  <ul>
+    <li>opomnikov s predračunom ne dobite; <strong>7 dni pred iztekom</strong> dobite obvestilo, da bo kartica bremenjena,</li>
+    <li>na dan izteka se kartica bremeni in licenca se podaljša za eno leto – po e-pošti dobite potrdilo,</li>
+    <li>če bremenitev ne uspe (npr. potekla kartica), dobite e-pošto s povezavo za plačilo s kartico ali po predračunu; licenca ima še 3 dni tolerance,</li>
+    <li>samodejno podaljšanje izklopite kadarkoli v <a href="https://trgovina.beezee.si/moj-racun/" target="_blank" rel="noopener">Moj račun → Licence</a> na trgovina.beezee.si ali s povezavo v obvestilu.</li>
+  </ul>
+  <h3>Kaj se zgodi ob izteku</h3>
+  <table>
+    <tr><th style="width:34%">Kdaj</th><th>Kaj vidite</th></tr>
+    <tr><td>30, 14 in 3 dni pred iztekom</td><td>Rumeno obvestilo v vtičniku (skrijete ga za 7 dni). Brez samodejnega podaljšanja dobite še e-pošto s predračunom: plačate s <strong>plačilno kartico</strong> (gumb <span class="btn">Podaljšaj</span> ali povezava v e-pošti) ali <strong>po predračunu</strong> (bančno nakazilo ali UPN QR koda). Licenca se podaljša za eno leto od starega datuma izteka.</td></tr>
+    <tr><td>Prve 3 dni po izteku (toleranca)</td><td>Rdeče obvestilo »nove nalepke še N dni« – vse še deluje.</td></tr>
+    <tr><td>Po toleranci</td><td>Ustavi se <strong>samo ustvarjanje novih nalepk</strong>. V oknu za nalepko je namesto gumba sporočilo z gumbom <span class="btn">Licenca</span>.</td></tr>
+  </table>
+  <div class="note tip"><strong>Vedno deluje, ne glede na licenco:</strong> ponovni tisk, sledenje, storno in odpoklici obstoječih pošiljk, stanja paketov, nastavitve ter Pickup na blagajni – vaši kupci ne opazijo ničesar.</div>
+  <h3>Selitev trgovine in testne kopije</h3>
+  <p>Pred selitvijo na novo domeno kliknite <span class="btn">Deaktiviraj</span> – mesto se sprosti. Na novi domeni vpišite ključ in kliknite <span class="btn primary">Aktiviraj</span>. Če se domena spremeni brez deaktivacije, vtičnik to opazi in prosi za ponovno aktivacijo.</p>
+  <h3>Preverjanje in posodobitve</h3>
+  <ul>
+    <li>Vtičnik licenco preveri enkrat na dan v ozadju – nikoli med ustvarjanjem nalepke. Če licenčni strežnik kdaj ne odgovori, velja zadnje znano stanje in nič se ne ustavi.</li>
+    <li>Nove različice se pokažejo v <strong>Vtičniki</strong> kot pri drugih vtičnikih in se namestijo z enim klikom (z veljavno licenco).</li>
+  </ul>
+</section>
+
+</main>
+</div>
+</body>
+</html>
