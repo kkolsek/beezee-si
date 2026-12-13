@@ -124,8 +124,9 @@ def comb(with_labels=True):
 
 def card(p, lang, t):
     name = L(p["name"], lang); url = L(p["url"], lang); desc = p["d"][lang]; cat = t[p["catKey"]]
-    tag = "a" if p["href"] else "div"
-    href = (' href="%s" target="_blank" rel="noopener"' % p["href"] if p["href"].startswith("http") else ' href="%s"' % p["href"]) if p["href"] else ""
+    h = L(p["href"], lang)
+    tag = "a" if h else "div"
+    href = (' href="%s" target="_blank" rel="noopener"' % h if h.startswith("http") else ' href="%s"' % h) if h else ""
     if p["type"] == "web":
         visual = """<div class="browser"><div class="bar"><i></i><i></i><i></i><b>%s</b></div><img src="/assets/img/%s-s.webp" alt="" width="440" height="197" loading="lazy"></div>""" % (esc(url), p["img"])
     elif p["type"] == "app":

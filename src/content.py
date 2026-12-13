@@ -197,10 +197,15 @@ PROJECTS = [
            "en": "Landing site for the Pausie app: fast, light, no WordPress.",
            "hr": "Predstavitvena stranica aplikacije Pausie: brza, lagana, bez WordPressa."}},
     {"id": "shipping", "name": "BeeZee Pošiljke za DPD", "url": {"sl": "WooCommerce › Naročilo #4821", "en": "WooCommerce › Order #4821", "hr": "WooCommerce › Narudžba #4821"},
-     "href": "/posiljke/", "img": None, "cat": "plugin", "catKey": "catPlugin", "type": "plugin", "ph": "DPD · GLS",
-     "d": {"sl": "DPD nalepke z enim klikom iz WooCommerce naročila, Pickup točke in paketomati, sledenje in neprevzeti paketi. 10 dni brezplačno. Kmalu tudi za GLS.",
-           "en": "One-click DPD labels from the WooCommerce order, Pickup points and lockers, tracking and unclaimed parcels. 10 days free. GLS coming soon.",
-           "hr": "DPD naljepnice jednim klikom iz WooCommerce narudžbe, Pickup mjesta i paketomati, praćenje i nepreuzeti paketi. 10 dana besplatno. Uskoro i za GLS."}},
+     "href": {"sl": "/posiljke/", "en": "/posiljke/", "hr": "/hr/posiljke/"}, "img": None, "cat": "plugin", "catKey": "catPlugin", "type": "plugin", "ph": "DPD",
+     "d": {"sl": "DPD nalepke z enim klikom iz WooCommerce naročila, Pickup točke in paketomati, sledenje in neprevzeti paketi. 10 dni brezplačno.",
+           "en": "One-click DPD labels from the WooCommerce order, Pickup points and lockers, tracking and unclaimed parcels. 10 days free.",
+           "hr": "DPD naljepnice jednim klikom iz WooCommerce narudžbe, Pickup mjesta i paketomati, praćenje i nepreuzeti paketi. 10 dana besplatno."}},
+    {"id": "shipping-gls", "name": "BeeZee Pošiljke za GLS", "url": {"sl": "WooCommerce › Naročilo #4822", "en": "WooCommerce › Order #4822", "hr": "WooCommerce › Narudžba #4822"},
+     "href": {"sl": "/posiljke/gls/", "en": "/posiljke/gls/", "hr": "/hr/posiljke/gls/"}, "img": None, "cat": "plugin", "catKey": "catPlugin", "type": "plugin", "ph": "GLS",
+     "d": {"sl": "GLS nalepke iz WooCommerce naročila prek MyGLS, paketomati in ParcelShopi na blagajni, stanja paketov in neprevzeti paketi. 10 dni brezplačno.",
+           "en": "GLS labels from the WooCommerce order via MyGLS, lockers and ParcelShops at checkout, parcel status and unclaimed parcels. 10 days free.",
+           "hr": "GLS naljepnice iz WooCommerce narudžbe putem MyGLS-a, paketomati i ParcelShopovi na blagajni, statusi paketa i nepreuzeti paketi. 10 dana besplatno."}},
 ]
 
 FILTERS = [("all", "fAll"), ("site", "fSites"), ("shop", "fShops"), ("plugin", "fPlugins"), ("app", "fApps")]
