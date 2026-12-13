@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WooCommerce DPD vtičnik za nalepke in paketomate | BeeZee Pošiljke</title>
-<meta name="description" content="Natisni DPD nalepko iz WooCommerce naročila z enim klikom. DPD Pickup in paketomati na blagajni, sledenje paketov in opomniki za neprevzete pakete po povzetju. Za SI in HR, 10 dni brezplačno.">
+<title>WooCommerce DPD in GLS vtičnik za nalepke in paketomate | BeeZee Pošiljke</title>
+<meta name="description" content="Natisni DPD ali GLS nalepko iz WooCommerce naročila z enim klikom. Paketomati in prevzemna mesta na blagajni, sledenje paketov in opomniki za neprevzete pakete po povzetju. Za SI in HR, 10 dni brezplačno.">
 <link rel="canonical" href="https://beezee.si/posiljke/">
 <link rel="alternate" hreflang="sl" href="https://beezee.si/posiljke/">
 <link rel="alternate" hreflang="hr" href="https://beezee.si/hr/posiljke/">
@@ -12,10 +12,10 @@
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="BEEZEE">
 <meta property="og:locale" content="sl_SI">
-<meta property="og:title" content="WooCommerce DPD vtičnik – nalepke z enim klikom">
+<meta property="og:title" content="WooCommerce DPD in GLS vtičnik – nalepke z enim klikom">
 <meta property="og:url" content="https://beezee.si/posiljke/">
 <meta property="og:image" content="https://beezee.si/assets/img/og.png">
-<meta property="og:description" content="DPD nalepke neposredno iz WooCommerce naročila. Pickup, paketomati, sledenje, neprevzeti paketi. 10 dni brezplačno.">
+<meta property="og:description" content="DPD in GLS nalepke neposredno iz WooCommerce naročila. Paketomati, sledenje, neprevzeti paketi. 10 dni brezplačno.">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <!--BZ-BASE-CSS-->
 <link rel="stylesheet" href="/assets/css/style.css">
@@ -89,6 +89,7 @@
 .bp-price li{padding:7px 0 7px 26px;position:relative;line-height:1.45;font-size:15.5px}
 .bp-price li::before{content:"";position:absolute;left:0;top:11px;width:12px;height:14px;background:var(--honey);clip-path:var(--hex)}
 .bp-price .btn{width:100%}
+.bp-price .btn+.btn{margin-top:10px}
 .bp-launch{position:absolute;top:-16px;left:22px;background:var(--honey);border:2px solid var(--ink);font-weight:700;font-size:13px;padding:5px 12px;border-radius:99px}
 .bp-vat{text-align:center;color:var(--grey);font-size:15px;margin:28px auto 0;max-width:760px;line-height:1.55}
 
@@ -148,11 +149,21 @@
 .bp-cmp .y{color:#1f7a3a;font-weight:700}.bp-cmp .n{color:#b3261e;font-weight:700}.bp-cmp .p{color:var(--grey)}
 @media(max-width:700px){.bp-cmp{font-size:13.5px;min-width:0}.bp-cmp th,.bp-cmp td{padding:10px 8px}.bp-cmp thead th{font-size:14px}.bp-cmp small{display:none}}
 .bp-cmp-note{margin:18px 0 0;font-size:14px;color:var(--grey)}
+.bp-pick{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.bp-pick-card{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:30px 28px;display:flex;flex-direction:column;box-shadow:8px 8px 0 var(--honey)}
+.bp-pick-card h3{font-size:34px;margin:0 0 4px}
+.bp-pick-card .who{color:var(--grey);margin:0 0 16px;font-size:16px}
+.bp-pick-card ul{list-style:none;padding:0;margin:0 0 24px;flex:1}
+.bp-pick-card li{padding:7px 0 7px 26px;position:relative;line-height:1.45;font-size:16px}
+.bp-pick-card li::before{content:"";position:absolute;left:0;top:11px;width:12px;height:14px;background:var(--honey);clip-path:var(--hex)}
+.bp-pick-card .bp-ctas .btn{flex:1}
+.bp-pick-note{text-align:center;color:var(--grey);font-size:16px;margin:28px auto 0;max-width:760px;line-height:1.55}
+@media(max-width:720px){.bp-pick{grid-template-columns:1fr}}
 </style>
 <!--BZ-LD-->
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "BeeZee Pošiljke – DPD", "description": "WooCommerce DPD vtičnik: DPD nalepke iz naročila z enim klikom, Pickup točke in paketomati na blagajni, sledenje in neprevzeti paketi.", "url": "https://beezee.si/posiljke/", "inLanguage": "sl", "applicationCategory": "BusinessApplication", "applicationSubCategory": "WooCommerce plugin", "operatingSystem": "WordPress, WooCommerce", "author": {"@type": "Person", "name": "Katja Kolšek", "url": "https://beezee.si/"}, "publisher": {"@type": "Organization", "name": "BEEZEE.SI", "url": "https://beezee.si/", "logo": "https://beezee.si/assets/img/logo-yellow.png"}, "offers": [{"@type": "Offer", "priceCurrency": "EUR", "url": "https://beezee.si/posiljke/#cene", "name": "DPD – 1 trgovina (letna licenca)", "price": "99.00"}, {"@type": "Offer", "priceCurrency": "EUR", "url": "https://beezee.si/posiljke/#cene", "name": "DPD za agencije – do 5 trgovin (letna licenca)", "price": "299.00"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kako natisnem DPD nalepko iz WooCommerce?", "acceptedAnswer": {"@type": "Answer", "text": "Odpri naročilo in klikni »Natisni nalepko«. Vtičnik pošlje podatke naročila v DPD EasyShip, vrne nalepko in številko paketa ter kupcu pošlje e-pošto s povezavo za sledenje. Za več naročil hkrati jih označi v seznamu naročil in izberi skupinsko dejanje."}}, {"@type": "Question", "name": "Je bolje delati v EasyShipu ali z vtičnikom?", "acceptedAnswer": {"@type": "Answer", "text": "EasyShip je odličen, a vanj naslove in odkupnine prepisuješ ročno. Vtičnik vzame podatke neposredno iz naročila, zato ni tipkarskih napak, stanje paketa pa vidiš kar v seznamu naročil. Pogodba in cene ostanejo enake."}}, {"@type": "Question", "name": "Kaj se zgodi s paketom po povzetju, ki ga kupec ne prevzame?", "acceptedAnswer": {"@type": "Answer", "text": "Kupec dobi opomnik, ko ga paket čaka v paketomatu ali na Pickup točki. Če ga ne prevzame, naročilo dobi status Neprevzeto in izdelki se vrnejo na zalogo. Kdor dvakrat ne prevzame paketa, plačila po povzetju ne more več izbrati."}}, {"@type": "Question", "name": "Ali rabim pogodbo z DPD?", "acceptedAnswer": {"@type": "Answer", "text": "Da. Vtičnik uporablja tvoj obstoječi dostop do DPD EasyShip (Slovenija ali Hrvaška). Pogodbo, cene pošiljanja in prevzeme urejaš z DPD kot do zdaj."}}, {"@type": "Question", "name": "Ali je to uradni vtičnik DPD?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. BeeZee Pošiljke je neodvisen vtičnik, ki se poveže z DPD EasyShip. Napisan je za trgovine v Sloveniji in na Hrvaškem."}}, {"@type": "Question", "name": "Deluje tudi za hrvaške trgovine?", "acceptedAnswer": {"@type": "Answer", "text": "Da. E-pošta kupcem je v slovenščini in hrvaščini, roki prevzema pa upoštevajo pravila DPD Hrvaška."}}, {"@type": "Question", "name": "Kaj pa veliki in težki paketi?", "acceptedAnswer": {"@type": "Answer", "text": "DPD ima za Pickup točke in paketomate omejitve velikosti in teže. Za izdelke z velikimi ali težkimi paketi Pickup na blagajni raje ne ponudi."}}, {"@type": "Question", "name": "Selim trgovino na novo domeno.", "acceptedAnswer": {"@type": "Answer", "text": "V nastavitvah klikni »Deaktiviraj«, na novi domeni pa »Aktiviraj«. Testne kopije (staging, localhost) se ne štejejo kot trgovina."}}, {"@type": "Question", "name": "Ali imate tudi GLS vtičnik za WooCommerce?", "acceptedAnswer": {"@type": "Answer", "text": "Da, GLS različica je na voljo – z GLS nalepkami, paketomati in enakim vmesnikom, prav tako z brezplačnim preizkusom. Več na strani GLS vtičnik za WooCommerce."}}, {"@type": "Question", "name": "Lahko najprej preizkusim?", "acceptedAnswer": {"@type": "Answer", "text": "Seveda. 10 dni ali 30 nalepk, brezplačno in brez obveznosti. Dnevi začnejo teči šele ob prvi nalepki, zato ti čakanje na dostop do EasyShip ne poje preizkusa. Če ti ni všeč, preprosto ne kupiš – obstoječi paketi še naprej delujejo."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BEEZEE", "item": "https://beezee.si/"}, {"@type": "ListItem", "position": 2, "name": "BeeZee Pošiljke – DPD", "item": "https://beezee.si/posiljke/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "BeeZee Pošiljke – DPD in GLS", "description": "WooCommerce vtičnik za DPD in GLS: nalepke iz naročila z enim klikom, paketomati in prevzemna mesta na blagajni, sledenje in neprevzeti paketi.", "url": "https://beezee.si/posiljke/", "inLanguage": "sl", "applicationCategory": "BusinessApplication", "applicationSubCategory": "WooCommerce plugin", "operatingSystem": "WordPress, WooCommerce", "author": {"@type": "Person", "name": "Katja Kolšek", "url": "https://beezee.si/"}, "publisher": {"@type": "Organization", "name": "BEEZEE.SI", "url": "https://beezee.si/", "logo": "https://beezee.si/assets/img/logo-yellow.png"}, "offers": [{"@type": "Offer", "priceCurrency": "EUR", "url": "https://beezee.si/posiljke/#cene", "name": "DPD – 1 trgovina (letna licenca)", "price": "99.00"}, {"@type": "Offer", "priceCurrency": "EUR", "url": "https://beezee.si/posiljke/#cene", "name": "GLS – 1 trgovina (letna licenca)", "price": "99.00"}, {"@type": "Offer", "priceCurrency": "EUR", "url": "https://beezee.si/posiljke/#cene", "name": "DPD za agencije – do 5 trgovin (letna licenca)", "price": "299.00"}, {"@type": "Offer", "priceCurrency": "EUR", "url": "https://beezee.si/posiljke/#cene", "name": "GLS za agencije – do 5 trgovin (letna licenca)", "price": "299.00"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kako natisnem DPD nalepko iz WooCommerce?", "acceptedAnswer": {"@type": "Answer", "text": "Odpri naročilo in klikni »Natisni nalepko«. Vtičnik pošlje podatke naročila v DPD EasyShip, vrne nalepko in številko paketa ter kupcu pošlje e-pošto s povezavo za sledenje. Za več naročil hkrati jih označi v seznamu naročil in izberi skupinsko dejanje."}}, {"@type": "Question", "name": "Kako natisnem GLS nalepko iz WooCommerce?", "acceptedAnswer": {"@type": "Answer", "text": "Enako: odpri naročilo in klikni »Natisni nalepko«. GLS vtičnik pošlje podatke naročila v MyGLS, vrne nalepko in številko paketa ter kupcu pošlje e-pošto s povezavo za sledenje. Več na strani GLS vtičnik za WooCommerce."}}, {"@type": "Question", "name": "Je bolje delati v EasyShipu oziroma MyGLS ali z vtičnikom?", "acceptedAnswer": {"@type": "Answer", "text": "Oba sta odlična, a vanju naslove in odkupnine prepisuješ ročno. Vtičnik vzame podatke neposredno iz naročila, zato ni tipkarskih napak, stanje paketa pa vidiš kar v seznamu naročil. Pogodba in cene ostanejo enake."}}, {"@type": "Question", "name": "Lahko uporabljam DPD in GLS hkrati?", "acceptedAnswer": {"@type": "Answer", "text": "Da. Vtičnika se namestita drug ob drugem v skupen meni »BeeZee Pošiljke«. Kupec, ki dvakrat ne prevzame paketa, povzetja ne more več izbrati, ne glede na to, s katero službo je bil paket poslan. Za vsak vtičnik potrebuješ svojo licenco; paket DPD + GLS z enim ključem pride kmalu."}}, {"@type": "Question", "name": "Kaj se zgodi s paketom po povzetju, ki ga kupec ne prevzame?", "acceptedAnswer": {"@type": "Answer", "text": "Kupec dobi opomnik, ko ga paket čaka v paketomatu ali na prevzemnem mestu. Če ga ne prevzame, naročilo dobi status Neprevzeto in izdelki se vrnejo na zalogo. Kdor dvakrat ne prevzame paketa, plačila po povzetju ne more več izbrati."}}, {"@type": "Question", "name": "Ali rabim pogodbo z DPD ali GLS?", "acceptedAnswer": {"@type": "Answer", "text": "Da. Vtičnik uporablja tvoj obstoječi dostop do DPD EasyShip oziroma MyGLS (Slovenija ali Hrvaška). Pogodbo, cene pošiljanja in prevzeme urejaš z DPD ali GLS kot do zdaj."}}, {"@type": "Question", "name": "Ali je to uradni vtičnik DPD ali GLS?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. BeeZee Pošiljke je neodvisen vtičnik, ki se poveže z DPD EasyShip oziroma MyGLS. Napisan je za trgovine v Sloveniji in na Hrvaškem."}}, {"@type": "Question", "name": "Deluje tudi za hrvaške trgovine?", "acceptedAnswer": {"@type": "Answer", "text": "Da, oba vtičnika. E-pošta kupcem je v slovenščini in hrvaščini, roki prevzema pri DPD pa upoštevajo pravila DPD Hrvaška."}}, {"@type": "Question", "name": "Kaj pa veliki in težki paketi?", "acceptedAnswer": {"@type": "Answer", "text": "DPD in GLS imata za paketomate in prevzemna mesta omejitve velikosti in teže. Za izdelke z velikimi ali težkimi paketi prevzema na blagajni raje ne ponudi."}}, {"@type": "Question", "name": "Selim trgovino na novo domeno.", "acceptedAnswer": {"@type": "Answer", "text": "V nastavitvah klikni »Deaktiviraj«, na novi domeni pa »Aktiviraj«. Testne kopije (staging, localhost) se ne štejejo kot trgovina."}}, {"@type": "Question", "name": "Lahko najprej preizkusim?", "acceptedAnswer": {"@type": "Answer", "text": "Seveda. 10 dni ali 30 nalepk, brezplačno in brez obveznosti. Dnevi začnejo teči šele ob prvi nalepki, zato ti čakanje na dostop do EasyShip ali MyGLS ne poje preizkusa. Če ti ni všeč, preprosto ne kupiš – obstoječi paketi še naprej delujejo."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "BEEZEE", "item": "https://beezee.si/"}, {"@type": "ListItem", "position": 2, "name": "BeeZee Pošiljke – DPD in GLS", "item": "https://beezee.si/posiljke/"}]}</script>
 <!--/BZ-LD-->
 </head>
 <body>
@@ -171,8 +182,8 @@
 </header>
 <div class="mobile-menu" id="mobile-menu">
   <div class="top"><span>BEEZEE</span><button type="button" class="close">Zapri</button></div>
-  <nav aria-label="Meni"><a href="#funkcije">Funkcije</a><a href="#cene">Cene</a><a href="#vprasanja">Vprašanja</a><a href="/#delo">Vse delo</a><a href="/#kontakt">Kontakt</a><a href="https://trgovina.beezee.si/moj-racun/">Moj račun</a></nav>
-  <a class="btn btn-ink" href="#cene">Začni brezplačno</a>
+  <nav aria-label="Meni"><a href="#izberi">DPD ali GLS</a><a href="#funkcije">Funkcije</a><a href="#cene">Cene</a><a href="#vprasanja">Vprašanja</a><a href="/#delo">Vse delo</a><a href="/#kontakt">Kontakt</a><a href="https://trgovina.beezee.si/moj-racun/">Moj račun</a></nav>
+  <a class="btn btn-ink" href="#izberi">Začni brezplačno</a>
 </div>
 
 <main>
@@ -183,23 +194,23 @@
   <div class="wrap">
     <div>
       <p class="bp-kicker">BeeZee Pošiljke · vtičnik za WordPress</p>
-      <h1>WooCommerce DPD vtičnik: <em>nalepka z enim klikom</em></h1>
-      <p class="bp-lead">DPD nalepka neposredno iz naročila – brez prepisovanja naslovov v EasyShip. Pickup točke in paketomati na blagajni, sledenje paketov in opomnik, ko paket po povzetju čaka na prevzem.</p>
+      <h1>WooCommerce vtičnik za DPD in GLS: <em>nalepka z enim klikom</em></h1>
+      <p class="bp-lead">DPD ali GLS nalepka neposredno iz naročila – brez prepisovanja naslovov v EasyShip ali MyGLS. Paketomati in prevzemna mesta na blagajni, sledenje paketov in opomnik, ko paket po povzetju čaka na prevzem.</p>
       <div class="bp-ctas">
-        <a class="btn btn-honey" href="/posiljke/prenos/">Preizkusi 10 dni brezplačno</a>
-        <a class="btn btn-outline" href="#funkcije"><span>Kaj zna</span></a>
+        <a class="btn btn-honey" href="/posiljke/prenos/">Preizkusi DPD vtičnik</a>
+        <a class="btn btn-ink" href="/posiljke/gls/prenos/">Preizkusi GLS vtičnik</a>
       </div>
-      <p class="bp-note"><b>Za trgovine v Sloveniji in na Hrvaškem.</b> Preizkušeno vsak dan v pravih spletnih trgovinah.</p>
+      <p class="bp-note"><b>10 dni brezplačno, za trgovine v Sloveniji in na Hrvaškem.</b> Preizkušeno vsak dan v pravih spletnih trgovinah. <a href="#funkcije">Kaj zna →</a></p>
     </div>
     <div class="bp-shot" aria-hidden="true">
       <div class="bp-win">
         <div class="bp-win-top"><i></i><i></i><i></i><span>WooCommerce › Naročila</span></div>
         <div class="bp-win-body">
           <div class="bp-row"><b>#4821</b><div>Maja K., Ljubljana<small>DPD paketomat · povzetje 34,90 €</small></div><span class="bp-print">🖨 Natisni nalepko</span></div>
-          <div class="bp-row"><b>#4820</b><div>Ivan P., Zagreb<small>Dostava na naslov</small></div><span class="bp-badge bp-b">Na poti</span></div>
-          <div class="bp-row"><b>#4818</b><div>Tina R., Celje<small>Pickup točka · čaka do petka</small></div><span class="bp-badge bp-y">Čaka na prevzem</span></div>
-          <div class="bp-row"><b>#4815</b><div>Ana Š., Maribor<small>Dostava na naslov</small></div><span class="bp-badge bp-g">Dostavljeno</span></div>
-          <div class="bp-row"><b>#4809</b><div>Luka M., Split<small>Povzetje · ni prevzeto</small></div><span class="bp-badge bp-r">Vrača se</span></div>
+          <div class="bp-row"><b>#4820</b><div>Ivan P., Zagreb<small>GLS paketomat</small></div><span class="bp-badge bp-b">Na poti</span></div>
+          <div class="bp-row"><b>#4818</b><div>Tina R., Celje<small>DPD Pickup točka · čaka do petka</small></div><span class="bp-badge bp-y">Čaka na prevzem</span></div>
+          <div class="bp-row"><b>#4815</b><div>Ana Š., Maribor<small>GLS · dostava na naslov</small></div><span class="bp-badge bp-g">Dostavljeno</span></div>
+          <div class="bp-row"><b>#4809</b><div>Luka M., Split<small>DPD · povzetje · ni prevzeto</small></div><span class="bp-badge bp-r">Vrača se</span></div>
         </div>
       </div>
       <div class="bp-sticker">en klik, ena nalepka</div>
@@ -208,23 +219,51 @@
 </section>
 
 <div class="bp-strip"><div class="wrap">
-  <span>DPD EasyShip SI in HR</span><span>Pickup in paketomati</span><span>Navodila v vtičniku</span><span>Osebna podpora v slovenščini in hrvaščini</span>
+  <span>DPD EasyShip in MyGLS, SI in HR</span><span>Paketomati in prevzemna mesta</span><span>Navodila v vtičniku</span><span>Osebna podpora v slovenščini in hrvaščini</span>
 </div></div>
+
+<!-- 1b. IZBERI -->
+<section class="bp-sec alt" id="izberi">
+  <div class="wrap">
+    <div class="bp-head center"><h2>Izberi svojo dostavno službo</h2><p>Dva vtičnika, isti vmesnik in ista cena. Namestiš tistega, s katerim pošiljaš – ali oba, če delaš z DPD in GLS.</p></div>
+    <div class="bp-pick">
+      <div class="bp-pick-card">
+        <h3>DPD</h3><p class="who">Poveže se z DPD EasyShip (Slovenija in Hrvaška)</p>
+        <ul>
+          <li>DPD Pickup točke in paketomati na blagajni</li>
+          <li>ponovni tisk, storno, izbris nalepke in odpoklic kar iz naročila</li>
+          <li>dve naročili istega kupca v en paket</li>
+        </ul>
+        <div class="bp-ctas"><a class="btn btn-honey" href="/posiljke/prenos/">Preizkusi DPD vtičnik</a><a class="btn btn-outline" href="/posiljke/navodila/"><span>Navodila</span></a></div>
+      </div>
+      <div class="bp-pick-card" id="gls">
+        <h3>GLS</h3><p class="who">Poveže se z MyGLS (Slovenija in Hrvaška)</p>
+        <ul>
+          <li>GLS paketomati in ParcelShopi na blagajni (uradni GLS zemljevid)</li>
+          <li>stanja paketov nad seznamom naročil</li>
+          <li>»Sledenje pošiljki« v kupčevem Moj račun</li>
+        </ul>
+        <div class="bp-ctas"><a class="btn btn-honey" href="/posiljke/gls/prenos/">Preizkusi GLS vtičnik</a><a class="btn btn-outline" href="/posiljke/gls/"><span>Več o GLS</span></a></div>
+      </div>
+    </div>
+    <p class="bp-pick-note">Pošiljaš z obema? Vtičnika se namestita drug ob drugem v skupen meni »BeeZee Pošiljke«, blokada povzetja za kupce, ki ne prevzemajo paketov, pa velja za oba.</p>
+  </div>
+</section>
 
 <!-- 2. FUNKCIJE -->
 <section class="bp-sec" id="funkcije">
   <div class="wrap">
     <div class="bp-head">
-      <h2>Vse za DPD pošiljke v WooCommerce na enem mestu</h2>
-      <p>Napisala sem ga za svoje trgovine, ker z obstoječimi vtičniki nisem bila zadovoljna. Nisem mogla ponovno natisniti samo ene nalepke, dveh naročil istega kupca nisem mogla povezati v en paket, za odpoklic in storno sem morala v EasyShip, stanje paketov sem preverjala na DPD strani, za neprevzete pakete po povzetju pa sem izvedela šele, ko so se vrnili. Zato sem naredila svojega. Zdaj vsak dan pošlje vse naše pakete.</p>
+      <h2>Vse za DPD in GLS pošiljke v WooCommerce na enem mestu</h2>
+      <p>Napisala sem ga za svoje trgovine, ker z obstoječimi vtičniki nisem bila zadovoljna. Nisem mogla ponovno natisniti samo ene nalepke, dveh naročil istega kupca nisem mogla povezati v en paket, za odpoklic in storno sem morala v EasyShip, stanje paketov sem preverjala na DPD strani, za neprevzete pakete po povzetju pa sem izvedela šele, ko so se vrnili. Zato sem naredila svojega. Zdaj vsak dan pošlje vse naše pakete. Potem sem enakega naredila še za GLS.</p>
     </div>
     <div class="bp-grid">
-      <div class="bp-card"><div class="bp-ico">🏷</div><h3>Nalepke z enim klikom</h3><p>Nalepka DPD iz naročila – posamično ali za več naročil hkrati. Ponovni tisk, storno, izbris nalepke in odpoklic kar iz naročila – nalepko natisneš znova tudi, ko je EasyShip ne ponudi več.</p></div>
-      <div class="bp-card"><div class="bp-ico">📍</div><h3>Pickup in paketomati</h3><p>Kupec na blagajni na zemljevidu izbere DPD Pickup točko ali paketomat. Deluje s klasično in z novo (blokovno) blagajno.</p></div>
-      <div class="bp-card"><div class="bp-ico">🚦</div><h3>Sledenje s semaforjem</h3><p>Stanje vsakega paketa v seznamu naročil, v barvah. Filter: na poti, v dostavi danes, zamuda, vrača se, dostavljeno.</p></div>
+      <div class="bp-card"><div class="bp-ico">🏷</div><h3>Nalepke z enim klikom</h3><p>Nalepka DPD ali GLS iz naročila. Ponovni tisk in izbris nalepke kar iz naročila, pri DPD tudi storno in odpoklic – nalepko natisneš znova tudi, ko je EasyShip ne ponudi več.</p></div>
+      <div class="bp-card"><div class="bp-ico">📍</div><h3>Paketomati in prevzemna mesta</h3><p>Kupec na blagajni na zemljevidu izbere DPD Pickup točko, GLS ParcelShop ali paketomat. DPD vtičnik deluje s klasično in z novo (blokovno) blagajno.</p></div>
+      <div class="bp-card"><div class="bp-ico">🚦</div><h3>Sledenje s semaforjem</h3><p>Stanje vsakega paketa v seznamu naročil, v barvah: na poti, v dostavi danes, zamuda, vrača se, dostavljeno.</p></div>
       <div class="bp-card"><div class="bp-ico">✉️</div><h3>»Paket je na poti«</h3><p>Kupec dobi e-pošto s številko paketa in povezavo za sledenje – v slovenščini ali hrvaščini.</p></div>
-      <div class="bp-card star"><span class="bp-tag">samo pri nas</span><div class="bp-ico">⏳</div><h3>Neprevzeti paketi</h3><p>Kupec, ki plača po povzetju, dobi opomnik, ko ga paket čaka v paketomatu ali na Pickup točki. Če paketa ne prevzame, naročilo dobi status Neprevzeto in izdelki se vrnejo na zalogo. Kdor dvakrat ne prevzame paketa, povzetja ne more več izbrati.</p></div>
-      <div class="bp-card"><div class="bp-ico">📦</div><h3>Dve naročili, en paket</h3><p>Kupec naroči še enkrat, preden odpošlješ? Poveži naročili z isto pošiljko – ena nalepka, ena e-pošta.</p></div>
+      <div class="bp-card star"><span class="bp-tag">samo pri nas</span><div class="bp-ico">⏳</div><h3>Neprevzeti paketi</h3><p>Kupec, ki plača po povzetju, dobi opomnik, ko ga paket čaka v paketomatu ali na prevzemnem mestu. Če paketa ne prevzame, naročilo dobi status Neprevzeto in izdelki se vrnejo na zalogo. Kdor dvakrat ne prevzame paketa, povzetja ne more več izbrati.</p></div>
+      <div class="bp-card"><div class="bp-ico">📦</div><h3>Dve naročili, en paket</h3><p>Kupec naroči še enkrat, preden odpošlješ? Pri DPD povežeš naročili z isto pošiljko – ena nalepka, ena e-pošta.</p></div>
     </div>
   </div>
 </section>
@@ -234,7 +273,7 @@
   <div class="wrap">
     <div class="bp-head">
       <h2>Kaj dobiš drugače kot drugje</h2>
-      <p>Pred svojim vtičnikom sem preizkusila druge DPD vtičnike in delala ročno v EasyShipu. Tole sem pogrešala.</p>
+      <p>Primerjava za DPD: pred svojim vtičnikom sem preizkusila druge DPD vtičnike in delala ročno v EasyShipu. Tole sem pogrešala.</p>
     </div>
     <div class="bp-cmp-wrap">
       <table class="bp-cmp">
@@ -261,10 +300,10 @@
 <!-- 3. KAKO -->
 <section class="bp-sec alt" id="kako">
   <div class="wrap">
-    <div class="bp-head center"><h2>Kako natisneš DPD nalepko iz WooCommerce</h2><p>Pripravljen v desetih minutah. Potrebuješ WooCommerce in dostop do DPD EasyShip (prijava v EasyShip, ki jo že uporabljaš).</p></div>
+    <div class="bp-head center"><h2>Kako natisneš DPD ali GLS nalepko iz WooCommerce</h2><p>Pripravljen v desetih minutah. Potrebuješ WooCommerce in dostop, ki ga že uporabljaš: DPD EasyShip ali MyGLS.</p></div>
     <div class="bp-steps">
-      <div class="bp-step"><h3>Namesti</h3><p>Naloži vtičnik v WordPress in klikni »Začni preizkus«. Ključ za preizkus dobiš po e-pošti.</p></div>
-      <div class="bp-step"><h3>Poveži EasyShip</h3><p>Vpiši podatke za EasyShip in preizkusi povezavo. Izberi, katere načine dostave pokriva DPD.</p></div>
+      <div class="bp-step"><h3>Namesti</h3><p>Naloži vtičnik za DPD ali GLS v WordPress in klikni »Začni preizkus«. Ključ za preizkus dobiš po e-pošti.</p></div>
+      <div class="bp-step"><h3>Poveži EasyShip ali MyGLS</h3><p>Vpiši podatke za EasyShip oziroma MyGLS in preizkusi povezavo. Izberi, katere načine dostave pokriva vtičnik.</p></div>
       <div class="bp-step"><h3>Natisni</h3><p>Odpri naročilo, klikni »Natisni nalepko«. Vse ostalo – številka paketa, e-pošta kupcu, sledenje – gre samo.</p></div>
     </div>
   </div>
@@ -273,7 +312,7 @@
 <!-- 4. CENE -->
 <section class="bp-sec" id="cene">
   <div class="wrap">
-    <div class="bp-head center"><h2>Enostavne cene, brez presenečenj</h2><p>Letna licenca, brez stroška namestitve.<span data-zagon-only> Prvih 10 trgovin dobi prvo leto 30 % ceneje.</span></p></div>
+    <div class="bp-head center"><h2>Enaka cena za DPD in GLS</h2><p>Letna licenca za vsak vtičnik, brez stroška namestitve.<span data-zagon-only> Prvih 10 trgovin pri vsakem vtičniku dobi prvo leto 30 % ceneje.</span></p></div>
     <div class="bp-prices">
       <div class="bp-price main" data-zagon="dpd">
         <span class="bp-launch">−30 % za prvih 10</span>
@@ -288,8 +327,21 @@
         </ul>
         <a class="btn btn-honey" href="https://trgovina.beezee.si/?add-to-cart=13" rel="nofollow">Kupi licenco</a>
       </div>
+      <div class="bp-price main" data-zagon="gls">
+        <span class="bp-launch">−30 % za prvih 10</span>
+        <h3>GLS</h3><p class="who">1 trgovina</p>
+        <div class="bp-amt" data-full="99 € &lt;small&gt;na leto&lt;/small&gt;">69 €<span class="bp-old">99 €</span> <small>prvo leto</small></div>
+        <p class="bp-renew" data-full="Cene so končne.">Nato 99 € na leto. Cene so končne.</p>
+        <ul>
+          <li>Vse funkcije, brez omejitev nalepk</li>
+          <li>Posodobitve neposredno v WordPressu</li>
+          <li>Podpora po e-pošti v SL in HR</li>
+          <li>Testna kopija trgovine se ne šteje</li>
+        </ul>
+        <a class="btn btn-honey" href="https://trgovina.beezee.si/?add-to-cart=53" rel="nofollow">Kupi licenco</a>
+      </div>
       <div class="bp-price">
-        <h3>DPD za agencije</h3><p class="who">do 5 trgovin</p>
+        <h3>Za agencije</h3><p class="who">do 5 trgovin · DPD ali GLS</p>
         <div class="bp-amt">299 € <small>na leto</small></div>
         <p class="bp-renew">Za do 5 trgovin. Cene so končne.</p>
         <ul>
@@ -298,21 +350,12 @@
           <li>Vse funkcije in posodobitve</li>
           <li>Podpora po e-pošti v SL in HR</li>
         </ul>
-        <a class="btn btn-ink" href="https://trgovina.beezee.si/?add-to-cart=14" rel="nofollow">Kupi licenco</a>
-      </div>
-      <div class="bp-price soon">
-        <h3>DPD + GLS</h3><p class="who">1 trgovina · kmalu</p>
-        <div class="bp-amt" style="font-size:40px">kmalu</div>
-        <p class="bp-renew">Cena paketa bo objavljena kmalu.</p>
-        <ul>
-          <li>Oba vtičnika z enim ključem</li>
-          <li>GLS ParcelShopi in paketomati</li>
-          <li>Isti vmesnik za obe dostavni službi</li>
-        </ul>
-        <a class="btn btn-outline" href="/posiljke/gls/"><span>GLS vtičnik</span></a>
+        <a class="btn btn-ink" href="https://trgovina.beezee.si/?add-to-cart=14" rel="nofollow">Kupi DPD licenco</a>
+        <a class="btn btn-ink" href="https://trgovina.beezee.si/?add-to-cart=54" rel="nofollow">Kupi GLS licenco</a>
       </div>
     </div>
-    <p class="bp-vat"><span data-zagon-only><b>Zagonski popust</b> za prvih 10 se v košarici obračuna sam, brez kode. </span><b>Preizkus:</b> 10 dni ali 30 nalepk, brezplačno in brez obveznosti – dnevi začnejo teči šele ob prvi nalepki. <b>Plačilo:</b> s plačilno kartico ali po predračunu (nakazilo ali UPN QR koda). Licenčni ključ dobiš po e-pošti takoj po plačilu s kartico oziroma ko prejmemo nakazilo. Pri plačilu s kartico se licenca vsako leto samodejno podaljša (izklop kadar koli v Moj račun); pri nakazilu pred iztekom dobiš predračun. Nakup velja po <a href="https://trgovina.beezee.si/pogoji/">pogojih prodaje in licence</a>.</p>
+    <p class="bp-vat"><b>DPD + GLS z enim ključem:</b> paket za trgovine, ki pošiljajo z obema, pride kmalu. Do takrat kupiš licenco za vsak vtičnik posebej.</p>
+    <p class="bp-vat" style="margin-top:12px"><span data-zagon-only><b>Zagonski popust</b> za prvih 10 se v košarici obračuna sam, brez kode. </span><b>Preizkus:</b> 10 dni ali 30 nalepk, brezplačno in brez obveznosti – dnevi začnejo teči šele ob prvi nalepki. <b>Plačilo:</b> s plačilno kartico ali po predračunu (nakazilo ali UPN QR koda). Licenčni ključ dobiš po e-pošti takoj po plačilu s kartico oziroma ko prejmemo nakazilo. Pri plačilu s kartico se licenca vsako leto samodejno podaljša (izklop kadar koli v Moj račun); pri nakazilu pred iztekom dobiš predračun. Nakup velja po <a href="https://trgovina.beezee.si/pogoji/">pogojih prodaje in licence</a>.</p>
   </div>
 </section>
 
@@ -322,13 +365,13 @@
     <div class="bp-head center"><h2>Kaj se zgodi, ko licenca poteče?</h2><p>Nič dramatičnega. Pred iztekom dobiš tri opomnike in predračun (pri plačilu s kartico se licenca podaljša sama), po izteku pa še 3 dni vse deluje.</p></div>
     <div class="bp-fair">
       <div class="bp-box ok"><h3>Vedno deluje</h3><ul>
-        <li>ponovni tisk, sledenje, storno in odpoklic obstoječih paketov</li>
-        <li>izbira Pickup točke in paketomata na blagajni – tvoji kupci ne opazijo ničesar</li>
+        <li>ponovni tisk in sledenje obstoječih paketov (pri DPD tudi storno in odpoklic)</li>
+        <li>izbira prevzemnega mesta in paketomata na blagajni – tvoji kupci ne opazijo ničesar</li>
         <li>paket, ki si ga že začela pripravljati</li>
         <li>vse, tudi če licenčni strežnik kdaj ne odgovori</li>
       </ul></div>
       <div class="bp-box stop"><h3>Ustavi se samo</h3><ul>
-        <li>ustvarjanje <b>novih</b> nalepk v vtičniku – 3 dni po izteku (do podaljšanja jih, tudi za Pickup in paketomate, ustvariš sam v EasyShipu)</li>
+        <li>ustvarjanje <b>novih</b> nalepk v vtičniku – 3 dni po izteku (do podaljšanja jih, tudi za paketomate, ustvariš sam v EasyShipu oziroma MyGLS)</li>
         <li>samodejne posodobitve vtičnika</li>
       </ul><p style="margin:16px 0 0;color:var(--grey);line-height:1.55">Ko plačaš predračun, se licenca podaljša za eno leto od starega datuma izteka.</p></div>
     </div>
@@ -341,42 +384,31 @@
     <div class="bp-head center"><h2>Vprašanja</h2></div>
     <div class="bp-faq">
       <details><summary>Kako natisnem DPD nalepko iz WooCommerce?</summary><p>Odpri naročilo in klikni »Natisni nalepko«. Vtičnik pošlje podatke naročila v DPD EasyShip, vrne nalepko in številko paketa ter kupcu pošlje e-pošto s povezavo za sledenje. Za več naročil hkrati jih označi v seznamu naročil in izberi skupinsko dejanje.</p></details>
-      <details><summary>Je bolje delati v EasyShipu ali z vtičnikom?</summary><p>EasyShip je odličen, a vanj naslove in odkupnine prepisuješ ročno. Vtičnik vzame podatke neposredno iz naročila, zato ni tipkarskih napak, stanje paketa pa vidiš kar v seznamu naročil. Pogodba in cene ostanejo enake.</p></details>
-      <details><summary>Kaj se zgodi s paketom po povzetju, ki ga kupec ne prevzame?</summary><p>Kupec dobi opomnik, ko ga paket čaka v paketomatu ali na Pickup točki. Če ga ne prevzame, naročilo dobi status Neprevzeto in izdelki se vrnejo na zalogo. Kdor dvakrat ne prevzame paketa, plačila po povzetju ne more več izbrati.</p></details>
-      <details><summary>Ali rabim pogodbo z DPD?</summary><p>Da. Vtičnik uporablja tvoj obstoječi dostop do DPD EasyShip (Slovenija ali Hrvaška). Pogodbo, cene pošiljanja in prevzeme urejaš z DPD kot do zdaj.</p></details>
-      <details><summary>Ali je to uradni vtičnik DPD?</summary><p>Ne. BeeZee Pošiljke je neodvisen vtičnik, ki se poveže z DPD EasyShip. Napisan je za trgovine v Sloveniji in na Hrvaškem.</p></details>
-      <details><summary>Deluje tudi za hrvaške trgovine?</summary><p>Da. E-pošta kupcem je v slovenščini in hrvaščini, roki prevzema pa upoštevajo pravila DPD Hrvaška.</p></details>
-      <details><summary>Kaj pa veliki in težki paketi?</summary><p>DPD ima za Pickup točke in paketomate omejitve velikosti in teže. Za izdelke z velikimi ali težkimi paketi Pickup na blagajni raje ne ponudi.</p></details>
+      <details><summary>Kako natisnem GLS nalepko iz WooCommerce?</summary><p>Enako: odpri naročilo in klikni »Natisni nalepko«. GLS vtičnik pošlje podatke naročila v MyGLS, vrne nalepko in številko paketa ter kupcu pošlje e-pošto s povezavo za sledenje. Več na strani <a href="/posiljke/gls/">GLS vtičnik za WooCommerce</a>.</p></details>
+      <details><summary>Je bolje delati v EasyShipu oziroma MyGLS ali z vtičnikom?</summary><p>Oba sta odlična, a vanju naslove in odkupnine prepisuješ ročno. Vtičnik vzame podatke neposredno iz naročila, zato ni tipkarskih napak, stanje paketa pa vidiš kar v seznamu naročil. Pogodba in cene ostanejo enake.</p></details>
+      <details><summary>Lahko uporabljam DPD in GLS hkrati?</summary><p>Da. Vtičnika se namestita drug ob drugem v skupen meni »BeeZee Pošiljke«. Kupec, ki dvakrat ne prevzame paketa, povzetja ne more več izbrati, ne glede na to, s katero službo je bil paket poslan. Za vsak vtičnik potrebuješ svojo licenco; paket DPD + GLS z enim ključem pride kmalu.</p></details>
+      <details><summary>Kaj se zgodi s paketom po povzetju, ki ga kupec ne prevzame?</summary><p>Kupec dobi opomnik, ko ga paket čaka v paketomatu ali na prevzemnem mestu. Če ga ne prevzame, naročilo dobi status Neprevzeto in izdelki se vrnejo na zalogo. Kdor dvakrat ne prevzame paketa, plačila po povzetju ne more več izbrati.</p></details>
+      <details><summary>Ali rabim pogodbo z DPD ali GLS?</summary><p>Da. Vtičnik uporablja tvoj obstoječi dostop do DPD EasyShip oziroma MyGLS (Slovenija ali Hrvaška). Pogodbo, cene pošiljanja in prevzeme urejaš z DPD ali GLS kot do zdaj.</p></details>
+      <details><summary>Ali je to uradni vtičnik DPD ali GLS?</summary><p>Ne. BeeZee Pošiljke je neodvisen vtičnik, ki se poveže z DPD EasyShip oziroma MyGLS. Napisan je za trgovine v Sloveniji in na Hrvaškem.</p></details>
+      <details><summary>Deluje tudi za hrvaške trgovine?</summary><p>Da, oba vtičnika. E-pošta kupcem je v slovenščini in hrvaščini, roki prevzema pri DPD pa upoštevajo pravila DPD Hrvaška.</p></details>
+      <details><summary>Kaj pa veliki in težki paketi?</summary><p>DPD in GLS imata za paketomate in prevzemna mesta omejitve velikosti in teže. Za izdelke z velikimi ali težkimi paketi prevzema na blagajni raje ne ponudi.</p></details>
       <details><summary>Selim trgovino na novo domeno.</summary><p>V nastavitvah klikni »Deaktiviraj«, na novi domeni pa »Aktiviraj«. Testne kopije (staging, localhost) se ne štejejo kot trgovina.</p></details>
-      <details><summary>Ali imate tudi GLS vtičnik za WooCommerce?</summary><p>Da, GLS različica je na voljo – z GLS nalepkami, paketomati in enakim vmesnikom, prav tako z brezplačnim preizkusom. Več na strani <a href="/posiljke/gls/">GLS vtičnik za WooCommerce</a>.</p></details>
-      <details><summary>Lahko najprej preizkusim?</summary><p>Seveda. 10 dni ali 30 nalepk, brezplačno in brez obveznosti. Dnevi začnejo teči šele ob prvi nalepki, zato ti čakanje na dostop do EasyShip ne poje preizkusa. Če ti ni všeč, preprosto ne kupiš – obstoječi paketi še naprej delujejo.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- 7. GLS -->
-<section class="bp-sec" id="gls" style="padding-top:0">
-  <div class="wrap">
-    <div class="bp-gls">
-      <div><h2>Pošiljaš z GLS?</h2><p>Enak vtičnik za GLS je zdaj na voljo – z GLS nalepkami, paketomati in istim vmesnikom. Tudi tega preizkusiš 10 dni brezplačno. <a href="/posiljke/gls/" style="color:var(--honey)">Več o GLS vtičniku →</a></p></div>
-      <div>
-        <a class="btn btn-honey" href="/posiljke/gls/prenos/">Prenesi GLS vtičnik</a>
-      </div>
+      <details><summary>Lahko najprej preizkusim?</summary><p>Seveda. 10 dni ali 30 nalepk, brezplačno in brez obveznosti. Dnevi začnejo teči šele ob prvi nalepki, zato ti čakanje na dostop do EasyShip ali MyGLS ne poje preizkusa. Če ti ni všeč, preprosto ne kupiš – obstoječi paketi še naprej delujejo.</p></details>
     </div>
   </div>
 </section>
 
 <section class="bp-final">
   <h2>Manj prepisovanja, več prodaje.</h2>
-  <p>Namesti, poveži EasyShip in natisni prvo nalepko še danes.</p>
+  <p>Namesti, poveži EasyShip ali MyGLS in natisni prvo nalepko še danes.</p>
   <div class="bp-ctas" style="justify-content:center">
-    <a class="btn btn-honey" href="/posiljke/prenos/">Preizkusi brezplačno</a>
-    <a class="btn btn-outline" href="/posiljke/navodila/"><span>Navodila za uporabo</span></a>
+    <a class="btn btn-honey" href="/posiljke/prenos/">Preizkusi DPD</a>
+    <a class="btn btn-honey" href="/posiljke/gls/prenos/">Preizkusi GLS</a>
     <a class="btn btn-outline" href="/#kontakt"><span>Imam vprašanje</span></a>
   </div>
 </section>
 
-<p class="bp-legal">DPD je registrirana znamka svojega lastnika. BeeZee Pošiljke ni izdelek DPD in ni povezan z DPD; ime DPD je uporabljeno le za opis združljivosti. WooCommerce in WordPress sta znamki svojih lastnikov.</p>
+<p class="bp-legal">DPD in GLS sta registrirani znamki svojih lastnikov. BeeZee Pošiljke ni izdelek DPD ali GLS in ni povezan z njima; imeni sta uporabljeni le za opis združljivosti. WooCommerce in WordPress sta znamki svojih lastnikov.</p>
 
 </main>
 
@@ -391,16 +423,5 @@
 <!--BZ-BASE-JS-->
 <script src="/assets/js/main.js"></script>
 <!--/BZ-BASE-JS-->
-<script>
-(function(){
-  var f=document.getElementById('bp-gls-form');
-  var m=document.getElementById('bp-gls-msg');
-  if(f){f.addEventListener('submit',function(e){e.preventDefault();
-    fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){return r.json();})
-    .then(function(j){m.textContent=j.ok?'Hvala! Javim se, ko bo GLS pripravljen.':'Ups, ni šlo. Preveri e-naslov ali poskusi čez pol minute.';if(j.ok)f.reset();})
-    .catch(function(){m.textContent='Ups, ni šlo. Piši mi na katja@beezee.si.';});});}
-  if(/obvesti=ok/.test(location.search)&&m){m.textContent='Hvala! Javim se, ko bo GLS pripravljen.';}
-})();
-</script>
 </body>
 </html>

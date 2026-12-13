@@ -143,25 +143,33 @@
    trgovina.beezee.si/wp-json/bz/v1/zagon → {dpd:{left,limit,price,full}, gls:{…}} (mu-plugin bz-zagon.php).
    left > 0: oznaka »še N od 10 po 69 €«; left = 0: oznaka, 69 € in besedila [data-zagon-only] izginejo.
    Če trgovina ne odgovori, ostane statično besedilo. */
+/* Na /posiljke/ sta dve kartici (DPD in GLS): vsaka po svojem števcu; [data-zagon-only] izgine šele, ko sta razprodani obe. */
 (function () {
-  var card = document.querySelector('[data-zagon]');
-  if (!card || !window.fetch) return;
+  var cards = document.querySelectorAll('[data-zagon]');
+  if (!cards.length || !window.fetch) return;
   var hr = document.documentElement.lang === 'hr';
   fetch('https://trgovina.beezee.si/wp-json/bz/v1/zagon', { cache: 'no-store' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
-      var z = d && d[card.getAttribute('data-zagon')];
-      if (!z || typeof z.left !== 'number') return;
-      var tag = card.querySelector('.bp-launch');
-      if (z.left > 0) {
-        if (tag) tag.textContent = (hr ? 'još ' : 'še ') + z.left + ' od ' + z.limit + ' po ' + (z.price != null ? String(z.price).replace('.', ',') : '69') + ' €';
-        return;
+      if (!d) return;
+      var soldOut = 0;
+      for (var c = 0; c < cards.length; c++) {
+        var card = cards[c];
+        var z = d[card.getAttribute('data-zagon')];
+        if (!z || typeof z.left !== 'number') continue;
+        var tag = card.querySelector('.bp-launch');
+        if (z.left > 0) {
+          if (tag) tag.textContent = (hr ? 'još ' : 'še ') + z.left + ' od ' + z.limit + ' po ' + (z.price != null ? String(z.price).replace('.', ',') : '69') + ' €';
+          continue;
+        }
+        soldOut++;
+        if (tag) tag.parentNode.removeChild(tag);
+        var amt = card.querySelector('.bp-amt[data-full]');
+        if (amt) amt.innerHTML = amt.getAttribute('data-full');
+        var ren = card.querySelector('.bp-renew[data-full]');
+        if (ren) ren.textContent = ren.getAttribute('data-full');
       }
-      if (tag) tag.parentNode.removeChild(tag);
-      var amt = card.querySelector('.bp-amt[data-full]');
-      if (amt) amt.innerHTML = amt.getAttribute('data-full');
-      var ren = card.querySelector('.bp-renew[data-full]');
-      if (ren) ren.textContent = ren.getAttribute('data-full');
+      if (soldOut < cards.length) return;
       var only = document.querySelectorAll('[data-zagon-only]');
       for (var i = 0; i < only.length; i++) only[i].parentNode.removeChild(only[i]);
     })
