@@ -226,16 +226,18 @@ LEGAL = {
 <p><strong>Panj (e-novice).</strong> Ob prijavi obdelujem tvoj e-poštni naslov, da ti pošljem kontrolni seznam in občasna obvestila o novih aplikacijah in projektih. Pravna podlaga je privolitev, ki jo potrdiš s klikom v potrditvenem e-sporočilu (dvojna potrditev). Odjaviš se lahko kadar koli s povezavo na dnu vsakega sporočila ali s sporočilom na katja@beezee.si. Seznam članov hranim na svojem strežniku (Neoserv, Slovenija); ne uporabljam zunanjih orodij za e-novice.</p>
 <p><strong>Nakup licence za BeeZee Pošiljke.</strong> Licence se kupujejo v trgovini na trgovina.beezee.si. Kako tam obdelujem podatke ob nakupu in pri preverjanju licence, piše v <a href="https://trgovina.beezee.si/politika-zasebnosti/">politiki zasebnosti trgovine</a>.</p>
 <p><strong>Strežniški dnevniki.</strong> Gostovanje strani zagotavlja Neoserv (Slovenija). Strežnik iz tehničnih in varnostnih razlogov kratek čas beleži IP naslov, čas dostopa in zahtevano stran. Pravna podlaga je moj zakoniti interes (člen 6(1)(f) GDPR).</p>
+<p><strong>Statistika obiska (Matomo).</strong> Za merjenje obiska uporabljam Matomo, ki teče na mojem strežniku (Neoserv, Slovenija), zato podatki ne gredo k Googlu ali drugim ponudnikom. Matomo je nastavljen <strong>brez piškotkov</strong>, tvoj IP naslov se skrajša (anonimizira), upošteva se nastavitev »Ne sledi« (Do Not Track). Beležim, katere strani si ogledaš, od kod prideš (npr. iskalnik), vrsto naprave in brskalnika ter klike na gumbe za preizkus in nakup. Podatki služijo samo za izboljšanje strani in jih ne povezujem s tvojo identiteto. Pravna podlaga je moj zakoniti interes (člen 6(1)(f) GDPR). Podrobni zapisi se hranijo največ 13 mesecev.</p>
 <h2>Komu posredujem podatke</h2>
 <p>Podatkov ne prodajam in jih ne posredujem tretjim osebam, razen ponudniku gostovanja in računovodskemu servisu, ki delujeta po mojih navodilih in v skladu z GDPR.</p>
 <h2>Tvoje pravice</h2>
 <p>Kadar koli lahko zahtevaš dostop do svojih podatkov, popravek, izbris, omejitev obdelave ali prenos podatkov ter prekličeš privolitev. Piši na <a href="mailto:katja@beezee.si">katja@beezee.si</a>. Pritožbo lahko vložiš pri Informacijskem pooblaščencu Republike Slovenije (www.ip-rs.si).</p>
-<p>Zadnja posodobitev: 20. 11. 2026.</p>"""},
+<p>Zadnja posodobitev: 15. 12. 2026.</p>"""},
         "cookies": {"title": "Piškotki", "html": """
-<p>Ta stran <strong>ne uporablja piškotkov za sledenje ali oglaševanje</strong> in ne nalaga orodij za analitiko, ki bi zahtevala tvojo privolitev. Zato ne prikazujem obvestila o piškotkih.</p>
+<p>Ta stran <strong>ne uporablja piškotkov za sledenje ali oglaševanje</strong>. Zato ne prikazujem obvestila o piškotkih.</p>
+<p>Za statistiko obiska uporabljam Matomo na lastnem strežniku, nastavljen <strong>brez piškotkov</strong> in z anonimiziranim IP naslovom. Več v <a href="/zasebnost/">politiki zasebnosti</a>.</p>
 <p>Edini podatki, ki se lahko shranijo v tvojem brskalniku, so tehnično nujni za delovanje strani (na primer zaščita obrazca pred zlorabo). Teh ni mogoče izklopiti, ker brez njih stran ne deluje pravilno, in se ne uporabljajo za sledenje.</p>
-<p>Če bom v prihodnje dodala analitiko ali druge storitve, ki uporabljajo piškotke, bom to stran posodobila in po potrebi prosila za privolitev.</p>
-<p>Zadnja posodobitev: 20. 11. 2026.</p>"""},
+<p>Če bom v prihodnje dodala storitve, ki uporabljajo piškotke, bom to stran posodobila in po potrebi prosila za privolitev.</p>
+<p>Zadnja posodobitev: 15. 12. 2026.</p>"""},
     },
     "en": {
         "imprint": {"title": "Imprint", "html": """
@@ -251,16 +253,18 @@ LEGAL = {
 <p><strong>The hive (newsletter).</strong> When you join, I process your email address to send you the checklist and occasional news about new apps and projects. The legal basis is consent, which you confirm by clicking the link in the confirmation email (double opt-in). You can unsubscribe at any time via the link in every email or by writing to katja@beezee.si. The member list is stored on my own server (Neoserv, Slovenia); I do not use third-party newsletter tools.</p>
 <p><strong>Buying a BeeZee Pošiljke licence.</strong> Licences are sold in the shop at trgovina.beezee.si. How I process data there during purchase and licence checks is described in the <a href="https://trgovina.beezee.si/politika-zasebnosti/">shop's privacy policy</a> (in Slovenian).</p>
 <p><strong>Server logs.</strong> The site is hosted by Neoserv (Slovenia). For technical and security reasons the server briefly logs the IP address, time of access and requested page. The legal basis is my legitimate interest (Art. 6(1)(f) GDPR).</p>
+<p><strong>Visitor statistics (Matomo).</strong> I measure visits with Matomo running on my own server (Neoserv, Slovenia), so no data goes to Google or other providers. Matomo is set up <strong>without cookies</strong>, your IP address is shortened (anonymised) and the Do Not Track setting is respected. I record which pages you view, where you came from (e.g. a search engine), your device and browser type, and clicks on the trial and purchase buttons. The data is used only to improve the site and is not linked to your identity. The legal basis is my legitimate interest (Art. 6(1)(f) GDPR). Detailed records are kept for up to 13 months.</p>
 <h2>Who receives your data</h2>
 <p>I do not sell data or share it with third parties other than my hosting provider and accountant, who act on my instructions and in line with the GDPR.</p>
 <h2>Your rights</h2>
 <p>You can request access to your data, rectification, erasure, restriction of processing or data portability, and withdraw consent at any time. Write to <a href="mailto:katja@beezee.si">katja@beezee.si</a>. You can also lodge a complaint with the Slovenian Information Commissioner (www.ip-rs.si).</p>
-<p>Last updated: 20 November 2026.</p>"""},
+<p>Last updated: 15 December 2026.</p>"""},
         "cookies": {"title": "Cookies", "html": """
-<p>This site <strong>does not use tracking or advertising cookies</strong> and does not load analytics tools that would require your consent, which is why there is no cookie banner.</p>
+<p>This site <strong>does not use tracking or advertising cookies</strong>, which is why there is no cookie banner.</p>
+<p>For visitor statistics I use Matomo on my own server, set up <strong>without cookies</strong> and with anonymised IP addresses. More in the <a href="/en/privacy/">privacy policy</a>.</p>
 <p>The only data that may be stored in your browser is strictly necessary for the site to work (for example, protecting the forms against abuse). It cannot be switched off because the site would not work properly without it, and it is not used for tracking.</p>
-<p>If I add analytics or other cookie-based services in the future, I will update this page and ask for consent where required.</p>
-<p>Last updated: 20 November 2026.</p>"""},
+<p>If I add cookie-based services in the future, I will update this page and ask for consent where required.</p>
+<p>Last updated: 15 December 2026.</p>"""},
     },
     "hr": {
         "imprint": {"title": "Impresum", "html": """
@@ -276,16 +280,18 @@ LEGAL = {
 <p><strong>Košnica (newsletter).</strong> Prijavom obrađujem tvoju adresu e-pošte kako bih ti poslala kontrolni popis i povremene obavijesti o novim aplikacijama i projektima. Pravna osnova je privola, koju potvrđuješ klikom u e-poruci za potvrdu (dvostruka potvrda). Odjaviti se možeš bilo kada putem poveznice na dnu svake poruke ili porukom na katja@beezee.si. Popis članova čuvam na vlastitom poslužitelju (Neoserv, Slovenija); ne koristim vanjske alate za newsletter.</p>
 <p><strong>Kupnja licence za BeeZee Pošiljke.</strong> Licence se kupuju u trgovini na trgovina.beezee.si. Kako tamo obrađujem podatke pri kupnji i provjeri licence, piše u <a href="https://trgovina.beezee.si/politika-zasebnosti/">politici privatnosti trgovine</a> (na slovenskom).</p>
 <p><strong>Zapisi poslužitelja.</strong> Stranicu hostira Neoserv (Slovenija). Poslužitelj iz tehničkih i sigurnosnih razloga kratko bilježi IP adresu, vrijeme pristupa i traženu stranicu. Pravna osnova je moj legitimni interes (čl. 6(1)(f) GDPR).</p>
+<p><strong>Statistika posjeta (Matomo).</strong> Za mjerenje posjeta koristim Matomo koji radi na mom poslužitelju (Neoserv, Slovenija), pa podaci ne idu Googleu ni drugim pružateljima. Matomo je postavljen <strong>bez kolačića</strong>, tvoja IP adresa se skraćuje (anonimizira), a poštuje se postavka »Ne prati« (Do Not Track). Bilježim koje stranice pregledavaš, odakle dolaziš (npr. tražilica), vrstu uređaja i preglednika te klikove na gumbe za probu i kupnju. Podaci služe samo za poboljšanje stranice i ne povezujem ih s tvojim identitetom. Pravna osnova je moj legitimni interes (čl. 6(1)(f) GDPR). Detaljni zapisi čuvaju se najviše 13 mjeseci.</p>
 <h2>Kome prosljeđujem podatke</h2>
 <p>Podatke ne prodajem i ne prosljeđujem trećim stranama, osim pružatelju hostinga i knjigovodstvenom servisu, koji rade prema mojim uputama i u skladu s GDPR-om.</p>
 <h2>Tvoja prava</h2>
 <p>U svakom trenutku možeš zatražiti pristup svojim podacima, ispravak, brisanje, ograničenje obrade ili prijenos podataka te povući privolu. Piši na <a href="mailto:katja@beezee.si">katja@beezee.si</a>. Pritužbu možeš podnijeti Informacijskom povjereniku Republike Slovenije (www.ip-rs.si) ili AZOP-u u Hrvatskoj.</p>
-<p>Zadnje ažuriranje: 20. 11. 2026.</p>"""},
+<p>Zadnje ažuriranje: 15. 12. 2026.</p>"""},
         "cookies": {"title": "Kolačići", "html": """
-<p>Ova stranica <strong>ne koristi kolačiće za praćenje ili oglašavanje</strong> i ne učitava alate za analitiku koji bi zahtijevali tvoju privolu, pa zato nema obavijesti o kolačićima.</p>
+<p>Ova stranica <strong>ne koristi kolačiće za praćenje ili oglašavanje</strong>, pa zato nema obavijesti o kolačićima.</p>
+<p>Za statistiku posjeta koristim Matomo na vlastitom poslužitelju, postavljen <strong>bez kolačića</strong> i s anonimiziranim IP adresama. Više u <a href="/hr/privatnost/">politici privatnosti</a>.</p>
 <p>Jedini podaci koji se mogu spremiti u tvoj preglednik tehnički su nužni za rad stranice (npr. zaštita obrasca od zlouporabe). Ne mogu se isključiti jer bez njih stranica ne radi ispravno i ne koriste se za praćenje.</p>
-<p>Ako u budućnosti dodam analitiku ili druge usluge koje koriste kolačiće, ažurirat ću ovu stranicu i po potrebi zatražiti privolu.</p>
-<p>Zadnje ažuriranje: 20. 11. 2026.</p>"""},
+<p>Ako u budućnosti dodam usluge koje koriste kolačiće, ažurirat ću ovu stranicu i po potrebi zatražiti privolu.</p>
+<p>Zadnje ažuriranje: 15. 12. 2026.</p>"""},
     },
 }
 

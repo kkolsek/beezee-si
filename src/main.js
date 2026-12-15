@@ -175,3 +175,41 @@
     })
     .catch(function () {});
 })();
+
+/* Statistika obiska: Matomo na stats.pausie.app (lasten strežnik), BREZ piškotkov,
+   anonimiziran IP (nastavitev v Matomu), upošteva Do Not Track. Opisano na /zasebnost/ in /piskotki/.
+   Dogodki: klik »Preizkusi« (link na /prenos/ ali /preuzimanje/), »Kupi licenco« (add-to-cart),
+   oddaja obrazcev kontakt in Panj. Ogled v Matomu: Vedenje → Dogodki. */
+(function () {
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+  var u = 'https://stats.pausie.app/', SITE_ID = '__MATOMO_SITE_ID__';
+  var _paq = window._paq = window._paq || [];
+  _paq.push(['disableCookies']);
+  _paq.push(['setDoNotTrack', true]);
+  _paq.push(['setDomains', ['*.beezee.si', 'beezee.si']]);
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  _paq.push(['setTrackerUrl', u + 'matomo.php']);
+  _paq.push(['setSiteId', SITE_ID]);
+  var g = document.createElement('script');
+  g.async = true; g.src = u + 'matomo.js';
+  document.head.appendChild(g);
+
+  function ev(cat, act, name) { _paq.push(['trackEvent', cat, act, name || location.pathname]); }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    var gls = /\/gls\//.test(h) || /add-to-cart=5[34]/.test(h);
+    if (/\/(prenos|preuzimanje)\/?(\?|#|$)/.test(h)) ev('Pošiljke', 'Preizkusi', gls ? 'GLS' : 'DPD');
+    else if (/add-to-cart=(\d+)/.test(h)) ev('Pošiljke', 'Kupi licenco', (gls ? 'GLS #' : 'DPD #') + RegExp.$1);
+    else if (/^mailto:/.test(h)) ev('Kontakt', 'E-pošta');
+    else if (/^tel:/.test(h)) ev('Kontakt', 'Telefon');
+  }, true);
+  document.addEventListener('submit', function (e) {
+    var f = e.target, id = f && f.id;
+    if (id === 'contact-form') ev('Kontakt', 'Obrazec');
+    else if (id === 'hive-form') ev('Panj', 'Prijava');
+    else if (f && /guide/.test(f.getAttribute('action') || '')) ev('Pošiljke', 'Navodila na e-pošto');
+  }, true);
+})();

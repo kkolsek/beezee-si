@@ -67,8 +67,9 @@ def build(carrier, src_dir):
         '<span class="bz-sp"></span><a href="/#kontakt">Pomoč</a>'
         '<a class="bz-cta" href="%(trial)s">Preizkusi brezplačno</a></div>\n'
     ) % c
-    assert html.count("</head>") == 1 and html.count("<body>") == 1
+    assert html.count("</head>") == 1 and html.count("<body>") == 1 and html.count("</body>") == 1
     html = html.replace("</head>", head + "</head>", 1).replace("<body>", "<body>\n" + bar, 1)
+    html = html.replace("</body>", '<script src="/assets/js/main.js" defer></script>\n</body>', 1)
     if os.path.isdir(c["out"]):
         shutil.rmtree(c["out"])
     os.makedirs(c["out"])
