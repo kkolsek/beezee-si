@@ -376,7 +376,7 @@ def page(key):
 </footer>
 
 <!--BZ-BASE-JS-->
-<script src="/assets/js/main.js"></script>
+<script src="/assets/js/main.js?v=20261215"></script>
 <!--/BZ-BASE-JS-->
 <script>
 (function(){{

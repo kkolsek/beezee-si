@@ -69,7 +69,7 @@ def build(carrier, src_dir):
     ) % c
     assert html.count("</head>") == 1 and html.count("<body>") == 1 and html.count("</body>") == 1
     html = html.replace("</head>", head + "</head>", 1).replace("<body>", "<body>\n" + bar, 1)
-    html = html.replace("</body>", '<script src="/assets/js/main.js" defer></script>\n</body>', 1)
+    html = html.replace("</body>", '<script src="/assets/js/main.js?v=20261215" defer></script>\n</body>', 1)
     if os.path.isdir(c["out"]):
         shutil.rmtree(c["out"])
     os.makedirs(c["out"])

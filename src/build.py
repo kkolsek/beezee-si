@@ -102,7 +102,7 @@ def footer(lang, t, home):
     <div class="foot-legal"><span>SL · EN · HR</span><a href="%(privacy)s">%(privacyL)s</a><a href="%(cookies)s">%(cookiesL)s</a><a href="%(imprint)s">%(imprintL)s</a><a href="%(terms)s">%(termsL)s</a><a href="https://trgovina.beezee.si/moj-racun/">%(accountL)s</a></div>
   </div>
 </footer>
-<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/main.js?v=20261215" defer></script>
 </body>
 </html>
 """ % {"logo": LOGO_B, "legal": esc(t["footLegal"]), "footNav": esc(t["footNav"]), "links": links,
