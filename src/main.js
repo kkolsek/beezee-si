@@ -182,7 +182,7 @@
    oddaja obrazcev kontakt in Panj. Ogled v Matomu: Vedenje → Dogodki. */
 (function () {
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
-  var u = 'https://stats.pausie.app/', SITE_ID = '__MATOMO_SITE_ID__';
+  var u = 'https://stats.pausie.app/', SITE_ID = '2';
   var _paq = window._paq = window._paq || [];
   _paq.push(['disableCookies']);
   _paq.push(['setDoNotTrack', true]);
